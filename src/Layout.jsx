@@ -8,6 +8,8 @@ import LatestPage from './LatestPage'
 import AboutPage from './AboutPage'
 import PrivacyPage from './PrivacyPage'
 import VoisinagePage from './VoisinagePage'
+import FivePage from './FivePage'
+import FivePainterPage from './FivePainterPage'
 import Footer from './Footer'
 import Rule from './Rule'
 import RubriqueSwitch from './RubriqueSwitch'
@@ -69,7 +71,7 @@ export default function Layout() {
   const { pathname } = useLocation()
   // Latest and the three rubriques: the pages under the phone's Rubriques
   // switch.
-  const listPage = [`/${lang}`, `/${lang}/essays-critiques`, `/${lang}/prose-poetry`, `/${lang}/portraits`].includes(pathname.replace(/\/$/, ''))
+  const listPage = [`/${lang}`, `/${lang}/essays-critiques`, `/${lang}/prose-poetry`, `/${lang}/portraits`, `/${lang}/five`].includes(pathname.replace(/\/$/, ''))
   // The other language opens on the same page (the URLs are the same in
   // both but for the language), except an article, which opens its
   // rubrique: the translation has another slug, if there is one. As in the
@@ -78,8 +80,10 @@ export default function Layout() {
     // Remembered for a year: the bare address (middleware.js, App.jsx) opens
     // in this language rather than the one picked by location.
     document.cookie = `lang=${t.switchTo}; path=/; max-age=31536000; samesite=lax`
-    // /:lang/:page or /:lang/:rubrique/:slug: only the first is kept.
-    const page = pathname.split('/').filter(Boolean)[1]
+    // /:lang/:page or /:lang/:rubrique/:slug: only the first is kept, but
+    // for a Five painter, whose address is the same in both languages.
+    const [, page, rest] = pathname.split('/').filter(Boolean)
+    if (page === 'five' && rest) return navigate(`/${t.switchTo}/five/${rest}`)
     navigate(page ? `/${t.switchTo}/${page}` : `/${t.switchTo}`)
   }
 
@@ -153,6 +157,8 @@ export default function Layout() {
         <Route index element={<LatestPage key={useLocation().pathname} />} />
         <Route path="about" element={ABOUT_OPEN ? <AboutPage /> : <Navigate to={`/${lang}`} replace />} />
         <Route path="privacy" element={<PrivacyPage />} />
+        <Route path="five" element={<FivePage />} />
+        <Route path="five/:painter" element={<FivePainterPage key={useLocation().pathname} />} />
         <Route
           path="neighborhood"
           element={NEIGHBORHOOD_OPEN ? <VoisinagePage /> : <Navigate to={`/${lang}`} replace />}
@@ -163,7 +169,8 @@ export default function Layout() {
         <Route path=":section/:slug" element={<ArticlePage key={useLocation().pathname} />} />
         <Route path=":section" element={<SectionPage key={useLocation().pathname} />} />
       </Routes>
-      <Footer lang={lang} />
+      {/* A Five painter's page fills the window, with no footer. */}
+      {!/\/five\/[^/]+\/?$/.test(pathname) && <Footer lang={lang} />}
     </div>
   )
 }

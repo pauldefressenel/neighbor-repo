@@ -24,6 +24,7 @@ for (const lang of LANGS) {
   urls.push(`/${lang}/privacy`)
   if (NEIGHBORHOOD_OPEN) urls.push(`/${lang}/neighborhood`)
   for (const { value } of RUBRIQUES) urls.push(`/${lang}/${value}`)
+  urls.push(`/${lang}/five`) // the website's own rubrique (src/five.js)
 }
 
 let articles = []

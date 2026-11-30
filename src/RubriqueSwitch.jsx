@@ -48,9 +48,9 @@ export default function RubriqueSwitch({ lang, t }) {
     const el = track.current
     if (el) setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4)
   }
-  // Opened on Portraits, the row starts scrolled to it.
+  // Opened on Portraits or Five, the row starts scrolled to the end.
   const { pathname } = useLocation()
-  const onPortraits = pathname.replace(/\/$/, '') === `/${lang}/portraits`
+  const onPortraits = [`/${lang}/portraits`, `/${lang}/five`].includes(pathname.replace(/\/$/, ''))
   useLayoutEffect(() => {
     if (onPortraits && track.current) track.current.scrollLeft = track.current.scrollWidth
     measure()

@@ -5,7 +5,12 @@ import { RUBRIQUES } from '../shared/sections.js'
 // `sections` is the nav: the three rubriques (shared/sections.js). The
 // Neighborhood is drawn by the site rather than sourced from Sanity, and joins
 // the nav only once NEIGHBORHOOD_OPEN (sections.js) is true.
-const nav = (lang) => RUBRIQUES.map((r) => ({ label: r.label[lang], value: r.slug.en }))
+// Five (five.js, FivePage.jsx) follows them: the website's own, not from
+// Sanity, so not in shared/sections.js (nor in the app or the Studio).
+const nav = (lang) => [
+  ...RUBRIQUES.map((r) => ({ label: r.label[lang], value: r.slug.en })),
+  { label: 'Five', value: 'five' },
+]
 
 export const i18n = {
   en: {
@@ -24,8 +29,11 @@ export const i18n = {
     darkMode: 'Dark mode',
     // A sentence under a rubrique's title, keyed by its slug (SectionPage.jsx).
     intros: {
-      portraits: 'Artists, friends and figures who stay with us, each told by one of us and drawn as a little figure.',
+      portraits: 'Artists, friends and figures who stay with us, each with their story and a little drawn figure.',
+      five: 'Five works to step into an artist\u2019s world, each one looked at closely and slowly, one at a time.',
     },
+    // The red word over a Five card.
+    fiveCategory: 'Painter',
     lightMode: 'Light mode',
     // The footer (Footer.jsx): its two columns' headings and the e-mail
     // link.
@@ -45,8 +53,10 @@ export const i18n = {
     back: 'Retour',
     darkMode: 'Mode sombre',
     intros: {
-      portraits: 'Des artistes, des amis et des figures qui nous accompagnent, chacun raconté par l\u2019un de nous et dessiné en petit personnage.',
+      portraits: 'Des artistes, des amis et des figures qui nous accompagnent, chacun avec son histoire et son petit personnage dessiné.',
+      five: 'Cinq œuvres pour entrer dans le monde d\u2019un artiste, regardées de près, une par une.',
     },
+    fiveCategory: 'Peintre',
     lightMode: 'Mode clair',
     footer: {
       sections: 'Rubriques',

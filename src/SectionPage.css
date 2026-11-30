@@ -351,3 +351,29 @@
     animation: none;
   }
 }
+
+/* Five (FivePage.jsx): Portraits' row standing still, with no arrows and no
+   lead copy, so the track isn't shifted; the cards start on the title's left
+   edge, and the first one has no line beside it (Portraits' row fades it
+   out at its edge). */
+@media (min-width: 700px) {
+  .five-strip .strip-viewport {
+    padding: 0;
+    mask-image: none;
+  }
+
+  .five-strip .articles-grid--portraits {
+    transform: none;
+    transition: none;
+  }
+
+  .five-strip .strip-item:first-child .strip-rule {
+    display: none;
+  }
+
+  /* With no figure above the cards' titles, the row stands lower under the
+     sentence than Portraits' (56px looked tight). */
+  .page-intro ~ .five-strip {
+    margin-top: 96px;
+  }
+}
