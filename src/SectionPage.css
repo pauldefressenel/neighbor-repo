@@ -49,7 +49,7 @@
     padding-top: 37px;
   }
 
-  .main .page-title:has(+ .title-mark + :is(.articles-grid, .portrait-strip)) {
+  .main .page-title:has(~ :is(.articles-grid, .portrait-strip)) {
     text-align: left;
     margin-bottom: 0;
   }
@@ -306,4 +306,48 @@
   /* Portraits: the first card shown follows the hidden lead copy. */
   .strip-item--lead + .strip-item .card-rule { display: none; }
 
+}
+
+/* A sentence under a rubrique's title saying what it is (`intros` in
+   i18n.js; Portraits only for now): the cards' text face, upright (italic
+   was not liked), between the title and its asterisk, centred on phones,
+   rising in between the two. */
+.page-intro {
+  font-family: var(--text-font);
+  font-weight: 400;
+  /* The cards' excerpt type (shared/tokens.js). */
+  font-size: var(--excerpt-size);
+  line-height: var(--excerpt-leading);
+  color: var(--ink);
+  text-align: center;
+  text-wrap: balance;
+  max-width: 34ch;
+  margin: 14px auto 0;
+}
+
+.page-intro--rise {
+  --rise: var(--appear-title-mark-rise);
+  animation: rise var(--appear-title-mark-duration) var(--appear-title-mark-easing) calc(var(--appear-title-mark-delay) - 50ms) backwards;
+}
+
+/* From 700px it sits on the left under the title, as the title does, and
+   the row of portraits keeps its distance below it. */
+@media (min-width: 700px) {
+  .page-intro {
+    text-align: left;
+    /* Two even lines (one long line was not liked). */
+    text-wrap: balance;
+    max-width: 58ch;
+    margin: 10px 0 0;
+  }
+
+  .page-intro ~ .portrait-strip {
+    margin-top: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-intro--rise {
+    animation: none;
+  }
 }

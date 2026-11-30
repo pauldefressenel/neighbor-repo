@@ -29,15 +29,9 @@
   color-scheme: dark;
 }
 
-/* The drawings (card illustrations, portraits) are black ink on light: in
-   the dark they are turned to light ink, hue kept, and screened so their
-   ground melts into the paper. */
-:root[data-theme='dark'] .article-image > img,
-:root[data-theme='dark'] .portrait-still,
-:root[data-theme='dark'] .portrait-layer {
-  filter: invert(1) hue-rotate(180deg);
-  mix-blend-mode: screen;
-}
+/* In the dark, the card illustrations lose the paper around them
+   (paperless.js, ArticleCard.jsx), keeping their colours and the whites
+   inside them; the portraits' pixel sprites are shown as they are. */
 
 /* Switching themes crossfades the whole page (ThemeToggle.jsx, through a
    view transition where the browser has them). */

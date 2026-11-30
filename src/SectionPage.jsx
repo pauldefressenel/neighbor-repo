@@ -20,6 +20,9 @@ export default function SectionPage() {
   const { returning, style } = useComeBack(main, articles != null)
   const t = i18n[lang] ?? i18n.en
   const title = t.sections.find(s => s.value === section)?.label
+  // A sentence saying what the rubrique is, under its title (Portraits only
+  // for now).
+  const intro = t.intros?.[section]
 
   useEffect(() => {
     getArticlesBySection(lang, findRubrique(section)?.sanity ?? []).then(setArticles)
@@ -28,7 +31,9 @@ export default function SectionPage() {
   return (
     <AppearContext.Provider value={returning ? null : since}>
       <main className={`main${articles ? '' : ' main--loading'}`} ref={main} style={style}>
-        <PageTitle>{title}</PageTitle>
+        <PageTitle intro={intro && <p className={`page-intro${returning ? '' : ' page-intro--rise'}`}>{intro}</p>}>
+          {title}
+        </PageTitle>
         <ArticleGrid articles={articles ?? []} />
       </main>
     </AppearContext.Provider>

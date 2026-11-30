@@ -22,6 +22,10 @@ export const i18n = {
     // The light / dark switch (ThemeToggle.jsx), for screen readers: what
     // a click turns on.
     darkMode: 'Dark mode',
+    // A sentence under a rubrique's title, keyed by its slug (SectionPage.jsx).
+    intros: {
+      portraits: 'Artists, friends and figures who stay with us, each told by one of us and drawn as a little figure.',
+    },
     lightMode: 'Light mode',
     // The footer (Footer.jsx): its two columns' headings and the e-mail
     // link.
@@ -40,6 +44,9 @@ export const i18n = {
     menuNeighborhood: 'Voisinage',
     back: 'Retour',
     darkMode: 'Mode sombre',
+    intros: {
+      portraits: 'Des artistes, des amis et des figures qui nous accompagnent, chacun raconté par l\u2019un de nous et dessiné en petit personnage.',
+    },
     lightMode: 'Mode clair',
     footer: {
       sections: 'Rubriques',

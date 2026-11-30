@@ -11,6 +11,7 @@ import { urlFor } from './sanity/client'
 import { rubriqueOf } from './sections'
 import { getArticleBySlug } from './sanity/queries'
 import './ArticleCard.css'
+import { usePaperless } from './paperless'
 
 // The app's card (mobile/src/ArticleCard.js): a centred title page with the
 // category, title and excerpt, then the illustration, then the byline and
@@ -118,12 +119,20 @@ export default function ArticleCard({ category, title, excerpt, author, mainImag
   )
 }
 
-// The drawing in a box just as tall as it (shared/illustration.js).
+// The drawing in a box just as tall as it (shared/illustration.js). In dark
+// mode, without its paper (paperless.js); it waits unseen while that is made.
 function Illustration({ image, scale, title }) {
   const { aspect, width } = illustrationSize(image, scale)
+  const original = urlFor(image).width(1200).url()
+  const src = usePaperless(original)
   return (
     <div className="article-image" style={{ aspectRatio: aspect }}>
-      <img src={urlFor(image).width(1200).url()} alt={title} style={{ width: `${width * 100}%`, height: '100%' }} />
+      <img
+        src={src ?? original}
+        alt={title}
+        className={src ? undefined : 'article-image-waiting'}
+        style={{ width: `${width * 100}%`, height: '100%' }}
+      />
     </div>
   )
 }

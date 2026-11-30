@@ -95,6 +95,13 @@
 .article-image > img {
   display: block;
   object-fit: contain;
+  transition: opacity 200ms ease;
+}
+
+/* Dark mode: the drawing while its paper is being taken away
+   (paperless.js). */
+.article-image > img.article-image-waiting {
+  opacity: 0;
 }
 
 /* Phones: the box, and the drawing in it, at 90% of the card's width,

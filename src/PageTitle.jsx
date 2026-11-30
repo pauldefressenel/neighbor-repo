@@ -9,7 +9,9 @@ import './PageTitle.css'
 // builds up (AppearContext), the title rises one line at a time and then the
 // asterisk, as in the app: its words are measured to find the lines they fall
 // on, and each word is given its line's delay.
-export default function PageTitle({ children }) {
+// `intro`, a sentence saying what the page is, stands between the title and
+// its asterisk (SectionPage.jsx).
+export default function PageTitle({ children, intro }) {
   const since = useContext(AppearContext)
   const title = useRef(null)
   const mark = useRef(null)
@@ -42,6 +44,7 @@ export default function PageTitle({ children }) {
             ))
           : children}
       </h2>
+      {intro}
       <p className="title-mark" aria-hidden="true" ref={mark}>*</p>
     </>
   )
