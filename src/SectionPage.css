@@ -81,7 +81,7 @@
     top: 0;
     width: 8px;
     left: calc(var(--k) * (100% + var(--gap)) / var(--cols) - var(--gap) / 2 - 4px);
-    color: #000;
+    color: var(--ink);
   }
 }
 
@@ -240,7 +240,7 @@
     height: calc(90% + 20px);
     width: 8px;
     left: calc(var(--strip-gap) / -2 - 4px);
-    color: #000;
+    color: var(--ink);
   }
 
   .strip-moved .strip-rule {
@@ -256,7 +256,7 @@
     margin: 0 -12px;
     border: none;
     background: none;
-    color: #000;
+    color: var(--ink);
     cursor: pointer;
     transition: color 0.15s ease;
   }

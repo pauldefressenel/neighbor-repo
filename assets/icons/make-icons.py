@@ -22,6 +22,8 @@ import json, math, os, random
 HERE = os.path.dirname(os.path.abspath(__file__))
 APP_FILE = os.path.join(HERE, '..', '..', 'mobile', 'src', 'tabIcons.js')
 SITE_FILE = os.path.join(HERE, '..', '..', 'src', 'menuIcons.js')
+THEME_FILE = os.path.join(HERE, '..', '..', 'src', 'themeIcons.js')
+LANGUAGE_FILE = os.path.join(HERE, '..', '..', 'src', 'languageIcons.js')
 
 BOW = 0.025             # a line's sideways bow, as a share of its length (at most)
 WARP_PT = 0.3           # how far the field moves a point, in pt at the drawn size
@@ -255,4 +257,77 @@ with open(SITE_FILE, 'w') as f:
             '// again rather than editing this file. The phone menu icon and its cross:\n'
             '// viewBox, drawn size in px, stroke width in viewBox units, and the path.\n')
     f.write('export default ' + json.dumps(site, indent=2) + '\n')
-print('wrote', ', '.join(name + '.svg' for name in ICONS), 'mobile/src/tabIcons.js and src/menuIcons.js')
+
+# The website's light / dark switch (ThemeToggle.jsx): a drawn circle split
+# down the middle, its left half inked in. The switch turns it half a turn,
+# so the inked half changes sides. Drawn last, on a bow series of its own,
+# so the icons above come out as they were. `fill` is the inked half,
+# outlined by the same ring and divider (the warp moves a point the same
+# wherever it is drawn), so the two meet.
+def theme_icon():
+    global _bow_rnd
+    _bow_rnd = random.Random(23)
+    divider = line((50, 10), (50, 90), 24)
+    ring = circle((50, 50), 40, -90)
+    half = join(arc((50, 50), 40, 90, 270, 45), divider)
+    # 16px for the 100 units: the ring about 13px across (18px looked too
+    # big), its line about 1.5px.
+    base = dict(viewBox=(0, 0, 100, 100), height=16, strokeWidth=9.5)
+    return dict(base, strokes=[ring, divider]), dict(base, strokes=[half])
+
+
+outline, inked = theme_icon()
+d, ink, _ = draw(outline)
+theme = crop(outline, d, ink)
+theme['fill'] = draw(inked)[0]
+with open(os.path.join(HERE, 'theme.svg'), 'w') as f:
+    f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{theme["viewBox"]}" fill="none" stroke="currentColor" '
+            f'stroke-width="{theme["strokeWidth"]}" stroke-linecap="round" stroke-linejoin="round">'
+            f'<path d="{theme["fill"]}" fill="currentColor"/><path d="{d}"/></svg>\n')
+with open(THEME_FILE, 'w') as f:
+    f.write('// Written by assets/icons/make-icons.py; change that script and run it\n'
+            '// again rather than editing this file. The light / dark switch: viewBox,\n'
+            '// drawn size in px, stroke width in viewBox units, the ring and divider\n'
+            '// (`d`) and the inked half (`fill`).\n')
+    f.write('export default ' + json.dumps(theme, indent=2) + '\n')
+# The website's language switch (Layout.jsx): two speech bubbles, one over
+# the other, their tails on opposite sides. Picked from a page of five
+# proposals (a globe, two bubbles, swap arrows, a bubble with an é, an À)
+# drawn on a bow series of their own; the series is advanced past the
+# globe's three lines, drawn before it, so the bubbles come out as approved.
+def bubble(x0, y0, x1, y1, tail_left):
+    r = 7
+    if tail_left:
+        bottom = join(line((x1 - r, y1), (x0 + 22, y1), 14), line((x0 + 22, y1), (x0 + 8, y1 + 13), 6),
+                      line((x0 + 8, y1 + 13), (x0 + 12, y1), 6), line((x0 + 12, y1), (x0 + r, y1), 3))
+    else:
+        bottom = join(line((x1 - r, y1), (x1 - 12, y1), 3), line((x1 - 12, y1), (x1 - 8, y1 + 13), 6),
+                      line((x1 - 8, y1 + 13), (x1 - 22, y1), 6), line((x1 - 22, y1), (x0 + r, y1), 14))
+    return join(line((x0 + r, y0), (x1 - r, y0), 20), quad((x1 - r, y0), (x1, y0), (x1, y0 + r), 5),
+                line((x1, y0 + r), (x1, y1 - r), 12), quad((x1, y1 - r), (x1, y1), (x1 - r, y1), 5), bottom,
+                quad((x0 + r, y1), (x0, y1), (x0, y1 - r), 5), line((x0, y1 - r), (x0, y0 + r), 12),
+                quad((x0, y0 + r), (x0, y0), (x0 + r, y0), 5))
+
+
+def language_icon():
+    global _bow_rnd
+    _bow_rnd = random.Random(41)
+    for _ in range(3):
+        _bow_rnd.choice((-1, 1)); _bow_rnd.uniform(0.6, 1)
+    # The theme switch's size and weight, so the two sit as a pair.
+    return dict(viewBox=(0, 0, 100, 100), height=16, strokeWidth=9.5,
+                strokes=[bubble(6, 10, 60, 46, True), bubble(40, 40, 94, 76, False)])
+
+
+language = language_icon()
+d, ink, _ = draw(language)
+lang_icon = crop(language, d, ink)
+with open(os.path.join(HERE, 'language.svg'), 'w') as f:
+    f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{lang_icon["viewBox"]}" fill="none" stroke="currentColor" '
+            f'stroke-width="{language["strokeWidth"]}" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg>\n')
+with open(LANGUAGE_FILE, 'w') as f:
+    f.write('// Written by assets/icons/make-icons.py; change that script and run it\n'
+            '// again rather than editing this file. The language switch: viewBox,\n'
+            '// drawn size in px, stroke width in viewBox units, and the path.\n')
+    f.write('export default ' + json.dumps(lang_icon, indent=2) + '\n')
+print('wrote', ', '.join(name + '.svg' for name in ICONS), 'theme.svg, language.svg, mobile/src/tabIcons.js, src/menuIcons.js, src/themeIcons.js and src/languageIcons.js')

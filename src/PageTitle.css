@@ -5,7 +5,7 @@
   font-size: var(--title-size);
   letter-spacing: var(--title-tracking);
   line-height: var(--title-leading);
-  color: #000;
+  color: var(--ink);
   text-align: center;
   text-wrap: balance;
 }
@@ -19,7 +19,7 @@
   font-size: var(--title-mark-size);
   line-height: var(--title-mark-size);
   text-align: center;
-  color: #000;
+  color: var(--ink);
   margin: var(--title-mark-above) 0 var(--title-mark-below);
 }
 

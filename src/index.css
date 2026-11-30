@@ -13,6 +13,38 @@
 /* The text face of articles and cards: Newsreader (EB Garamond before). */
 :root {
   --text-font: 'Newsreader', 'EB Garamond', serif;
+  /* The ink everything is written and drawn in: plain black on the paper. */
+  --ink: #000;
+  color-scheme: light;
+}
+
+/* Dark mode (ThemeToggle.jsx; index.html sets data-theme before the page
+   draws): the paper turns to a warm black and the ink to the light paper's
+   cream. The red is lifted a little, so it holds on the dark. Website only
+   for now, so these stay here rather than in shared/tokens.js. */
+:root[data-theme='dark'] {
+  --paper: #121210;
+  --ink: #F2F0E1;
+  --red: #FF4136;
+  color-scheme: dark;
+}
+
+/* The drawings (card illustrations, portraits) are black ink on light: in
+   the dark they are turned to light ink, hue kept, and screened so their
+   ground melts into the paper. */
+:root[data-theme='dark'] .article-image > img,
+:root[data-theme='dark'] .portrait-still,
+:root[data-theme='dark'] .portrait-layer {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+
+/* Switching themes crossfades the whole page (ThemeToggle.jsx, through a
+   view transition where the browser has them). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 /* Framer "appear" effects: rise from y offset while fading in.
@@ -49,7 +81,7 @@
 
 html, body {
   background-color: var(--paper);
-  color: #000;
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scrollbar-width: none;

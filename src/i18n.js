@@ -19,6 +19,10 @@ export const i18n = {
     menuNeighborhood: 'Neighborhood',
     // An article's back arrow, for screen readers.
     back: 'Back',
+    // The light / dark switch (ThemeToggle.jsx), for screen readers: what
+    // a click turns on.
+    darkMode: 'Dark mode',
+    lightMode: 'Light mode',
     // The footer (Footer.jsx): its two columns' headings and the e-mail
     // link.
     footer: {
@@ -35,6 +39,8 @@ export const i18n = {
     about: 'A Propos',
     menuNeighborhood: 'Voisinage',
     back: 'Retour',
+    darkMode: 'Mode sombre',
+    lightMode: 'Mode clair',
     footer: {
       sections: 'Rubriques',
       paper: 'Le journal',

@@ -1,0 +1,48 @@
+/* The light / dark switch (ThemeToggle.jsx): the drawn half-inked circle,
+   standing on the line's baseline like the language beside it. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  /* 12px more to tap all round, as the phone's language switch. */
+  padding: 12px;
+  margin: -12px;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.theme-toggle svg {
+  display: block;
+  overflow: visible;
+  transition: transform 600ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+/* Dark: half a turn, the inked half on the right. */
+.theme-toggle--dark svg {
+  transform: rotate(180deg);
+}
+
+.theme-toggle:hover {
+  color: var(--red);
+}
+
+.theme-toggle:active {
+  opacity: 0.55;
+}
+
+.theme-toggle:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: -6px;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle svg {
+    transition: none;
+  }
+}

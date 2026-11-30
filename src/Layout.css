@@ -24,7 +24,7 @@
   left: 0;
   right: 0;
   height: var(--header-fade);
-  background: linear-gradient(var(--paper), rgba(255, 255, 242, 0));
+  background: linear-gradient(var(--paper), color-mix(in srgb, var(--paper) 0%, transparent));
   pointer-events: none;
 }
 
@@ -53,65 +53,16 @@
   font-size: 32px;
   letter-spacing: 0em;
   line-height: 1.2em;
-  color: #000;
+  color: var(--ink);
   text-align: center;
   justify-self: center;
 }
 
 .header-meta {
   display: flex;
-  gap: 25px;  /* Framer's 27px minus the width our "▾" glyph adds to the selector */
+  gap: 25px;
   align-items: center;
   justify-self: end;
-}
-
-.lang-menu {
-  position: relative;
-  display: inline-flex;
-}
-
-/* The other language sits in a 55px row that opens 20px below the header. */
-.lang-menu .lang-option {
-  position: absolute;
-  top: 58px;            /* selector sits ~22px into the 60px row; Framer's row top is at 80px */
-  right: 0;
-  height: 55px;
-  padding: 0 4px;
-  background: var(--paper);
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-
-.lang-menu .lang-option--open {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.lang-selector,
-.lang-option {
-  border: none;
-  background: none;
-  padding: 0;
-  font-family: 'EB Garamond', serif;
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 1.2em;
-  color: #000;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.lang-menu .lang-option {
-  padding: 0 4px;
-  background: var(--paper);
-}
-
-.lang-selector:hover,
-.lang-option:hover {
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
 .sections-nav {
@@ -132,7 +83,7 @@
   width: 100%;
   height: 8px;
   margin: -4px 0;
-  color: #000;
+  color: var(--ink);
   /* Above the paper's fade, which starts at the header's foot. */
   position: relative;
   z-index: 1;
@@ -147,7 +98,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.1;
-  color: #000;
+  color: var(--ink);
   text-decoration: none;
   background: none;
   border: none;
@@ -170,9 +121,7 @@
 /* The one-row header's pieces exist only on wide screens (below). */
 .header-links,
 .header-rule,
-.header-rule-phone,
-.lang-switch,
-.lang-pair {
+.header-rule-phone {
   display: none;
 }
 
@@ -224,52 +173,11 @@
     width: calc(100% - 100px);
     height: 8px;
     margin: -4px 50px 0;
-    color: #000;
-  }
-
-  /* The language: "FR / EN" in the links' type, the current one in red, in
-     place of the menu. */
-  .lang-menu {
-    display: none;
-  }
-
-  .lang-pair {
-    display: inline-flex;
-    align-items: baseline;
-  }
-
-  .lang-pair-option,
-  .lang-pair-sep {
-    padding: 0;
-    border: none;
-    background: none;
-    font-family: 'Averia Libre', sans-serif;
-    font-weight: 400;
-    font-size: 14px;
-    letter-spacing: 0.06em;
-    line-height: 1.1;
-    color: #000;
-  }
-
-  .lang-pair-sep {
-    margin: 0 8px;
-  }
-
-  .lang-pair-option {
-    cursor: pointer;
-  }
-
-  .lang-pair-option:hover,
-  .lang-pair-option--current {
-    color: var(--red);
-  }
-
-  .lang-pair-option--current {
-    cursor: default;
+    color: var(--ink);
   }
 }
 
-/* Tablet (750–999): the language selector at the right, the wordmark stays
+/* Tablet (750–999): the language at the right, the wordmark stays
    centred; nav gaps tighten to 35px. */
 @media (min-width: 750px) and (max-width: 999.98px) {
   .header-top {
@@ -287,11 +195,7 @@
   .header-meta {
     flex: 1;
     gap: 15px;
-  }
-
-  .header-meta .lang-menu {
-    order: 1;
-    margin-left: auto;
+    justify-content: flex-end;
   }
 
   .sections-nav {
@@ -313,41 +217,6 @@
     align-content: center;
   }
 
-  /* The app's language switch in place of the selector: "FR EN" in the
-     cards' category type at 16px, black, the other language faint. It ends
-     28px from the edge, and fades while pressed, as in the app (PRESS). */
-  .lang-menu {
-    display: none;
-  }
-
-  .lang-switch {
-    display: inline-flex;
-    gap: 7px;
-    /* The app's hitSlop: 12px more to tap all round. */
-    padding: 12px;
-    margin: -12px 1px -12px -12px;
-    border: none;
-    background: none;
-    font-family: 'Averia Libre', sans-serif;
-    font-weight: 400;
-    font-size: 16px;
-    letter-spacing: -0.05em;
-    line-height: 1.1;
-    text-transform: uppercase;
-    color: #000;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    transition: opacity 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
-  }
-
-  .lang-switch:active {
-    opacity: 0.55;
-  }
-
-  .lang-switch-faint {
-    color: rgba(0, 0, 0, 0.35);
-  }
-
   /* Under it, the app's masthead line (mobile/src/Masthead.js) in place of
      the border: the hand-drawn rule stretched edge to edge. Its 8px box is
      centred on the row's foot and takes no room, so the header stays 60px. */
@@ -356,7 +225,7 @@
     width: 100%;
     height: 8px;
     margin: -4px 0;
-    color: #000;
+    color: var(--ink);
     /* Above the paper's fade, which starts at the row's foot. */
     position: relative;
     z-index: 1;
@@ -376,4 +245,80 @@
     display: none;
   }
 
+}
+
+/* ── Light / dark switch (ThemeToggle.jsx) ───────────────────────────────── */
+
+/* Below 1400px it stands in the first column, where the menu stood, 28px
+   from the edge on phones as the menu icon did; from 1400px, where the
+   rubriques take that column, it ends the row after the language. */
+.header .theme-toggle--start {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  margin-left: 1px; /* 15px of padding + 13px, less the 12px tap margin */
+}
+
+.header .theme-toggle--end {
+  display: none;
+}
+
+@media (min-width: 1400px) {
+  .header .theme-toggle--start {
+    display: none;
+  }
+
+  .header .theme-toggle--end {
+    display: inline-flex;
+    /* On the baseline row, centred on the capitals' height. */
+    align-self: center;
+    margin-left: -18px; /* 32px gap, less the tap margin, plus 2 */
+  }
+}
+
+/* ── Language (Layout.jsx) ──────────────────────────────────────────────── */
+
+/* Two drawn speech bubbles, the theme switch's size and weight: a click
+   opens the page in the other language. Red under the pointer, as the nav
+   links; it fades while pressed, as the app's switch did. It ends 28px from
+   the edge below 1400px (15px of padding + 13px, less the 12px tap
+   margin), as "FR EN" did on phones. */
+.lang-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  padding: 12px;
+  margin: -12px 1px -12px -12px;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.lang-icon svg {
+  display: block;
+  overflow: visible;
+}
+
+.lang-icon:hover {
+  color: var(--red);
+}
+
+.lang-icon:active {
+  opacity: 0.55;
+}
+
+.lang-icon:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: -6px;
+}
+
+/* From 1400px it sits between the links and the theme switch. */
+@media (min-width: 1400px) {
+  .lang-icon {
+    margin: -12px;
+  }
 }

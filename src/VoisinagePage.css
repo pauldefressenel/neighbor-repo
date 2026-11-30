@@ -4,7 +4,7 @@
 .voisinage-content {
   width: min(440px, 100%);
   margin: 13px auto 0;
-  color: #000;
+  color: var(--ink);
   animation: appear-5 0.2s var(--ease-spring) 0.5s both;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .voisinage-input::placeholder {
-  color: rgba(0, 0, 0, 0.35);
+  color: color-mix(in srgb, var(--ink) 35%, transparent);
 }
 
 .voisinage-input-rule {
@@ -105,7 +105,7 @@
   margin-top: 40px;
   border: none;
   border-radius: 27px;
-  background: #000;
+  background: var(--ink);
   color: var(--paper);
   font-family: 'NeighborFont', serif;
   font-size: 24px;

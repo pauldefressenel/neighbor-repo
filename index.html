@@ -9,6 +9,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Averia+Libre&family=Averia+Serif+Libre&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400..500&family=Geist+Mono:wght@500;700&family=New+Amsterdam&display=swap" rel="stylesheet" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Neighbor</title>
+    <!-- The theme, before the page draws (no flash of the other one): the
+         reader's choice, else their system's. ThemeToggle.jsx changes it. -->
+    <script>
+      (function () {
+        var theme
+        try { theme = localStorage.getItem('theme') } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -8,7 +8,7 @@
   align-items: center;
   gap: 14px;
   text-align: center;
-  color: #000;
+  color: var(--ink);
 }
 
 /* The page title's asterisk (PageTitle.css), 18px more above the wordmark. */
@@ -24,7 +24,7 @@
   font-size: 30px;
   letter-spacing: -0.03em;
   line-height: 1.1;
-  color: #000;
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -35,7 +35,7 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.1;
-  color: rgba(0, 0, 0, 0.4);
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
 }
 
 @media (min-width: 700px) and (max-width: 899.98px) {

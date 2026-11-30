@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { NavLink, Link, Navigate, Routes, Route, useParams, useNavigate, useLocation } from 'react-router-dom'
 import { i18n } from './i18n'
 import { ABOUT_OPEN, LEGACY_SECTIONS, NEIGHBORHOOD_OPEN } from './sections'
@@ -12,6 +11,8 @@ import VoisinagePage from './VoisinagePage'
 import Footer from './Footer'
 import Rule from './Rule'
 import RubriqueSwitch from './RubriqueSwitch'
+import ThemeToggle from './ThemeToggle'
+import languageIcon from './languageIcons'
 
 // A La Une / Latest, first in the nav: the home page.
 const latest = (t) => ({ label: t.latest, value: '', home: true })
@@ -62,7 +63,6 @@ function LegacySection({ to }) {
 export default function Layout() {
   const { lang } = useParams()
   const navigate = useNavigate()
-  const [langOpen, setLangOpen] = useState(false)
   const t = i18n[lang] ?? i18n.en
 
   const other = i18n[t.switchTo]
@@ -75,7 +75,6 @@ export default function Layout() {
   // rubrique: the translation has another slug, if there is one. As in the
   // app (mobile/src/Masthead.js). It opened the home page at first.
   const switchLanguage = () => {
-    setLangOpen(false)
     // Remembered for a year: the bare address (middleware.js, App.jsx) opens
     // in this language rather than the one picked by location.
     document.cookie = `lang=${t.switchTo}; path=/; max-age=31536000; samesite=lax`
@@ -88,57 +87,32 @@ export default function Layout() {
     <div className="page">
       <header className="header">
         <div className="header-top">
+          {/* Below 1400px: the light / dark switch in the first column, left
+              empty since the menu went. */}
+          <ThemeToggle t={t} className="theme-toggle--start" />
           <HeaderLinks items={wideLinks(t).left} lang={lang} className="header-links header-links--left" />
           <Link to={`/${lang}`} className="site-title">
             The Neighbor
           </Link>
           <div className="header-meta">
             <HeaderLinks items={wideLinks(t).right} lang={lang} className="header-links" />
-            {/* Framer: the selector opens a row with the other language rather than switching outright. */}
-            <span className="lang-menu">
-              <button
-                type="button"
-                className="lang-selector"
-                aria-haspopup="menu"
-                aria-expanded={langOpen}
-                onClick={() => setLangOpen((open) => !open)}
-              >
-                {t.language} ▾
-              </button>
-              <button
-                type="button"
-                className={`lang-option${langOpen ? ' lang-option--open' : ''}`}
-                tabIndex={langOpen ? 0 : -1}
-                onClick={switchLanguage}
-              >
-                {other.language}
-              </button>
-            </span>
-            {/* Phones: the app's switch (mobile/src/Masthead.js), both
-                languages with the other one faint; a tap anywhere on the pair
-                switches. */}
-            <button type="button" className="lang-switch" aria-label={other.language} onClick={switchLanguage}>
-              <span className={lang === 'en' ? 'lang-switch-faint' : undefined}>FR</span>
-              <span className={lang !== 'en' ? 'lang-switch-faint' : undefined}>EN</span>
+            {/* The language: two drawn speech bubbles; a click opens the
+                page in the other language. It took the place of Framer's
+                selector, the app's "FR EN" (phones) and "FR / EN" (from
+                1400px). */}
+            <button type="button" className="lang-icon" aria-label={other.language} title={other.language} onClick={switchLanguage}>
+              <svg width={languageIcon.width} height={languageIcon.height} viewBox={languageIcon.viewBox} fill="none" aria-hidden="true">
+                <path
+                  d={languageIcon.d}
+                  stroke="currentColor"
+                  strokeWidth={languageIcon.strokeWidth}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
-            {/* Wide screens: both languages, the current one in red; one click
-                switches (chosen over the menu above, which they hide). */}
-            <span className="lang-pair">
-              {['fr', 'en'].map((code, i) => (
-                <span key={code} className="lang-pair-item">
-                  {i > 0 && <span className="lang-pair-sep" aria-hidden="true">/</span>}
-                  <button
-                    type="button"
-                    className={`lang-pair-option${code === lang ? ' lang-pair-option--current' : ''}`}
-                    aria-current={code === lang ? 'true' : undefined}
-                    aria-label={i18n[code].language}
-                    onClick={code === lang ? undefined : switchLanguage}
-                  >
-                    {code.toUpperCase()}
-                  </button>
-                </span>
-              ))}
-            </span>
+            {/* From 1400px: the switch after the language, at the row's end. */}
+            <ThemeToggle t={t} className="theme-toggle--end" />
           </div>
         </div>
         {/* 750–1399: the hand-drawn line under the wordmark's row, and
