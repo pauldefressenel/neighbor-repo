@@ -1,15 +1,17 @@
 import { i18n as shared } from '../shared/i18n.js'
 import { RUBRIQUES } from '../shared/sections.js'
+import { FIVE_OPEN } from './sections.js'
 
 // The strings shared with the app (shared/i18n.js), plus the site's own.
 // `sections` is the nav: the three rubriques (shared/sections.js). The
 // Neighborhood is drawn by the site rather than sourced from Sanity, and joins
 // the nav only once NEIGHBORHOOD_OPEN (sections.js) is true.
-// Five (five.js, FivePage.jsx) follows them: the website's own, not from
-// Sanity, so not in shared/sections.js (nor in the app or the Studio).
+// Five (five.js, FivePage.jsx) follows them once FIVE_OPEN (sections.js) is
+// true: the website's own, not from Sanity, so not in shared/sections.js
+// (nor in the app or the Studio).
 const nav = (lang) => [
   ...RUBRIQUES.map((r) => ({ label: r.label[lang], value: r.slug.en })),
-  { label: 'Five', value: 'five' },
+  ...(FIVE_OPEN ? [{ label: 'Five', value: 'five' }] : []),
 ]
 
 export const i18n = {

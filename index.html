@@ -10,9 +10,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Neighbor</title>
     <!-- The theme, before the page draws (no flash of the other one): the
-         reader's choice, else their system's. ThemeToggle.jsx changes it. -->
+         reader's choice, else their system's. ThemeToggle.jsx changes it.
+         While THEME_OPEN (src/sections.js) is false, always light; the
+         `flags` plugin in vite.config.js writes its value in below. -->
     <script>
       (function () {
+        if (!__THEME_OPEN__) {
+          document.documentElement.dataset.theme = 'light'
+          return
+        }
         var theme
         try { theme = localStorage.getItem('theme') } catch (e) {}
         if (theme !== 'dark' && theme !== 'light') {

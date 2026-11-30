@@ -22,7 +22,19 @@ const tokens = () => ({
   },
 })
 
+// Writes the work-in-progress switches of src/sections.js into index.html,
+// which runs before the app: `__THEME_OPEN__` becomes true or false. Read
+// afresh on each page load in development.
+const SECTIONS = fileURLToPath(new URL('./src/sections.js', import.meta.url))
+const flags = () => ({
+  name: 'flags',
+  async transformIndexHtml(html) {
+    const { THEME_OPEN } = await import(`${pathToFileURL(SECTIONS).href}?t=${Date.now()}`)
+    return html.replaceAll('__THEME_OPEN__', String(Boolean(THEME_OPEN)))
+  },
+})
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tokens()],
+  plugins: [react(), tokens(), flags()],
 })

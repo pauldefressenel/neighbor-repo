@@ -1,6 +1,6 @@
 import { NavLink, Link, Navigate, Routes, Route, useParams, useNavigate, useLocation } from 'react-router-dom'
 import { i18n } from './i18n'
-import { ABOUT_OPEN, LEGACY_SECTIONS, NEIGHBORHOOD_OPEN } from './sections'
+import { ABOUT_OPEN, FIVE_OPEN, LEGACY_SECTIONS, NEIGHBORHOOD_OPEN, THEME_OPEN } from './sections'
 import './Layout.css'
 import SectionPage from './SectionPage'
 import ArticlePage from './ArticlePage'
@@ -93,7 +93,7 @@ export default function Layout() {
         <div className="header-top">
           {/* Below 1400px: the light / dark switch in the first column, left
               empty since the menu went. */}
-          <ThemeToggle t={t} className="theme-toggle--start" />
+          {THEME_OPEN && <ThemeToggle t={t} className="theme-toggle--start" />}
           <HeaderLinks items={wideLinks(t).left} lang={lang} className="header-links header-links--left" />
           <Link to={`/${lang}`} className="site-title">
             The Neighbor
@@ -116,7 +116,7 @@ export default function Layout() {
               </svg>
             </button>
             {/* From 1400px: the switch after the language, at the row's end. */}
-            <ThemeToggle t={t} className="theme-toggle--end" />
+            {THEME_OPEN && <ThemeToggle t={t} className="theme-toggle--end" />}
           </div>
         </div>
         {/* 750–1399: the hand-drawn line under the wordmark's row, and
@@ -157,8 +157,11 @@ export default function Layout() {
         <Route index element={<LatestPage key={useLocation().pathname} />} />
         <Route path="about" element={ABOUT_OPEN ? <AboutPage /> : <Navigate to={`/${lang}`} replace />} />
         <Route path="privacy" element={<PrivacyPage />} />
-        <Route path="five" element={<FivePage />} />
-        <Route path="five/:painter" element={<FivePainterPage key={useLocation().pathname} />} />
+        <Route path="five" element={FIVE_OPEN ? <FivePage /> : <Navigate to={`/${lang}`} replace />} />
+        <Route
+          path="five/:painter"
+          element={FIVE_OPEN ? <FivePainterPage key={pathname} /> : <Navigate to={`/${lang}`} replace />}
+        />
         <Route
           path="neighborhood"
           element={NEIGHBORHOOD_OPEN ? <VoisinagePage /> : <Navigate to={`/${lang}`} replace />}

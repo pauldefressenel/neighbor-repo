@@ -17,6 +17,17 @@ export const rubriqueOf = (section) =>
 export const NEIGHBORHOOD_OPEN = false
 export const ABOUT_OPEN = false
 
+// Work in progress, kept off the public site until it is finished: set to
+// true to work on it (in development, or to put it out).
+// THEME_OPEN: the light / dark switch in the header (ThemeToggle.jsx). Off,
+// there is no switch and the site is always light, whatever the reader's
+// system or an earlier choice says (index.html reads this through the
+// `flags` plugin in vite.config.js).
+// FIVE_OPEN: Five (FivePage.jsx, FivePainterPage.jsx). Off, it is left out
+// of the nav and the sitemap, and its URLs go to the homepage.
+export const THEME_OPEN = false
+export const FIVE_OPEN = false
+
 // The website's old section URLs, before the rubriques. vercel.json redirects
 // them in production; Layout does the same in development.
 export const LEGACY_SECTIONS = {
