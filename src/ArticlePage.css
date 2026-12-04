@@ -155,15 +155,19 @@
   -webkit-hyphenate-limit-lines: 1;
 }
 
+/* Each paragraph after the first opens on an indent (alinéa), with no gap
+   between them, as on phones. (A 1.4em gap marked them at first.) */
 .article-page-body p + p {
-  margin-top: 1.4em;
+  text-indent: 1.5em;
 }
 
 /* The drop cap: a NeighborFont letter over the first two lines. A J's
    tail reaches left of the text, which Safari cut off at the letter's box:
    the box is widened 14px to the left and pulled back as much, so the
-   letter stays put. */
-.article-page-body > p:first-child::first-letter {
+   letter stays put. An article can make it longer (dropCapLength, "M.",
+   "11:34"): its characters are then a span of their own, set the same. */
+.article-page-body:not(.article-page-body--long-cap) > p:first-child::first-letter,
+.article-drop-cap {
   float: left;
   font-family: 'NeighborFont', serif;
   font-size: 64px;
@@ -213,24 +217,17 @@
   /* The text four pixels closer: 27px lines. */
   .article-page-body,
   .article-page-poem p {
+    font-size: 21px;
     line-height: 27px;
   }
 
-  /* No drop cap: each paragraph opens on an indent (alinéa) instead. */
-  .article-page-body > p:first-child::first-letter {
-    float: none;
-    font: inherit;
-    margin: 0;
-    padding: 0;
-  }
-
-  .article-page-body p {
-    text-indent: 1.5em;
-  }
-
-  /* The indent marks the paragraph, so no gap between them. */
-  .article-page-body p + p {
-    margin-top: 0;
+  /* The drop cap over two of the closer 27px lines. (Phones had no drop
+     cap at first, an indent opening the first paragraph too.) */
+  .article-page-body:not(.article-page-body--long-cap) > p:first-child::first-letter,
+  .article-drop-cap {
+    font-size: 56px;
+    line-height: 45px;
+    margin-top: 5px;
   }
 }
 

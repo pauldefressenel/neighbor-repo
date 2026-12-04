@@ -76,7 +76,7 @@ export default function ArticlePage() {
         title={shown.title}
         date={date}
       />
-      {article && <ArticleText body={article.body ?? []} poems={article.poems ?? []} />}
+      {article && <ArticleText body={article.body ?? []} poems={article.poems ?? []} dropCapLength={article.dropCapLength} />}
     </main>
   )
 }
@@ -101,16 +101,20 @@ export function ArticleHeading({ category, byline, title, date }) {
 const components = {
   marks: {
     citation: ({ children }) => <cite className="article-citation">{children}</cite>,
+    dropCap: ({ children }) => <span className="article-drop-cap">{children}</span>,
   },
 }
 
 // The running text, also About's: the paragraphs, the first opening on a
-// drop cap, then any poems.
-export function ArticleText({ body = [], poems = [] }) {
+// drop cap, then any poems. The drop cap is the first letter (CSS's
+// ::first-letter), or the first `dropCapLength` characters when the
+// article asks for more ("M.", "11:34"), marked as a span of their own.
+export function ArticleText({ body = [], poems = [], dropCapLength = 1 }) {
+  const long = dropCapLength > 1
   return (
     <div className="article-page-text">
-      <div className="article-page-body">
-        <PortableText value={body} components={components} />
+      <div className={long ? 'article-page-body article-page-body--long-cap' : 'article-page-body'}>
+        <PortableText value={long ? markDropCap(body, dropCapLength) : body} components={components} />
       </div>
       {poems.map((poem) => (
         <div key={poem._key} className="article-page-poem">
@@ -120,4 +124,31 @@ export function ArticleText({ body = [], poems = [] }) {
       ))}
     </div>
   )
+}
+
+// The body with the first block's first `length` characters (after any
+// leading spaces) marked `dropCap`, splitting its spans where they fall.
+function markDropCap(body, length) {
+  const index = body.findIndex((block) => block._type === 'block')
+  if (index < 0) return body
+  const block = body[index]
+  const text = (block.children ?? []).map((span) => span.text ?? '').join('')
+  const start = text.length - text.trimStart().length
+  const end = start + length
+  const children = []
+  let pos = 0
+  for (const span of block.children ?? []) {
+    const spanText = span.text ?? ''
+    const from = pos
+    const to = pos + spanText.length
+    pos = to
+    const cuts = [from, Math.min(Math.max(start, from), to), Math.min(Math.max(end, from), to), to]
+    for (let i = 0; i < 3; i++) {
+      if (cuts[i + 1] <= cuts[i]) continue
+      const piece = { ...span, _key: `${span._key}-${i}`, text: spanText.slice(cuts[i] - from, cuts[i + 1] - from) }
+      if (i === 1) piece.marks = [...(span.marks ?? []), 'dropCap']
+      children.push(piece)
+    }
+  }
+  return body.map((b, i) => (i === index ? { ...block, children } : b))
 }

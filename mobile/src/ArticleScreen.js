@@ -76,7 +76,7 @@ export default function ArticleScreen({ lang, slug }) {
           <LateSpinner style={styles.center} />
         ) : (
           <Rise step={steps.body}>
-            <ArticleText body={article.body ?? []} poems={article.poems ?? []} />
+            <ArticleText body={article.body ?? []} poems={article.poems ?? []} dropCapLength={article.dropCapLength} />
           </Rise>
         )}
       </ScrollView>

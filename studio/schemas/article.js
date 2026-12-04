@@ -92,6 +92,14 @@ export const article = defineType({
       hidden: ({ document }) => !document?.mainImage,
     }),
     defineField({
+      name: 'dropCapLength',
+      title: 'Drop cap length',
+      description: 'How many characters the large first letter takes, counted from the start of the text, punctuation included: 1 for a letter, 2 for "M.", 5 for "11:34".',
+      type: 'number',
+      initialValue: 1,
+      validation: Rule => Rule.integer().min(1).max(12),
+    }),
+    defineField({
       name: 'body',
       title: 'Body',
       type: 'array',

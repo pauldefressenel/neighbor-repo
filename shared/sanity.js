@@ -47,6 +47,7 @@ export const fetchArticle = (client, slug) =>
   client.fetch(
     `*[_type == "article" && slug.current == $slug][0] {
       ${CARD},
+      dropCapLength,
       body,
       poems
     }`,

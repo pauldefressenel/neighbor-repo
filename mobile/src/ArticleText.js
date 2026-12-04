@@ -5,13 +5,13 @@ import { colors, fonts } from './theme'
 // The running text of an article (ArticleScreen.js) and of A Propos: Portable
 // Text paragraphs in EB Garamond, the first opening on a drop cap, then any
 // poems.
-export default function ArticleText({ body = [], poems = [] }) {
+export default function ArticleText({ body = [], poems = [], dropCapLength }) {
   const paragraphs = body.filter((block) => block._type === 'block')
   return (
     <>
       {paragraphs.map((block, i) =>
         i === 0 ? (
-          <DropCapParagraph key={block._key} spans={block.children ?? []} />
+          <DropCapParagraph key={block._key} spans={block.children ?? []} length={dropCapLength} />
         ) : (
           <Text key={block._key} style={styles.paragraph}>
             <Spans spans={block.children ?? []} />
@@ -90,9 +90,13 @@ const sliceSpans = (spans, start, end) => {
 // lines that fit beside it are drawn there, and the rest runs full width
 // underneath. Until that's measured the paragraph is held back, so it never
 // jumps.
-function DropCapParagraph({ spans }) {
+// `length` (the article's dropCapLength, from the Studio) takes that many
+// characters instead, after any leading spaces; at 1 or unset, DROPPED
+// picks them.
+function DropCapParagraph({ spans, length }) {
   const text = spans.map((span) => span.text ?? '').join('')
-  const capLength = text.match(DROPPED)?.[0].length ?? 0
+  const leading = text.length - text.trimStart().length
+  const capLength = length > 1 ? Math.min(text.length, leading + length) : text.match(DROPPED)?.[0].length ?? 0
   const [width, setWidth] = useState(0)
   const [capWidth, setCapWidth] = useState(0)
   const [split, setSplit] = useState(null)
