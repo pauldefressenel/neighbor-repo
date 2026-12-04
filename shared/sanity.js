@@ -20,6 +20,7 @@ const CARD = `
   excerpt,
   mainImage,
   illustrationScale,
+  illustrationGap,
   publishedAt
 `
 

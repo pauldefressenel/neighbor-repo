@@ -89,7 +89,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: var(--card-image-gap) 0;
+  /* Times the article's illustrationGap (ArticleCard.jsx), 1 when unset. */
+  margin: calc(var(--card-image-gap) * var(--image-gap-scale, 1)) 0;
 }
 
 .article-image > img {
@@ -195,7 +196,7 @@
   /* More room around the illustration than on a phone. The drawing stays
      centred in its box (at the left, in line with the text, was tried). */
   .article-image {
-    margin: 36px 0;
+    margin: calc(36px * var(--image-gap-scale, 1)) 0;
   }
 }
 

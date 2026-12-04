@@ -20,7 +20,7 @@ import { usePaperless } from './paperless'
 // the card separates it from the one before (on phones the first card has
 // none); on wider screens the first card of each row stretches it across the
 // grid (SectionPage.css).
-export default function ArticleCard({ category, title, excerpt, author, mainImage, illustrationScale, publishedAt, slug, language, section, picture, pictureStyle, appearIndex, riseOnScroll }) {
+export default function ArticleCard({ category, title, excerpt, author, mainImage, illustrationScale, illustrationGap, publishedAt, slug, language, section, picture, pictureStyle, appearIndex, riseOnScroll }) {
   const t = i18n[language] ?? i18n.en
   // On a page that builds up, the first cards rise in as in the app, once the
   // title's asterisk is up, or at once if they arrived later than that. With
@@ -111,7 +111,7 @@ export default function ArticleCard({ category, title, excerpt, author, mainImag
       {picture
         ? <div className="article-picture" style={pictureStyle}>{picture}</div>
         : mainImage
-          ? <Illustration image={mainImage} scale={illustrationScale} title={title} />
+          ? <Illustration image={mainImage} scale={illustrationScale} gap={illustrationGap} title={title} />
           : <div className="article-image article-image--placeholder" />}
       {author && <p className="article-author">{t.by} {author}</p>}
       {publishedAt && <p className="article-date">{longDate(publishedAt, language)}</p>}
@@ -121,12 +121,14 @@ export default function ArticleCard({ category, title, excerpt, author, mainImag
 
 // The drawing in a box just as tall as it (shared/illustration.js). In dark
 // mode, without its paper (paperless.js); it waits unseen while that is made.
-function Illustration({ image, scale, title }) {
+// `gap` (the article's illustrationGap, 1 when unset) scales the room above
+// and below it.
+function Illustration({ image, scale, gap, title }) {
   const { aspect, width } = illustrationSize(image, scale)
   const original = urlFor(image).width(1200).url()
   const src = usePaperless(original)
   return (
-    <div className="article-image" style={{ aspectRatio: aspect }}>
+    <div className="article-image" style={{ aspectRatio: aspect, '--image-gap-scale': gap ?? 1 }}>
       <img
         src={src ?? original}
         alt={title}

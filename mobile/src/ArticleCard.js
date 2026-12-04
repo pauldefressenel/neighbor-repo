@@ -25,7 +25,7 @@ export const articleDate = (iso, lang) => longDate(iso, lang === 'en' ? 'en' : '
 // then the category, title and excerpt, and the author and date, centred, at
 // the foot of the card's box however tall it is made (the Portraits
 // slideshow, set aside, made every card as tall as the tallest).
-export default function ArticleCard({ category, title, excerpt, author, mainImage, illustrationScale, publishedAt, picture, pictureInset, pictureFirst }) {
+export default function ArticleCard({ category, title, excerpt, author, mainImage, illustrationScale, illustrationGap, publishedAt, picture, pictureInset, pictureFirst }) {
   const { lang } = useGlobalSearchParams()
   const t = i18n[lang] ?? i18n.fr
   const date = publishedAt ? articleDate(publishedAt, lang) : null
@@ -75,7 +75,7 @@ export default function ArticleCard({ category, title, excerpt, author, mainImag
           </View>
         ) : (
           <Pressed>
-            <Illustration title={title} mainImage={mainImage} scale={illustrationScale} />
+            <Illustration title={title} mainImage={mainImage} scale={illustrationScale} gap={illustrationGap} />
           </Pressed>
         )}
         <Pressed>
@@ -99,11 +99,13 @@ const SIGNATURE_GAP = 30
 
 // As on the website: the drawing in a box the card's width and just as tall
 // as it (shared/illustration.js), so the text keeps its distance from it.
-function Illustration({ title, mainImage, scale }) {
+// `gap` (the article's illustrationGap, 1 when unset) scales that distance.
+function Illustration({ title, mainImage, scale, gap = 1 }) {
   if (!mainImage) return <View style={[styles.image, styles.placeholder]} />
   const { aspect, width } = illustrationSize(mainImage, scale)
+  const room = gap === 1 ? null : { marginTop: card.imageGap * (gap ?? 1) - GARAMOND_RISE, marginBottom: card.imageGap * (gap ?? 1) + GARAMOND_RISE }
   return (
-    <View style={[styles.image, styles.imageBox, { aspectRatio: aspect }]}>
+    <View style={[styles.image, styles.imageBox, { aspectRatio: aspect }, room]}>
       <Image style={{ width: `${width * 100}%`, height: '100%' }} source={urlFor(mainImage).width(1200).url()} contentFit="contain" accessibilityLabel={title} transition={200} />
     </View>
   )

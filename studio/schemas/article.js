@@ -81,6 +81,17 @@ export const article = defineType({
       hidden: ({ document }) => !document?.mainImage,
     }),
     defineField({
+      name: 'illustrationGap',
+      title: 'Illustration spacing',
+      description: 'The room above and below the drawing on its card. At 1 it is the standard room every card has; slide right for more, left for less.',
+      type: 'number',
+      initialValue: 1,
+      options: { min: 0, max: 2, step: 0.05, default: 1 },
+      components: { input: ScaleSlider },
+      validation: Rule => Rule.min(0).max(2),
+      hidden: ({ document }) => !document?.mainImage,
+    }),
+    defineField({
       name: 'body',
       title: 'Body',
       type: 'array',
