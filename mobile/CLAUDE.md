@@ -17,8 +17,11 @@ so skip `tsc`. ESLint is not set up yet: `npx expo lint` would install and
 configure it on its first run. `eas.json` has development, preview and
 production profiles; build numbers are kept by EAS (`appVersionSource:
 remote`, `autoIncrement`). The app is iPhone only (`supportsTablet: false`)
-and declares no non-exempt encryption. Build 1.0.0 (2) is in App Store
-Connect, with Expo's placeholder icon; it has not been sent for review.
+and declares no non-exempt encryption. Version 1.0.0 (build 4, the
+dinosaur icon) is on the App Store since November 2026, under the developer
+account "Paul de Fressenel" (App Store Connect app 6832768670). Later
+fixes go out with EAS Update when they are JavaScript only (below);
+anything else takes a new version and a new review.
 
 EAS Update is set up (`expo-updates`, `updates.url` in `app.json`, a
 `channel` per build profile). Changes to the JavaScript alone reach phones
