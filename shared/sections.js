@@ -32,6 +32,7 @@ export const RUBRIQUES = [
       { fr: 'MUSIQUE', en: 'MUSIC' },
       { fr: 'ARTS CROISÉS', en: 'CROSSROADS' },
       { fr: 'ENTRETIEN', en: 'INTERVIEW' },
+      { fr: 'ESSAI CULTUREL', en: 'CULTURAL ESSAY' },
     ],
   },
   {
