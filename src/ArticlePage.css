@@ -155,10 +155,12 @@
   -webkit-hyphenate-limit-lines: 1;
 }
 
-/* Each paragraph after the first opens on an indent (alinéa), with no gap
-   between them, as on phones. (A 1.4em gap marked them at first.) */
+/* Each paragraph after the first opens on an indent (alinéa), a little
+   apart from the one before: half an em, well under a line. (A 1.4em gap
+   marked them at first, then the indent alone.) */
 .article-page-body p + p {
   text-indent: 1.5em;
+  margin-top: 0.5em;
 }
 
 /* The drop cap: a NeighborFont letter over the first two lines. A J's
@@ -212,6 +214,12 @@
     width: calc(100% - 40px);
     margin-top: 60px;
     --article-title-size: 48px;
+  }
+
+  /* The text (and any poems) 5px further in than the heading: 25px from
+     each edge. */
+  .article-page-text {
+    margin: 0 5px;
   }
 
   /* The text four pixels closer: 27px lines. */
