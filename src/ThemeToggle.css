@@ -27,8 +27,12 @@
   transform: rotate(180deg);
 }
 
-.theme-toggle:hover {
-  color: var(--red);
+/* Red under a mouse only: a phone keeps a tapped button hovered until the
+   next tap elsewhere, so it stayed red. */
+@media (hover: hover) {
+  .theme-toggle:hover {
+    color: var(--red);
+  }
 }
 
 .theme-toggle:active {

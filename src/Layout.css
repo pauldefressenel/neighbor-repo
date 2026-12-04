@@ -316,8 +316,12 @@
   line-height: 1;
 }
 
-.lang-icon:hover {
-  color: var(--red);
+/* Red under a mouse only: a phone keeps a tapped button hovered until the
+   next tap elsewhere, so it stayed red. */
+@media (hover: hover) {
+  .lang-icon:hover {
+    color: var(--red);
+  }
 }
 
 .lang-icon:active {
