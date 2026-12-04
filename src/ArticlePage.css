@@ -229,6 +229,11 @@
     line-height: 27px;
   }
 
+  /* Ragged rather than justified, as in the app. Still hyphenated. */
+  .article-page-body {
+    text-align: left;
+  }
+
   /* The drop cap over two of the closer 27px lines. (Phones had no drop
      cap at first, an indent opening the first paragraph too.) */
   .article-page-body:not(.article-page-body--long-cap) > p:first-child::first-letter,
