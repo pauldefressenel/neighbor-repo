@@ -100,7 +100,9 @@ export default function Layout() {
           </Link>
           <div className="header-meta">
             <HeaderLinks items={wideLinks(t).right} lang={lang} className="header-links" />
-            {/* The language: two drawn speech bubbles; a click opens the
+            {/* The language: two drawn speech bubbles and the other
+                language's code (EN on a French page, FR on an English one),
+                the bubbles alone not saying what they do; a click opens the
                 page in the other language. It took the place of Framer's
                 selector, the app's "FR EN" (phones) and "FR / EN" (from
                 1400px). */}
@@ -114,6 +116,7 @@ export default function Layout() {
                   strokeLinejoin="round"
                 />
               </svg>
+              <span className="lang-code" aria-hidden="true">{t.switchTo.toUpperCase()}</span>
             </button>
             {/* From 1400px: the switch after the language, at the row's end. */}
             {THEME_OPEN && <ThemeToggle t={t} className="theme-toggle--end" />}

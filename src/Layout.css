@@ -303,6 +303,19 @@
   overflow: visible;
 }
 
+.lang-icon {
+  gap: 6px;
+}
+
+/* The other language's code after the bubbles, in the nav links' type. */
+.lang-code {
+  font-family: 'Averia Libre', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
 .lang-icon:hover {
   color: var(--red);
 }
