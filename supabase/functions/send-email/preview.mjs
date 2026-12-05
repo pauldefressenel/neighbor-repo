@@ -1,12 +1,9 @@
 // Writes preview.html beside this file: the letter as it arrives, in French
 // and English, with a code filled in, to look at in a browser before
-// deploying. Its boxes come from the website's dev server (npm run dev),
-// since they aren't online until the site is deployed.
+// deploying.
 //   node supabase/functions/send-email/preview.mjs
 import { writeFileSync } from 'node:fs'
 import { letter } from './letter.js'
-
-const ASSETS = 'http://localhost:5173/email'
 
 const cases = [
   ['fr', 'Français'],
@@ -16,7 +13,7 @@ const cases = [
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;')
 const frames = cases
   .map(([lang, label]) => {
-    const { subject, html } = letter({ lang, code: '482913', assets: ASSETS })
+    const { subject, html } = letter({ lang, code: '482913' })
     return `<figure><figcaption>${label} — <b>${subject}</b></figcaption><iframe srcdoc="${escape(html)}"></iframe></figure>`
   })
   .join('')

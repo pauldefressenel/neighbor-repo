@@ -1,19 +1,15 @@
 // The e-mail that carries the sign-in code, kept short (chosen on the
 // proposals sheet, public/email/options.html): on the site's paper, "Votre
-// code", the six digits each in a box drawn by hand, and one small grey
-// line under them. The code is also at the head of the subject, so it can
+// code", the six digits set wide apart, and one small grey line under them. The code is also at the head of the subject, so it can
 // be read from the notification. Used by index.ts (the Send Email Hook) and
 // by preview.mjs. Plain JavaScript with no imports, so Node can load it as
 // it is for the preview.
 //
 // E-mail apps load no web fonts (Gmail above all), so everything is in
 // fonts they have: Baskerville (Apple's; Times elsewhere) and the system's
-// sans. The boxes are images (public/email/box-b-1…6.png, served by the
-// website), laid behind digits that stay text, so the code can be copied
-// and iOS can offer it; an app that shows no background images (Outlook on
-// Windows) shows the digits alone.
-
-const ASSETS = 'https://www.theneighborr.com/email'
+// sans. The digits are text, so the code can be copied and iOS can offer
+// it. (They once stood in hand-drawn boxes, images an app holds back in the
+// spam folder; without them the letter reads the same everywhere.)
 
 const BASKERVILLE = "font-family:Baskerville,'Baskerville Old Face','Times New Roman',serif"
 const SANS = "font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
@@ -34,18 +30,14 @@ const WORDS = {
 }
 
 // The e-mail for one code: its subject, HTML and plain-text versions. Any
-// language but 'en' is French. `assets` is where the box images are found
-// (the preview points it at the dev server).
-export function letter({ lang, code, assets = ASSETS }) {
+// language but 'en' is French.
+export function letter({ lang, code }) {
   const en = lang === 'en'
   const w = WORDS[en ? 'en' : 'fr']
 
   const boxes = String(code)
     .split('')
-    .map((digit, i) => {
-      const box = `${assets}/box-b-${(i % 6) + 1}.png`
-      return `<td style="padding:0 3px"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="46" height="58" align="center" valign="middle" background="${box}" style="width:46px;height:58px;background-image:url('${box}');background-size:46px 58px;background-repeat:no-repeat;${BASKERVILLE};font-size:27px;line-height:58px;color:#000000">${digit}</td></tr></table></td>`
-    })
+    .map((digit) => `<td width="52" align="center" style="width:52px;${BASKERVILLE};font-size:27px;line-height:58px;color:#000000">${digit}</td>`)
     .join('')
 
   const html = `<!doctype html>
