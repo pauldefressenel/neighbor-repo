@@ -20,6 +20,7 @@ const client = createClient({ ...SANITY, useCdn: true })
 const urls = []
 for (const lang of LANGS) {
   urls.push(`/${lang}`)
+  urls.push(`/${lang}/manifesto`)
   if (ABOUT_OPEN) urls.push(`/${lang}/about`)
   urls.push(`/${lang}/privacy`)
   if (NEIGHBORHOOD_OPEN) urls.push(`/${lang}/neighborhood`)

@@ -19,6 +19,8 @@ export const i18n = {
     ...shared.en,
     // The home page; the app's English, if it comes, keeps shared's Latest.
     latest: 'Top Stories',
+    // The wide header's link left of A La Une (ManifestoPage.jsx).
+    manifesto: 'Manifesto',
     sections: nav('en'),
     neighborhood: 'The Neighborhood',
     about: 'About',
@@ -48,6 +50,7 @@ export const i18n = {
   },
   fr: {
     ...shared.fr,
+    manifesto: 'Manifeste',
     sections: nav('fr'),
     neighborhood: 'Le Voisinage',
     about: 'A Propos',

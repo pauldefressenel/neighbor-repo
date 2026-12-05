@@ -6,6 +6,7 @@ import SectionPage from './SectionPage'
 import ArticlePage from './ArticlePage'
 import LatestPage from './LatestPage'
 import AboutPage from './AboutPage'
+import ManifestoPage from './ManifestoPage'
 import PrivacyPage from './PrivacyPage'
 import VoisinagePage from './VoisinagePage'
 import FivePage from './FivePage'
@@ -21,9 +22,12 @@ const latest = (t) => ({ label: t.latest, value: '', home: true })
 
 // The nav: A La Une, the three rubriques, then The Neighborhood and About
 // once they open.
+// Manifesto comes right after A La Une. It is not under the phone's
+// Rubriques switch (RubriqueSwitch.jsx), which lists its own.
 function navSections(t) {
   return [
     latest(t),
+    { label: t.manifesto, value: 'manifesto' },
     ...t.sections,
     ...(NEIGHBORHOOD_OPEN ? [{ label: t.neighborhood, value: 'neighborhood' }] : []),
     ...(ABOUT_OPEN ? [{ label: t.about, value: 'about' }] : []),
@@ -159,6 +163,7 @@ export default function Layout() {
       <Routes>
         <Route index element={<LatestPage key={useLocation().pathname} />} />
         <Route path="about" element={ABOUT_OPEN ? <AboutPage /> : <Navigate to={`/${lang}`} replace />} />
+        <Route path="manifesto" element={<ManifestoPage />} />
         <Route path="privacy" element={<PrivacyPage />} />
         <Route path="five" element={FIVE_OPEN ? <FivePage /> : <Navigate to={`/${lang}`} replace />} />
         <Route
@@ -175,8 +180,9 @@ export default function Layout() {
         <Route path=":section/:slug" element={<ArticlePage key={useLocation().pathname} />} />
         <Route path=":section" element={<SectionPage key={useLocation().pathname} />} />
       </Routes>
-      {/* A Five painter's page fills the window, with no footer. */}
-      {!/\/five\/[^/]+\/?$/.test(pathname) && <Footer lang={lang} />}
+      {/* No footer under a painter's page, which fills the window, nor
+          under the Manifesto, which ends on its note. */}
+      {!/\/five\/[^/]+\/?$/.test(pathname) && !/\/manifesto\/?$/.test(pathname) && <Footer lang={lang} />}
     </div>
   )
 }

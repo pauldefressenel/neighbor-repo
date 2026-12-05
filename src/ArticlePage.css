@@ -250,3 +250,141 @@
     margin-top: 74px;
   }
 }
+
+/* The Manifesto (ManifestoPage.jsx): each numbered section opens on its
+   number as a drop cap, with no indent, further from the section before
+   than paragraphs are from each other. */
+.article-page-body p.manifesto-opening {
+  text-indent: 0;
+}
+
+.article-page-body p + p.manifesto-opening {
+  margin-top: 1.4em;
+}
+
+/* With no footer under it, the Manifesto ends 40px under its note (an
+   article's 80px left too much to scroll). */
+.article-page--manifesto {
+  padding-bottom: 40px;
+}
+
+/* The section numbers (I., II., III.) smaller than an article's drop cap
+   (64px, 56px on phones), which made them loom. Still over two lines. */
+.manifesto-column .article-drop-cap {
+  font-size: 52px;
+  line-height: 44px;
+  margin-top: 6px;
+}
+
+@media (max-width: 699.98px) {
+  .manifesto-column .article-drop-cap {
+    font-size: 46px;
+    line-height: 38px;
+    margin-top: 6px;
+  }
+}
+
+/* The Manifesto's title is not shown, only to screen readers, and it has
+   no date: the text opens the page. */
+.manifesto-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Closer from 700px, where the wider lines make the sections shorter. An
+   opening of a line or two can have its lines evened out there (manifesto.js's
+   `balance`), rather than one word left alone on the second. */
+@media (min-width: 700px) {
+  .article-page-body p + p.manifesto-opening {
+    margin-top: 0.8em;
+  }
+
+  .article-page-body p.manifesto-opening--balanced {
+    text-wrap: balance;
+    /* Ragged: justified, the balanced first line gaped. */
+    text-align: left;
+  }
+}
+
+/* Lines of dialogue in a row, with no gap between them. */
+.article-page-body p.manifesto-dialogue + p.manifesto-dialogue {
+  margin-top: 0;
+}
+
+/* Under the text: where it comes from, the work's title in italics, set
+   apart as a note: a line across the text's width above it, in black, a
+   little smaller than the text. (Above the text, grey, a 60px line, and
+   all in italics were tried; with nothing parting it, it read as the
+   text's last paragraph.) */
+.manifesto-intro {
+  margin: 2.5em 0 0;
+  font-family: var(--article-font);
+  font-size: 17px;
+  line-height: 24px;
+  color: var(--ink);
+}
+
+@media (max-width: 699.98px) {
+  .manifesto-intro {
+    font-size: 18px;
+    line-height: 24px;
+  }
+}
+
+.manifesto-intro::before {
+  content: '';
+  display: block;
+  width: 100%; /* the text's width (60px was tried) */
+  height: 1px;
+  margin-bottom: 0.9em;
+  background: currentColor;
+}
+
+.manifesto-intro cite {
+  font-style: italic;
+}
+
+/* Between two sections: an asterism, three of the page title's asterisks
+   (Averia Serif Libre), one over two, centred. It parts the sections, so
+   the next opens straight under it. */
+.manifesto-asterism {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 28px 0 22px;
+  font-family: 'Averia Serif Libre', serif;
+  font-size: 22px;
+  line-height: 12px;
+  color: var(--ink);
+}
+
+.article-page-body .manifesto-asterism + p.manifesto-opening {
+  margin-top: 0;
+}
+
+/* From 900px the Manifesto is wider, its sections in two columns (I and
+   II, then III) with a gutter between them, its note under both. Below,
+   one column as an article's. The second column opens on an asterism
+   over III at every width. */
+
+@media (min-width: 900px) {
+  .article-page--manifesto {
+    width: min(1100px, 100% - 100px);
+  }
+
+  .manifesto-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 64px;
+    align-items: start;
+  }
+
+  /* Over III, at the column's top: no room above it. */
+  .manifesto-column > .manifesto-asterism:first-child {
+    margin-top: 0;
+  }
+}
