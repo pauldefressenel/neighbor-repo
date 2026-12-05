@@ -2,6 +2,9 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { ACCOUNTS_OPEN } from './sections'
 import { supabase } from './supabase'
 
+// Where the code e-mail's language travels (see sendCode).
+const SITE = 'https://www.theneighborr.com'
+
 // The reader's account, from Supabase Auth, as in the app
 // (mobile/src/account.js): signed in or not, their first name, whether they
 // get the newsletter (their profile's `newsletter`) and in which language
@@ -74,13 +77,18 @@ export function AccountProvider({ children }) {
         : null,
       // Each returns null when it worked, else the message to show. The
       // same address signs up and signs in, so the account is created if it
-      // doesn't exist. `lang` picks the code e-mail's language: the
-      // send-email function (supabase/functions/send-email) reads it from
-      // the user's metadata.
+      // doesn't exist. `lang`, the page's language, picks the code
+      // e-mail's: Supabase keeps `data` only for a new account, so it also
+      // rides in `emailRedirectTo` (unused otherwise, the code being typed
+      // in), which the send-email function (supabase/functions/send-email)
+      // reads first. It reaches the function only if it is one of the
+      // project's Redirect URLs (Authentication > URL Configuration); else
+      // Supabase puts the Site URL in its place and the function falls back
+      // on the language stored on the account.
       sendCode: async (email, lang) => {
         const { error } = await supabase.auth.signInWithOtp({
           email,
-          options: { shouldCreateUser: true, data: { lang } },
+          options: { shouldCreateUser: true, data: { lang }, emailRedirectTo: `${SITE}/${lang}` },
         })
         return error ? sendError(error, lang) : null
       },

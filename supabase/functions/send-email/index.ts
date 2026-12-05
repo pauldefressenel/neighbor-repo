@@ -30,6 +30,14 @@ const KINDS = {
   email_change: 'code',
 }
 
+const langOf = (url) => {
+  try {
+    return new URL(url).pathname.match(/^\/(en|fr)(\/|$)/)?.[1] ?? null
+  } catch {
+    return null
+  }
+}
+
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 
 Deno.serve(async (req) => {
@@ -59,7 +67,11 @@ Deno.serve(async (req) => {
         ].filter((s) => s.to && s.code)
       : [{ to: user.email, code: email_data.token }]
 
-  const lang = user.user_metadata?.lang
+  // The language of the page the code was asked from: the website sends it
+  // as the redirect address's first segment (/en or /fr; src/account.jsx),
+  // since Supabase stores `lang` only when it creates the account. Else, as
+  // from the app, the one stored on the account.
+  const lang = langOf(email_data.redirect_to) ?? user.user_metadata?.lang
   try {
     for (const { to, code } of sends) {
       const { subject, html, text } = letter({ lang, code })
