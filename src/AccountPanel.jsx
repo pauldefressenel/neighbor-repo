@@ -24,7 +24,7 @@ const COPY = {
     noAccount: 'Pas encore voisin ?',
     create: 'Créer un compte',
     haveAccount: 'Déjà voisin ?',
-    codeNote: (address) => `Un code à six chiffres vient de partir à ${address}.`,
+    codeNote: 'Un code à six chiffres a été envoyé.',
     resent: 'Un nouveau code vient de partir.',
     code: 'Code reçu par e-mail',
     codeLength: (n) => `Le code a ${n} chiffres.`,
@@ -53,7 +53,7 @@ const COPY = {
     noAccount: 'Not a neighbor yet?',
     create: 'Create an account',
     haveAccount: 'Already a neighbor?',
-    codeNote: (address) => `A six-digit code is on its way to ${address}.`,
+    codeNote: 'A six-digit code was sent.',
     resent: 'A new code is on its way.',
     code: 'Code sent by e-mail',
     codeLength: (n) => `The code has ${n} digits.`,
@@ -296,7 +296,7 @@ function SignIn({ w, lang }) {
         </>
       ) : (
         <>
-          <p className="account-note">{note ?? w.codeNote(sentTo)}</p>
+          <p className="account-note">{note ?? w.codeNote}</p>
           <label className="account-field-label" htmlFor="account-code">{w.code}</label>
           <Field
             id="account-code"
@@ -306,7 +306,6 @@ function SignIn({ w, lang }) {
             autoComplete="one-time-code"
             value={code}
             onChange={(e) => typeCode(e.target.value)}
-            placeholder={'·'.repeat(CODE_LENGTH)}
             disabled={busy}
           />
           <Button type="submit" disabled={busy}>{busy ? '…' : w.confirm}</Button>

@@ -222,3 +222,19 @@
     display: none;
   }
 }
+
+/* The panel's notes and errors stand upright (the drawer set them in
+   italics). */
+.account-panel .account-note,
+.account-panel .account-error {
+  font-style: normal;
+}
+
+/* The code's field: one plain drawn field, empty until typed in (no
+   placeholder), the digits as in the code e-mail (letter.js): Baskerville
+   27px, Apple's where there is one, else Libre Baskerville from Google
+   Fonts. */
+.account-panel-field .account-input--code {
+  font-family: Baskerville, 'Libre Baskerville', serif;
+  font-size: 27px;
+}

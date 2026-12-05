@@ -3,7 +3,7 @@
 // Supabase Auth's Send Email Hook: every e-mail Auth would send (the
 // sign-in code above all) comes here instead of going out through SMTP and
 // the dashboard's templates, so the letter is written in code (letter.js),
-// in the reader's language. It is sent through Brevo's API from admin@theneighborr.com,
+// in the reader's language. It is sent through Brevo's API from dear@theneighborr.com,
 // the sender authenticated in Brevo (DKIM, DMARC in GoDaddy's DNS).
 //
 // Secrets (Edge Functions > Secrets, or `supabase secrets set`):
@@ -14,7 +14,7 @@
 import { Webhook } from 'https://esm.sh/standardwebhooks@1.0.0'
 import { letter } from './letter.js'
 
-const SENDER = { name: 'The Neighbor', email: 'admin@theneighborr.com' }
+const SENDER = { name: 'The Neighbor', email: 'dear@theneighborr.com' }
 
 // Which of Auth's e-mails are sent: those that carry a code (`signup` a new
 // address, `magiclink` a known one signing in, and so on), all with the
