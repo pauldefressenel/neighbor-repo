@@ -1,6 +1,7 @@
+import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, Link, Navigate, Routes, Route, useParams, useNavigate, useLocation } from 'react-router-dom'
 import { i18n } from './i18n'
-import { ABOUT_OPEN, FIVE_OPEN, LEGACY_SECTIONS, NEIGHBORHOOD_OPEN, THEME_OPEN } from './sections'
+import { ABOUT_OPEN, ACCOUNTS_OPEN, FIVE_OPEN, LEGACY_SECTIONS, NEIGHBORHOOD_OPEN, THEME_OPEN } from './sections'
 import './Layout.css'
 import SectionPage from './SectionPage'
 import ArticlePage from './ArticlePage'
@@ -11,11 +12,29 @@ import PrivacyPage from './PrivacyPage'
 import VoisinagePage from './VoisinagePage'
 import FivePage from './FivePage'
 import FivePainterPage from './FivePainterPage'
+import NavOptionsPage from './NavOptionsPage' // TEMPORARY: the nav comparison
+import AccountOptionsPage from './AccountOptionsPage' // TEMPORARY: the account comparison
+import AccountIconsPage from './AccountIconsPage' // TEMPORARY: the account icon proposals
+import PanelOptionsPage from './PanelOptionsPage' // TEMPORARY: the account panel's outline and height
 import Footer from './Footer'
 import Rule from './Rule'
 import RubriqueSwitch from './RubriqueSwitch'
 import ThemeToggle from './ThemeToggle'
 import languageIcon from './languageIcons'
+import Arrow from './Arrow'
+import AccountDrawer from './AccountDrawer'
+import AccountPanel, { PersonIcon } from './AccountPanel'
+import { useAccount } from './account'
+
+// The wide header's navigation, from 750px. 'split' (the first): the
+// rubriques left of the wordmark and the rest right of it from 1400px, all
+// in one row under it below. 'band' (B on /:lang/nav-options): the
+// Manifesto left of the wordmark, the language right of it, and A La Une
+// and the rubriques in a row of their own under the line, in the phone
+// switch's order, which scrolls sideways once they no longer fit, as that
+// switch does. (A La Une stood left of the wordmark at first.)
+const HEADER_NAV = 'band'
+const BAND = HEADER_NAV === 'band'
 
 // A La Une / Latest, first in the nav: the home page.
 const latest = (t) => ({ label: t.latest, value: '', home: true })
@@ -55,8 +74,91 @@ function HeaderLinks({ items, lang, className }) {
 }
 
 const wideLinks = (t) => {
-  const right = navSections(t).filter((item) => !t.sections.includes(item))
-  return { left: t.sections, right }
+  const rest = navSections(t).filter((item) => !t.sections.includes(item))
+  return BAND ? { left: rest.filter((item) => !item.home), right: [] } : { left: t.sections, right: rest }
+}
+
+// 'band': the rubriques' own row, centred. When they overflow it, the row
+// scrolls sideways, fading out towards a drawn chevron that moves it on, and
+// back, turned round, at the end, where the fade moves to the start.
+function RubriqueBand({ items, lang }) {
+  const row = useRef(null)
+  const [overflow, setOverflow] = useState(false)
+  const [atEnd, setAtEnd] = useState(false)
+  useLayoutEffect(() => {
+    const el = row.current
+    const check = () => {
+      setOverflow(el.scrollWidth > el.clientWidth + 1)
+      setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2)
+    }
+    check()
+    const observer = new ResizeObserver(check)
+    observer.observe(el)
+    el.addEventListener('scroll', check, { passive: true })
+    return () => {
+      observer.disconnect()
+      el.removeEventListener('scroll', check)
+    }
+  }, [items])
+  const move = () => row.current.scrollBy({ left: atEnd ? -row.current.scrollWidth : row.current.clientWidth * 0.6, behavior: 'smooth' })
+  return (
+    <div className="band">
+      <nav
+        ref={row}
+        className={`sections-nav${overflow ? ' band--fade' : ''}${overflow && atEnd ? ' band--end' : ''}`}
+      >
+        {items.map(({ label, value, home }) => (
+          <NavLink
+            key={label}
+            to={home ? `/${lang}` : `/${lang}/${value}`}
+            end={home}
+            className={({ isActive }) => `section-link${isActive ? ' section-link--active' : ''}`}
+          >
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+      {overflow && (
+        <button type="button" className={`band-arrow${atEnd ? ' band-arrow--back' : ''}`} onClick={move} aria-hidden="true" tabIndex={-1}>
+          <Arrow />
+        </button>
+      )}
+    </div>
+  )
+}
+
+// What the account link opens. 'dropdown' (A on /:lang/account-options):
+// a small framed panel under the link (AccountPanel.jsx). 'drawer' (C): a
+// panel from the right, the window's height, with more to say
+// (AccountDrawer.jsx). C was built first, then A chosen.
+const ACCOUNT_PANEL = 'dropdown'
+const DROPDOWN = ACCOUNT_PANEL === 'dropdown'
+
+// The account link, left of the language: "Account" ("Compte"), or the
+// neighbour's first name once signed in ("Sign in" came first). A click
+// opens the account panel and a second closes it; it is red while open.
+// (Opening on hover was tried and turned down: a click is simpler.) Nothing
+// until the saved session has been read, so it doesn't change under the
+// reader's eyes.
+const ACCOUNT_WORDS = { fr: { signedOut: 'Compte', account: 'Mon compte' }, en: { signedOut: 'Account', account: 'My account' } }
+
+function AccountLink({ lang, open, onOpen, ref }) {
+  const { ready, member } = useAccount()
+  if (!ready) return null
+  const words = ACCOUNT_WORDS[lang] ?? ACCOUNT_WORDS.en
+  const label = member ? member.firstName ?? words.account : words.signedOut
+  return (
+    <button
+      ref={ref}
+      type="button"
+      className={`section-link account-link${open ? ' section-link--active' : ''}`}
+      onClick={onOpen}
+      aria-expanded={open}
+    >
+      {DROPDOWN && <PersonIcon />}
+      {label}
+    </button>
+  )
 }
 
 // An old section URL (/en/the-arts/…) sends the reader to its rubrique,
@@ -72,6 +174,9 @@ export default function Layout() {
   const t = i18n[lang] ?? i18n.en
 
   const other = i18n[t.switchTo]
+  const [accountOpen, setAccountOpen] = useState(false)
+  const closeAccount = useCallback(() => setAccountOpen(false), [])
+  const accountLink = useRef(null)
   const { pathname } = useLocation()
   // Latest and the three rubriques: the pages under the phone's Rubriques
   // switch.
@@ -92,8 +197,8 @@ export default function Layout() {
   }
 
   return (
-    <div className="page">
-      <header className="header">
+    <div className={`page${BAND ? ' page--band' : ''}`}>
+      <header className={`header${BAND ? ' header--band' : ''}`}>
         <div className="header-top">
           {/* Below 1400px: the light / dark switch in the first column, left
               empty since the menu went. */}
@@ -103,7 +208,17 @@ export default function Layout() {
             The Neighbor
           </Link>
           <div className="header-meta">
-            <HeaderLinks items={wideLinks(t).right} lang={lang} className="header-links" />
+            {/* Nothing here with 'band': an empty nav would set the row's
+                baseline and drop the language below the links. */}
+            {wideLinks(t).right.length > 0 && <HeaderLinks items={wideLinks(t).right} lang={lang} className="header-links" />}
+            {ACCOUNTS_OPEN && (
+              <AccountLink
+                ref={accountLink}
+                lang={lang}
+                open={accountOpen}
+                onOpen={() => setAccountOpen(DROPDOWN ? !accountOpen : true)}
+              />
+            )}
             {/* The language: two drawn speech bubbles and the other
                 language's code (EN on a French page, FR on an English one),
                 the bubbles alone not saying what they do; a click opens the
@@ -129,6 +244,9 @@ export default function Layout() {
         {/* 750–1399: the hand-drawn line under the wordmark's row, and
             another under the nav, edge to edge. */}
         <Rule className="header-rule-mid" />
+        {BAND ? (
+          <RubriqueBand items={[latest(t), ...t.sections]} lang={lang} />
+        ) : (
         <nav className="sections-nav">
           {navSections(t).map(({ label, value, home }) =>
             value || home ? (
@@ -149,6 +267,7 @@ export default function Layout() {
             )
           )}
         </nav>
+        )}
         <Rule className="header-rule-mid" />
         {/* Wide screens: the hand-drawn line under the one-row header. */}
         <Rule className="header-rule" />
@@ -157,7 +276,17 @@ export default function Layout() {
         {/* Phones: the app's Rubriques switch, over the three lists. Keyed by
             the language, so switching it plays the switch's entrance again. */}
         {listPage && <RubriqueSwitch key={lang} lang={lang} t={t} />}
+        {/* A hangs from the header's foot, so it is inside it. */}
+        {ACCOUNTS_OPEN && DROPDOWN && (
+          <AccountPanel
+            open={accountOpen}
+            onClose={closeAccount}
+            lang={lang}
+            anchor={accountLink}
+          />
+        )}
       </header>
+      {ACCOUNTS_OPEN && !DROPDOWN && <AccountDrawer open={accountOpen} onClose={closeAccount} lang={lang} />}
 
 
       <Routes>
@@ -165,6 +294,14 @@ export default function Layout() {
         <Route path="about" element={ABOUT_OPEN ? <AboutPage /> : <Navigate to={`/${lang}`} replace />} />
         <Route path="manifesto" element={<ManifestoPage />} />
         <Route path="privacy" element={<PrivacyPage />} />
+        {/* TEMPORARY: the comparison of desktop navigations. */}
+        <Route path="nav-options" element={<NavOptionsPage />} />
+        {/* TEMPORARY: the comparison of account designs. */}
+        <Route path="account-options" element={<AccountOptionsPage />} />
+        {/* TEMPORARY: the account icon proposals. */}
+        <Route path="account-icons" element={<AccountIconsPage />} />
+        {/* TEMPORARY: the account panel's outline and height. */}
+        <Route path="panel-options" element={<PanelOptionsPage />} />
         <Route path="five" element={FIVE_OPEN ? <FivePage /> : <Navigate to={`/${lang}`} replace />} />
         <Route
           path="five/:painter"

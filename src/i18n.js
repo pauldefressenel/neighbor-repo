@@ -9,9 +9,12 @@ import { FIVE_OPEN } from './sections.js'
 // Five (five.js, FivePage.jsx) follows them once FIVE_OPEN (sections.js) is
 // true: the website's own, not from Sanity, so not in shared/sections.js
 // (nor in the app or the Studio).
+// Five's name: its page title and its place in the nav.
+const fiveName = { en: 'Five Paintings', fr: 'Cinq toiles' }
+
 const nav = (lang) => [
   ...RUBRIQUES.map((r) => ({ label: r.label[lang], value: r.slug.en })),
-  ...(FIVE_OPEN ? [{ label: 'Five', value: 'five' }] : []),
+  ...(FIVE_OPEN ? [{ label: fiveName[lang], value: 'five' }] : []),
 ]
 
 export const i18n = {
@@ -36,6 +39,7 @@ export const i18n = {
       portraits: 'Artists, friends and figures who stay with us, each with their story and a little drawn figure.',
       five: 'Five works to step into an artist\u2019s world, each one looked at closely and slowly, one at a time.',
     },
+    five: fiveName.en,
     // The red word over a Five card.
     fiveCategory: 'Painter',
     lightMode: 'Light mode',
@@ -61,6 +65,7 @@ export const i18n = {
       portraits: 'Des artistes, des amis et des figures qui nous accompagnent, chacun avec son histoire et son petit personnage dessiné.',
       five: 'Cinq œuvres pour entrer dans le monde d\u2019un artiste, regardées de près, une par une.',
     },
+    five: fiveName.fr,
     fiveCategory: 'Peintre',
     lightMode: 'Mode clair',
     footer: {

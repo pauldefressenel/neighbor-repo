@@ -1,0 +1,41 @@
+/* TEMPORARY: fonts for the account panel's title (PanelOptionsPage.jsx). */
+
+.popt-fonts {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 170px 30px 120px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 60px 40px;
+  color: var(--ink);
+}
+
+.popt-fhead {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.popt-hletter {
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  color: var(--red);
+}
+
+.popt-fname {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The panel as in AccountPanel.css, standing in the page. */
+.popt-fpanel {
+  position: relative;
+  width: max-content;
+  background: var(--paper);
+  padding: 26px 28px 28px;
+}

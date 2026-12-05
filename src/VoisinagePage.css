@@ -1,207 +1,205 @@
-/* The app's Voisinage (mobile/src/app/[lang]/voisinage.js), in a column
-   about as wide as a phone. */
+/* The Neighborhood (VoisinagePage.jsx), after the app's Voisinage
+   (mobile/src/NeighbourLanding.js), in a column about as wide as a phone:
+   links in the cards' category capitals, the chosen one red, fields over a
+   drawn line, words set like a card's excerpt. */
 
 .voisinage-content {
   width: min(440px, 100%);
   margin: 13px auto 0;
   color: var(--ink);
-  animation: appear-5 0.2s var(--ease-spring) 0.5s both;
+  animation: appear-5 0.2s var(--ease-spring) 0.3s both;
 }
 
-.voisinage-intro {
-  font-family: 'EB Garamond', serif;
-  font-size: 21px;
-  line-height: 31px;
-  text-align: center;
-  padding: 0 6px;
+/* The cards' category type, in capitals, as a link: ink, red when chosen
+   or under the pointer. */
+.voisinage-link {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.voisinage-link--on {
+  color: var(--red);
+}
+
+@media (hover: hover) {
+  .voisinage-link:hover:not(:disabled) {
+    color: var(--red);
+  }
+}
+
+.voisinage-link:disabled {
+  cursor: default;
+}
+
+/* "S'inscrire / Se connecter", centred. */
+.voisinage-modes {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+}
+
+.voisinage-modes-item {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.voisinage-slash {
+  margin: 0 12px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 16px;
 }
 
 .voisinage-field {
   display: block;
-  margin-top: 36px;
+  margin-top: 34px;
 }
 
-/* The cards' category type, smaller. */
+.voisinage-modes + .voisinage-field {
+  margin-top: 22px;
+}
+
+/* A field and its link on one line, over the drawn line. */
+.voisinage-line {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
 .voisinage-label {
   display: block;
   font-family: 'Averia Libre', sans-serif;
   font-size: 14px;
-  letter-spacing: -0.05em;
+  letter-spacing: 0.02em;
   line-height: 1.1;
-  color: var(--red);
   text-transform: uppercase;
+  color: var(--red);
 }
 
 .voisinage-input {
+  flex: 1;
+  min-width: 0;
   display: block;
   width: 100%;
   border: none;
   outline: none;
   background: transparent;
-  font-family: 'EB Garamond', serif;
+  font-family: var(--text-font);
   font-size: 22px;
   color: inherit;
   caret-color: var(--red);
   padding: 10px 0 6px;
 }
 
-.voisinage-input::placeholder {
-  color: color-mix(in srgb, var(--ink) 35%, transparent);
+.voisinage-input:disabled {
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
+  -webkit-text-fill-color: currentColor;
 }
 
-.voisinage-input-rule {
+.voisinage-input::placeholder {
+  color: color-mix(in srgb, var(--ink) 30%, transparent);
+}
+
+/* The code: six digits in the wordmark's face, spaced. */
+.voisinage-code {
+  font-family: 'NeighborFont', serif;
+  font-size: 30px;
+  letter-spacing: 0.3em;
+}
+
+.voisinage-rule {
   display: block;
   width: 100%;
   height: 8px;
+  color: var(--ink);
 }
 
-.voisinage-error {
-  display: block;
-  margin-top: 8px;
-  font-family: 'EB Garamond', serif;
-  font-style: italic;
-  font-size: 16px;
-  color: var(--red);
+.voisinage-value {
+  font-family: var(--text-font);
+  font-size: 22px;
+  padding: 10px 0 6px;
 }
 
-.voisinage-option {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-top: 30px;
-  padding: 0;
-  border: none;
-  background: none;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.voisinage-checkbox {
-  flex: none;
-}
-
-.voisinage-option-title {
-  display: block;
-  font-family: 'EB Garamond', serif;
-  font-weight: 500;
-  font-size: 19px;
-  line-height: 23px;
-}
-
-.voisinage-option-note {
-  display: block;
-  margin-top: 2px;
-  font-family: 'EB Garamond', serif;
+.voisinage-note {
+  margin: 6px 0 10px;
+  font-family: var(--text-font);
   font-style: italic;
   font-size: 16px;
   line-height: 21px;
 }
 
-.voisinage-button {
-  display: block;
-  width: 100%;
-  height: 54px;
-  margin-top: 40px;
-  border: none;
-  border-radius: 27px;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: 'NeighborFont', serif;
-  font-size: 24px;
-  cursor: pointer;
-  transition: transform 0.15s var(--ease-spring);
+.voisinage-field > .voisinage-note:first-child {
+  margin-top: 0;
 }
 
-.voisinage-button:active {
-  transform: scale(0.98);
-}
-
-.voisinage-button:disabled {
-  cursor: default;
-}
-
-.voisinage-small {
+.voisinage-error {
   margin-top: 14px;
-  font-family: 'EB Garamond', serif;
+  font-family: var(--text-font);
   font-style: italic;
-  font-size: 15px;
+  font-size: 16px;
+  color: var(--red);
+}
+
+/* What being a neighbour brings, set like a card's excerpt, flush left. */
+.voisinage-description {
+  margin-top: 34px;
+  font-family: var(--text-font);
+  font-size: var(--excerpt-size, 20px);
+  line-height: 1.25;
+}
+
+.voisinage-description em {
+  font-style: italic;
+}
+
+/* "Faisons connaissance", "Bonjour, Paul": centred, in the title face. */
+.voisinage-heading {
+  font-family: 'NeighborFont', serif;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
   text-align: center;
 }
 
-/* Signed up: a red heading over each part, in the cards' category type. */
-.voisinage-section-label {
-  margin-bottom: 28px;
-  font-family: 'Averia Libre', sans-serif;
-  font-size: 18px;
-  letter-spacing: -0.05em;
-  line-height: 1.1;
-  color: var(--red);
-  text-transform: uppercase;
-}
-
-/* Laid out like the app's Rubriques list. */
-.voisinage-game {
-  margin-bottom: 56px;
-}
-
-.voisinage-game-line {
+.voisinage-choices {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.voisinage-game-name {
-  font-family: 'NeighborFont', serif;
-  font-size: 35px;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-
-.voisinage-soon {
-  flex: none;
-  font-family: 'EB Garamond', serif;
-  font-style: italic;
-  font-size: 16px;
-}
-
-.voisinage-game-subtitle {
+  gap: 28px;
   margin-top: 4px;
-  font-family: 'Averia Libre', sans-serif;
-  font-size: 16px;
-  letter-spacing: -0.05em;
-  line-height: 1.1;
-  color: var(--red);
-  text-transform: uppercase;
 }
 
-.voisinage-game-rule {
+.voisinage-submit {
   display: block;
-  width: 100%;
-  height: 8px;
-  margin-top: 6px;
+  margin: 44px auto 0;
+  font-size: 18px;
 }
 
-.voisinage-email {
-  margin-top: -12px;
-  font-family: 'EB Garamond', serif;
-  font-weight: 500;
-  font-style: italic;
-  font-size: 21px;
-  line-height: 31px;
-}
-
-.voisinage-sign-out {
-  display: block;
+.voisinage-small {
   margin-top: 30px;
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 15px;
+  text-align: center;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.voisinage-quiet {
   padding: 0;
   border: none;
   background: none;
+  font: inherit;
   color: inherit;
-  font-family: 'EB Garamond', serif;
-  font-style: italic;
-  font-size: 16px;
   text-decoration: underline;
   cursor: pointer;
+}
+
+.voisinage-rise {
+  animation: appear-5 0.2s var(--ease-spring) both;
 }

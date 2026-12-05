@@ -1,0 +1,383 @@
+/* TEMPORARY: the comparison page of desktop navigations (NavOptionsPage.jsx).
+   Self-contained; delete with it. */
+
+.navopt {
+  padding: 140px 20px 120px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.navopt-controls {
+  display: flex;
+  gap: 50px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.navopt-control {
+  display: flex;
+  gap: 20px;
+}
+
+.navopt-option {
+  margin-bottom: 70px;
+}
+
+.navopt-letter {
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.navopt-frame {
+  position: relative;
+  overflow: hidden;
+  outline: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.navopt-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.navopt-relative {
+  position: relative;
+}
+
+.navopt-fill {
+  height: 100%;
+}
+
+/* The one-row header, as from 1400px: 70px, 50px in from each side, all on
+   the wordmark's baseline. */
+.navopt-row {
+  height: 70px;
+  padding: 0 50px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  align-content: center;
+}
+
+.navopt-row--tall {
+  height: 96px;
+}
+
+.navopt-side {
+  display: flex;
+  gap: 32px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.navopt-side--end {
+  justify-content: flex-end;
+}
+
+.navopt-wordmark {
+  font-family: 'NeighborFont', serif;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.navopt-rule {
+  display: block;
+  width: calc(100% - 100px);
+  height: 8px;
+  margin: -4px 50px 0;
+  color: var(--ink);
+}
+
+/* The page's arrow, turned to point down (up when open), small. */
+.navopt-chevron {
+  display: inline-block;
+  vertical-align: -1px;
+  margin-left: 6px;
+  transform: rotate(-90deg) scale(0.5);
+  transition: transform 0.25s ease;
+}
+
+.navopt-chevron svg {
+  display: block;
+}
+
+.navopt-chevron--open {
+  transform: rotate(90deg) scale(0.5);
+}
+
+/* The page under the header. */
+.navopt-page {
+  padding: 47px 50px 0;
+  flex: 1;
+}
+
+.navopt-title {
+  font-family: 'NeighborFont', serif;
+  font-size: var(--title-size, 35px);
+  letter-spacing: -0.03em;
+  margin-bottom: 47px;
+}
+
+.navopt-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.navopt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.navopt-card span {
+  display: block;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.navopt-card span:nth-child(1) { height: 12px; width: 30%; background: color-mix(in srgb, var(--red) 35%, transparent); }
+.navopt-card span:nth-child(2) { height: 26px; width: 80%; }
+.navopt-card span:nth-child(3) { height: 160px; }
+
+/* A: the panel under the line. */
+.navopt-panel {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  right: 0;
+  background: var(--paper);
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.navopt-panel--open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.navopt-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 40px;
+  row-gap: 10px;
+  padding: 36px 50px 40px;
+}
+
+.navopt-entry {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.navopt-entry-name {
+  font-family: 'NeighborFont', serif;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.navopt-entry:hover .navopt-entry-name,
+.navopt-index-item:hover .navopt-index-name {
+  color: var(--red);
+}
+
+.navopt-entry-sub {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.navopt-entry-rule {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 14px;
+  color: var(--ink);
+}
+
+/* B: the rubriques' own row. */
+.navopt-band-wrap {
+  position: relative;
+}
+
+.navopt-band {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  padding: 0 50px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+  justify-content: safe center;
+}
+
+.navopt-band--fade {
+  mask-image: linear-gradient(to right, black calc(100% - 160px), transparent calc(100% - 60px));
+}
+
+.navopt-band--fade.navopt-band--end {
+  mask-image: linear-gradient(to left, black calc(100% - 160px), transparent calc(100% - 60px));
+}
+
+.navopt-band-arrow {
+  all: unset;
+  cursor: pointer;
+  position: absolute;
+  right: 50px;
+  top: 50%;
+  transform: translateY(-50%) scaleX(-1) scale(0.8);
+  color: var(--ink);
+}
+
+.navopt-band-arrow--back {
+  right: auto;
+  left: 50px;
+  transform: translateY(-50%) scale(0.8);
+}
+
+/* C: a group's short list. */
+.navopt-group {
+  position: relative;
+}
+
+.navopt-drop {
+  position: absolute;
+  top: calc(100% + 26px);
+  left: -24px;
+  z-index: 2;
+  background: var(--paper);
+  padding: 18px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
+  min-width: 220px;
+}
+
+.navopt-drop-item {
+  all: unset;
+  cursor: pointer;
+  font-family: 'NeighborFont', serif;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.navopt-drop-item:hover {
+  color: var(--red);
+}
+
+/* D: the whole screen as an index. */
+.navopt-index {
+  display: grid;
+  grid-template-columns: repeat(2, 480px);
+  justify-content: center;
+  column-gap: 60px;
+  row-gap: 22px;
+  padding: 50px 50px;
+}
+
+.navopt-index-item {
+  all: unset;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 40px auto;
+  column-gap: 14px;
+  align-items: baseline;
+  justify-items: start;
+  width: 480px;
+}
+
+.navopt-index-num {
+  font-family: 'Averia Serif Libre', serif;
+  font-size: 20px;
+  color: var(--red);
+  text-align: right;
+  justify-self: end;
+}
+
+.navopt-index-name {
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.navopt-index-item .navopt-entry-sub {
+  grid-column: 2;
+}
+
+/* E: the band of small capitals between dots. */
+.navopt-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  row-gap: 8px;
+  padding: 14px 120px;
+}
+
+.navopt-dots-item {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.navopt-dot {
+  margin: 0 16px;
+  color: var(--ink);
+}
+
+/* F: the rubriques in the left margin. */
+.navopt-margin {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+}
+
+.navopt-margin .navopt-page {
+  padding-left: 0;
+}
+
+.navopt-margin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 58px 0 0 50px;
+}
+
+.navopt-margin-item {
+  all: unset;
+  cursor: pointer;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.navopt-margin-item:hover,
+.navopt-margin-item--active {
+  color: var(--red);
+}
+
+.navopt-margin-num {
+  display: inline-block;
+  width: 22px;
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
+}

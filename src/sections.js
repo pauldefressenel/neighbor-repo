@@ -25,8 +25,13 @@ export const ABOUT_OPEN = false
 // `flags` plugin in vite.config.js).
 // FIVE_OPEN: Five (FivePage.jsx, FivePainterPage.jsx). Off, it is left out
 // of the nav and the sitemap, and its URLs go to the homepage.
+// ACCOUNTS_OPEN: readers' accounts (account.jsx, AccountDrawer.jsx): the
+// account link left of the language and the panel it opens. Off, there is
+// no link and Supabase isn't asked for a session. Before it goes out,
+// PrivacyPage.jsx must say what accounts keep.
 export const THEME_OPEN = false
 export const FIVE_OPEN = false
+export const ACCOUNTS_OPEN = false
 
 // The website's old section URLs, before the rubriques. vercel.json redirects
 // them in production; Layout does the same in development.

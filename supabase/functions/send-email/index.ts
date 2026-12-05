@@ -2,8 +2,8 @@
 // type checks don't stop a deploy over missing annotations.
 // Supabase Auth's Send Email Hook: every e-mail Auth would send (the
 // sign-in code above all) comes here instead of going out through SMTP and
-// the dashboard's templates, so the letter can carry the day's date
-// (letter.js). It is sent through Brevo's API from admin@theneighborr.com,
+// the dashboard's templates, so the letter is written in code (letter.js),
+// in the reader's language. It is sent through Brevo's API from admin@theneighborr.com,
 // the sender authenticated in Brevo (DKIM, DMARC in GoDaddy's DNS).
 //
 // Secrets (Edge Functions > Secrets, or `supabase secrets set`):
@@ -16,9 +16,10 @@ import { letter } from './letter.js'
 
 const SENDER = { name: 'The Neighbor', email: 'admin@theneighborr.com' }
 
-// Which letter each of Auth's e-mails gets. `signup` is a new address,
-// `magiclink` a known one signing in with a code. The notifications carry
-// no code and aren't turned on, so they are let through unsent.
+// Which of Auth's e-mails are sent: those that carry a code (`signup` a new
+// address, `magiclink` a known one signing in, and so on), all with the
+// same letter. The notifications carry no code and aren't turned on, so
+// they are let through unsent.
 const KINDS = {
   signup: 'signup',
   invite: 'signup',
@@ -61,7 +62,7 @@ Deno.serve(async (req) => {
   const lang = user.user_metadata?.lang
   try {
     for (const { to, code } of sends) {
-      const { subject, html, text } = letter({ kind, lang, code })
+      const { subject, html, text } = letter({ lang, code })
       const res = await fetch('https://api.brevo.com/v3/smtp/email', {
         method: 'POST',
         headers: { 'api-key': Deno.env.get('BREVO_API_KEY'), 'content-type': 'application/json', accept: 'application/json' },

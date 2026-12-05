@@ -23,7 +23,7 @@ export default function FivePage() {
   return (
     <AppearContext.Provider value={since}>
       <main className="main">
-        <PageTitle intro={<p className="page-intro page-intro--rise">{t.intros.five}</p>}>Five</PageTitle>
+        <PageTitle intro={<p className="page-intro page-intro--rise">{t.intros.five}</p>}>{t.five}</PageTitle>
         <div className="portrait-strip five-strip">
           <div className="strip-viewport">
             <div className="articles-grid articles-grid--portraits">

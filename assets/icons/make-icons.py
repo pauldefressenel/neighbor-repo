@@ -24,6 +24,7 @@ APP_FILE = os.path.join(HERE, '..', '..', 'mobile', 'src', 'tabIcons.js')
 SITE_FILE = os.path.join(HERE, '..', '..', 'src', 'menuIcons.js')
 THEME_FILE = os.path.join(HERE, '..', '..', 'src', 'themeIcons.js')
 LANGUAGE_FILE = os.path.join(HERE, '..', '..', 'src', 'languageIcons.js')
+ACCOUNT_FILE = os.path.join(HERE, '..', '..', 'src', 'accountIcons.js')
 
 BOW = 0.025             # a line's sideways bow, as a share of its length (at most)
 WARP_PT = 0.3           # how far the field moves a point, in pt at the drawn size
@@ -330,4 +331,32 @@ with open(LANGUAGE_FILE, 'w') as f:
             '// again rather than editing this file. The language switch: viewBox,\n'
             '// drawn size in px, stroke width in viewBox units, and the path.\n')
     f.write('export default ' + json.dumps(lang_icon, indent=2) + '\n')
-print('wrote', ', '.join(name + '.svg' for name in ICONS), 'theme.svg, language.svg, mobile/src/tabIcons.js, src/menuIcons.js, src/themeIcons.js and src/languageIcons.js')
+
+# The website's account link (Layout.jsx), left of the language: a bust, a
+# head over shoulders closed by a line at their foot, at the language
+# switch's size and weight. Picked as C from six proposals (head and
+# shoulders open, the same in a circle, this bust, a house, a front door, an
+# envelope), each drawn on a bow series of its own; this is the bust's.
+def account_icon():
+    global _bow_rnd
+    _bow_rnd = random.Random(63)
+    # 14px, a little smaller, was tried and turned down.
+    return dict(viewBox=(0, 0, 100, 100), height=16, strokeWidth=9.5,
+                strokes=[circle((50, 27), 17, 110),
+                         join(cubic((17, 90), (17, 66), (31, 53), (50, 53), 30),
+                              cubic((50, 53), (69, 53), (83, 66), (83, 90), 30),
+                              line((83, 90), (17, 90), 24))])
+
+
+account = account_icon()
+d, ink, _ = draw(account)
+account_out = crop(account, d, ink)
+with open(os.path.join(HERE, 'account.svg'), 'w') as f:
+    f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{account_out["viewBox"]}" fill="none" stroke="currentColor" '
+            f'stroke-width="{account["strokeWidth"]}" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg>\n')
+with open(ACCOUNT_FILE, 'w') as f:
+    f.write('// Written by assets/icons/make-icons.py; change that script and run it\n'
+            '// again rather than editing this file. The account link: viewBox,\n'
+            '// drawn size in px, stroke width in viewBox units, and the path.\n')
+    f.write('export default ' + json.dumps(account_out, indent=2) + '\n')
+print('wrote', ', '.join(name + '.svg' for name in ICONS), 'theme.svg, language.svg, account.svg, mobile/src/tabIcons.js, src/menuIcons.js, src/themeIcons.js, src/languageIcons.js and src/accountIcons.js')

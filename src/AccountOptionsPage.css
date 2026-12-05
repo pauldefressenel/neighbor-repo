@@ -1,0 +1,541 @@
+/* TEMPORARY: the comparison page of account designs (AccountOptionsPage.jsx).
+   Self-contained; delete with it. */
+
+.acopt {
+  padding: 140px 20px 120px;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.acopt-controls {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.acopt-option {
+  margin-bottom: 70px;
+}
+
+.acopt-letter {
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+.acopt-frame {
+  position: relative;
+  overflow: hidden;
+  outline: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+
+.acopt-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.acopt-relative {
+  position: relative;
+}
+
+.acopt-fill {
+  height: 100%;
+}
+
+/* The header as it is now from 1400px ('band'). */
+.acopt-row {
+  height: 70px;
+  padding: 0 50px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  align-content: center;
+}
+
+.acopt-side {
+  display: flex;
+  gap: 32px;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.acopt-side--end {
+  justify-content: flex-end;
+}
+
+.acopt-wordmark {
+  font-family: 'NeighborFont', serif;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.acopt-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  align-self: center;
+}
+
+.acopt-lang svg {
+  overflow: visible;
+}
+
+.acopt-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: center;
+}
+
+.acopt-account svg {
+  display: block;
+}
+
+.acopt-rule {
+  display: block;
+  width: calc(100% - 100px);
+  height: 8px;
+  margin: -4px 50px;
+  color: var(--ink);
+}
+
+.acopt-band {
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+}
+
+.acopt-page {
+  padding: 60px 50px 0;
+}
+
+.acopt-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.acopt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.acopt-card span {
+  display: block;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.acopt-card span:nth-child(1) { height: 12px; width: 30%; background: color-mix(in srgb, var(--red) 35%, transparent); }
+.acopt-card span:nth-child(2) { height: 26px; width: 80%; }
+.acopt-card span:nth-child(3) { height: 200px; }
+
+/* The classic form: a title, labels over boxed fields, a filled button. */
+.acopt-form,
+.acopt-menu {
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  color: var(--ink);
+}
+
+.acopt-form-title {
+  font-family: 'NeighborFont', serif;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 22px;
+}
+
+.acopt-form--compact .acopt-form-title {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.acopt-label {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.acopt-input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--text-font);
+  font-size: 18px;
+  color: var(--ink);
+  outline: none;
+  margin-bottom: 18px;
+}
+
+.acopt-input:focus {
+  border-color: var(--red);
+}
+
+.acopt-input--code {
+  font-family: 'NeighborFont', serif;
+  font-size: 24px;
+  letter-spacing: 0.3em;
+}
+
+.acopt-button {
+  height: 46px;
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.acopt-button:hover {
+  background: var(--red);
+}
+
+.acopt-small,
+.acopt-note,
+.acopt-muted {
+  font-family: var(--text-font);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.acopt-small {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.acopt-note {
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+.acopt-muted {
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  margin: -12px 0 22px;
+}
+
+.acopt-textlink {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.acopt-textlink:hover {
+  color: var(--red);
+}
+
+.acopt-check {
+  all: unset;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 4px 0 22px;
+  cursor: pointer;
+}
+
+.acopt-box {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--paper);
+  margin-top: 2px;
+}
+
+.acopt-box--on {
+  background: var(--ink);
+}
+
+.acopt-check-title {
+  display: block;
+  font-family: var(--text-font);
+  font-size: 17px;
+}
+
+.acopt-check-note {
+  display: block;
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 15px;
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+.acopt-menu-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  font-family: var(--text-font);
+  font-size: 17px;
+}
+
+.acopt-toggle {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.acopt-signout {
+  align-self: flex-start;
+  margin-top: 20px;
+  font-family: var(--text-font);
+  font-size: 16px;
+}
+
+/* A: the panel under the link. */
+.acopt-dropdown {
+  position: absolute;
+  top: 74px;
+  right: 50px;
+  z-index: 3;
+  background: var(--paper);
+  padding: 26px 28px 28px;
+  border: 1px solid var(--ink);
+}
+
+.acopt-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: none;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* C: the panel from the right, its edge a drawn line, the page fading
+   behind it. */
+.acopt-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.acopt-fade--on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.acopt-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 500px;
+  z-index: 3;
+  background: var(--paper);
+  transform: translateX(104%);
+  transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.acopt-drawer--open {
+  transform: none;
+}
+
+.acopt-drawer-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -4px;
+  width: 8px;
+  height: 100%;
+  color: var(--ink);
+}
+
+.acopt-drawer .acopt-close {
+  top: 26px;
+  right: 30px;
+}
+
+.acopt-drawer-body {
+  height: 100%;
+  overflow-y: auto;
+  padding: 64px 56px 40px;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  scrollbar-width: none;
+}
+
+.acopt-d-title {
+  font-family: 'NeighborFont', serif;
+  font-size: 34px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+
+.acopt-d-text {
+  font-family: var(--text-font);
+  font-size: 19px;
+  line-height: 1.35;
+  margin-bottom: 22px;
+}
+
+.acopt-d-text--small {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.acopt-d-text em {
+  font-style: italic;
+}
+
+.acopt-d-small {
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+
+.acopt-d-since {
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 16px;
+  margin: -6px 0 26px;
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+
+.acopt-faces {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.acopt-faces-row {
+  display: flex;
+  flex: none;
+}
+
+.acopt-faces-row img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  margin-right: -10px;
+}
+
+.acopt-section-label {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.acopt-d-arrowlink {
+  font-family: var(--text-font);
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.acopt-d-rule {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 26px 0 24px;
+  color: var(--ink);
+}
+
+.acopt-gap {
+  margin-top: 22px;
+}
+
+.acopt-gap-s {
+  margin-top: 12px;
+}
+
+.acopt-d-foot {
+  margin-top: auto;
+  padding-top: 30px;
+  font-family: var(--text-font);
+  font-size: 14px;
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+.acopt-d-foot .acopt-textlink {
+  color: inherit;
+}
+
+.acopt-choice {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.acopt-choice-item {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.acopt-choice-slash {
+  margin: 0 9px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+}
+
+.acopt-word {
+  padding: 18px 20px 14px;
+  margin-bottom: 28px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.acopt-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  font-family: var(--text-font);
+  font-size: 17px;
+}
+
+.acopt-d-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  font-family: var(--text-font);
+  font-size: 16px;
+}
+
+.acopt-danger {
+  color: var(--red);
+}

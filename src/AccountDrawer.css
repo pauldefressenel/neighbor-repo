@@ -1,0 +1,384 @@
+/* The account panel (AccountDrawer.jsx): from the right, the window's
+   height, its edge a drawn line, the page fading behind it. Over the header,
+   which stays visible but faded. */
+
+.account-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.account-fade--on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.account-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(500px, 100vw);
+  z-index: 201;
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateX(104%);
+  transition: transform 0.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.account-drawer--open {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-drawer,
+  .account-fade {
+    transition: none;
+  }
+}
+
+/* The drawn line standing up, as between the grids' columns. */
+.account-drawer-edge {
+  position: absolute;
+  top: 0;
+  left: -4px;
+  width: 8px;
+  height: 100%;
+  color: var(--ink);
+}
+
+.account-close {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  padding: 6px;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.account-close svg {
+  display: block;
+}
+
+@media (hover: hover) {
+  .account-close:hover {
+    color: var(--red);
+  }
+}
+
+.account-body {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 64px 56px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-grow {
+  flex: 1;
+}
+
+.account-title {
+  font-family: 'NeighborFont', serif;
+  font-size: 34px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  padding-right: 30px;
+}
+
+.account-text {
+  font-family: var(--text-font);
+  font-size: 19px;
+  line-height: 1.35;
+  margin-bottom: 22px;
+}
+
+.account-text--small {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.account-text em {
+  font-style: italic;
+}
+
+.account-small {
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+
+.account-since {
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 16px;
+  margin: -6px 0 26px;
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+
+.account-faces {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.account-faces-row {
+  display: flex;
+  flex: none;
+}
+
+.account-faces-row img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  margin-right: -10px;
+}
+
+/* The cards' category type, red: the panel's headings. */
+.account-label {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.account-field-label {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.account-input {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--text-font);
+  font-size: 18px;
+  color: var(--ink);
+  outline: none;
+  margin-bottom: 18px;
+}
+
+/* The box stays in ink when typed in: it is never red. */
+.account-input:focus {
+  border-color: var(--ink);
+}
+
+.account-input::placeholder {
+  color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+.account-input--code {
+  font-family: 'NeighborFont', serif;
+  font-size: 24px;
+  letter-spacing: 0.3em;
+}
+
+.account-button {
+  height: 46px;
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .account-button:hover:not(:disabled) {
+    background: var(--red);
+  }
+}
+
+.account-button:disabled {
+  cursor: default;
+}
+
+.account-note {
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.35;
+  margin-bottom: 18px;
+}
+
+.account-error {
+  margin-top: 12px;
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--red);
+}
+
+.account-textlink {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .account-textlink:hover {
+    color: var(--red);
+  }
+}
+
+.account-small .account-textlink {
+  color: inherit;
+}
+
+.account-pair {
+  display: flex;
+  justify-content: space-between;
+}
+
+.account-arrowlink {
+  font-family: var(--text-font);
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.account-rule {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin: 26px 0 24px;
+  color: var(--ink);
+}
+
+.account-gap {
+  margin-top: 22px;
+}
+
+.account-gap-s {
+  margin-top: 12px;
+}
+
+.account-foot {
+  margin-top: auto;
+  padding-top: 30px;
+  font-family: var(--text-font);
+  font-size: 14px;
+}
+
+.account-foot .account-textlink {
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+.account-choice {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.account-choice-item {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.account-choice-slash {
+  margin: 0 9px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+}
+
+.account-word {
+  padding: 18px 20px 14px;
+  margin-bottom: 28px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.account-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  font-family: var(--text-font);
+  font-size: 17px;
+}
+
+.account-ellipsis {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-inline {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.account-inline-input {
+  width: 150px;
+  border: none;
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  outline: none;
+  text-align: right;
+}
+
+.account-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  font-family: var(--text-font);
+  font-size: 16px;
+}
+
+.account-links .account-danger {
+  color: var(--red);
+}
+
+/* Phones: the panel takes the whole width, with the page's margins. */
+@media (max-width: 699.98px) {
+  .account-body {
+    padding: 64px 25px 28px;
+  }
+}
+
+/* The header's link to it, left of the language (Layout.jsx), from 750px.
+   Phones have no room for it beside the wordmark yet. */
+.account-link {
+  align-self: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 749.98px) {
+  .account-link {
+    display: none;
+  }
+}

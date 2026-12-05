@@ -1,0 +1,224 @@
+/* The account panel, A (AccountPanel.jsx): a drawn bubble hanging under
+   the account link (its top set from the link, in JS), its right edge in
+   line with the row's end (28px in below 1400px, 50px from 1400px). The fields, button
+   and links share their styles with C (AccountDrawer.css). */
+
+.account-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 28px;
+  z-index: 1;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 26px 28px 28px;
+  transform-origin: 100% 0;
+  animation: account-panel-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Closing, it fades back up the way it came, a little quicker, then
+   AccountPanel.jsx takes it off the page. */
+.account-panel--closing {
+  pointer-events: none;
+  animation: account-panel-out 0.22s cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+@media (min-width: 1400px) {
+  .account-panel {
+    right: 50px;
+  }
+}
+
+@keyframes account-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+}
+
+@keyframes account-panel-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-panel {
+    animation: none;
+  }
+}
+
+.account-panel-form {
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+}
+
+/* The title in EB Garamond, at the right (C on /:lang/panel-options):
+   NeighborFont, made for large sizes, read badly this small. (Fraunces,
+   and Newsreader's display cut, smaller or in capitals, were tried and
+   turned down.) */
+.account-panel-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 24px;
+  text-align: right;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.account-panel-small {
+  margin-top: 18px;
+  font-family: var(--text-font);
+  font-size: 16px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.account-panel-small.account-pair {
+  text-align: left;
+}
+
+.account-panel-muted {
+  margin: -8px 0 18px;
+  font-family: var(--text-font);
+  font-size: 16px;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-panel-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  font-family: var(--text-font);
+  font-size: 17px;
+}
+
+.account-panel-signout {
+  align-self: flex-start;
+  margin-top: 20px;
+  font-family: var(--text-font);
+  font-size: 16px;
+}
+
+/* The fields and the button, drawn by hand (DrawnFrame) instead of ruled:
+   the input loses its border, the button its fill. */
+.account-panel-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.account-panel-field .account-input {
+  border: none;
+  margin-bottom: 0;
+}
+
+.account-panel-button {
+  position: relative;
+  height: 46px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--paper);
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.account-panel-button > span {
+  position: relative;
+  /* The spacing also follows the last letter: as much before the first
+     keeps the words centred. */
+  --spacing: 0.08em;
+  letter-spacing: var(--spacing);
+  padding-left: var(--spacing);
+  transition: letter-spacing 0.3s ease, padding-left 0.3s ease;
+}
+
+.account-panel-button:disabled {
+  cursor: default;
+}
+
+/* On hover the button stays black and its letters open out (C on
+   /:lang/panel-options; wider, 0.24em, was too much): red, even a deep one, was too sharp
+   on so much black. */
+@media (hover: hover) {
+  .account-panel-button:hover:not(:disabled) > span {
+    --spacing: 0.16em;
+  }
+}
+
+/* The letter's tick box, drawn, filled in ink when ticked. */
+.account-check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 2px 0 22px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.account-box {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--paper);
+}
+
+.account-tick {
+  position: relative;
+}
+
+.account-check-title {
+  display: block;
+  font-family: var(--text-font);
+  font-size: 17px;
+}
+
+.account-check-note {
+  display: block;
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 15px;
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+/* The account link: the drawn person, then the word. */
+.account-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.account-person {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+/* Phones have no room for it beside the wordmark yet (as in
+   AccountDrawer.css, repeated here since this file comes after it). */
+@media (max-width: 749.98px) {
+  .account-link {
+    display: none;
+  }
+}

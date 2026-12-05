@@ -104,6 +104,9 @@
   border: none;
   cursor: pointer;
   padding: 0;
+  /* Into red and back to ink softly, not at once (the instant change
+     looked harsh; 0.3s, too slow). */
+  transition: color 0.15s ease;
 }
 
 /* The current page is red, and so is a link under the pointer. */
@@ -295,7 +298,7 @@
   color: var(--ink);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: opacity 150ms cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition: opacity 150ms cubic-bezier(0.25, 0.1, 0.25, 1), color 0.15s ease;
 }
 
 .lang-icon svg {
@@ -337,5 +340,125 @@
 @media (min-width: 1400px) {
   .lang-icon {
     margin: -12px;
+  }
+}
+
+/* ── 'band' (HEADER_NAV in Layout.jsx) ───────────────────────────────────── */
+
+/* From 750px: the Manifesto left of the wordmark, the language right of
+   it, then A La Une and the rubriques in the row under the line. Below
+   1400px the header keeps its 60px row and 40px nav (100px); from 1400px the
+   70px row and the 40px band make 110px, the pages' tops below follow. */
+@media (min-width: 750px) {
+  .header--band .header-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    white-space: nowrap;
+  }
+
+  .header--band .header-links--left {
+    grid-column: 1;
+    grid-row: 1;
+    /* 28px from the edge, as the language ends. */
+    margin-left: 13px;
+  }
+
+  .header--band .band {
+    position: relative;
+  }
+
+  .header--band .sections-nav {
+    justify-content: safe center;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 28px;
+  }
+
+  .header--band .sections-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Fading out towards the chevron, or, at the end, towards the start. */
+  .header--band .band--fade {
+    mask-image: linear-gradient(to right, #000 calc(100% - 150px), transparent calc(100% - 50px));
+  }
+
+  .header--band .band--fade.band--end {
+    mask-image: linear-gradient(to left, #000 calc(100% - 150px), transparent calc(100% - 50px));
+  }
+
+  .header--band .band-arrow {
+    position: absolute;
+    top: 50%;
+    right: 16px;
+    padding: 8px 12px;
+    border: none;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+    transform: translateY(-50%) scaleX(-1) scale(0.75);
+  }
+
+  .header--band .band-arrow--back {
+    right: auto;
+    left: 16px;
+    transform: translateY(-50%) scale(0.75);
+  }
+
+  .header--band .band-arrow svg {
+    display: block;
+  }
+
+  @media (hover: hover) {
+    .header--band .band-arrow:hover {
+      color: var(--red);
+    }
+  }
+}
+
+@media (min-width: 1400px) {
+  .header--band .header-links {
+    align-items: baseline;
+  }
+
+  .header--band .header-links--left {
+    margin-left: 0;
+  }
+
+  .header--band .sections-nav {
+    display: flex;
+    padding: 0 50px;
+  }
+
+  /* The two lines, 50px in from each side like the row's ends. */
+  .header--band .header-rule-mid {
+    display: block;
+    width: calc(100% - 100px);
+    margin: -4px 50px;
+  }
+
+  .header--band .header-rule {
+    display: none;
+  }
+
+  .header--band .band-arrow {
+    right: 38px;
+  }
+
+  .header--band .band-arrow--back {
+    left: 38px;
+  }
+
+  .page--band .main {
+    --main-top: 110px;
+  }
+
+  .page--band .article-page {
+    margin-top: 110px;
+  }
+
+  .page--band .five-painter {
+    --header-h: 110px;
   }
 }
