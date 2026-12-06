@@ -1,4 +1,4 @@
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, Link, Navigate, Routes, Route, useParams, useNavigate, useLocation } from 'react-router-dom'
 import { i18n } from './i18n'
 import { ABOUT_OPEN, ACCOUNTS_OPEN, FIVE_OPEN, LEGACY_SECTIONS, NEIGHBORHOOD_OPEN, THEME_OPEN } from './sections'
@@ -16,6 +16,8 @@ import NavOptionsPage from './NavOptionsPage' // TEMPORARY: the nav comparison
 import AccountOptionsPage from './AccountOptionsPage' // TEMPORARY: the account comparison
 import AccountIconsPage from './AccountIconsPage' // TEMPORARY: the account icon proposals
 import PanelOptionsPage from './PanelOptionsPage' // TEMPORARY: the account panel's outline and height
+import CommentOptionsPage from './CommentOptionsPage' // TEMPORARY: designs for the comments
+import CountOptionsPage from './CountOptionsPage' // TEMPORARY: where an article shows its comment count
 import Footer from './Footer'
 import Rule from './Rule'
 import RubriqueSwitch from './RubriqueSwitch'
@@ -176,6 +178,12 @@ export default function Layout() {
   const other = i18n[t.switchTo]
   const [accountOpen, setAccountOpen] = useState(false)
   const closeAccount = useCallback(() => setAccountOpen(false), [])
+  // "Sign in to comment" under an article opens the panel (commentsData.js).
+  useEffect(() => {
+    const open = () => setAccountOpen(true)
+    window.addEventListener('neighbor:open-account', open)
+    return () => window.removeEventListener('neighbor:open-account', open)
+  }, [])
   const accountLink = useRef(null)
   const { pathname } = useLocation()
   // Latest and the three rubriques: the pages under the phone's Rubriques
@@ -302,6 +310,10 @@ export default function Layout() {
         <Route path="account-icons" element={<AccountIconsPage />} />
         {/* TEMPORARY: the account panel's outline and height. */}
         <Route path="panel-options" element={<PanelOptionsPage />} />
+        {/* TEMPORARY: designs for the comments. */}
+        <Route path="comment-options" element={<CommentOptionsPage />} />
+        {/* TEMPORARY: where an article shows its comment count. */}
+        <Route path="count-options" element={<CountOptionsPage />} />
         <Route path="five" element={FIVE_OPEN ? <FivePage /> : <Navigate to={`/${lang}`} replace />} />
         <Route
           path="five/:painter"

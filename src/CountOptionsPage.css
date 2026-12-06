@@ -1,0 +1,103 @@
+/* TEMPORARY: where an article shows its comment count (CountOptionsPage.jsx). */
+
+.cnt {
+  padding: 150px 0 120px;
+  color: var(--ink);
+}
+
+.cnt-option + .cnt-option {
+  margin-top: 90px;
+}
+
+.cnt-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: min(600px, 100% - 40px);
+  margin: 0 auto 10px;
+}
+
+.cnt-letter {
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  color: var(--red);
+}
+
+.cnt-note {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The article's top, as on its page, without the page's own room above. */
+.cnt-article {
+  margin-top: 0;
+  padding-bottom: 0;
+}
+
+.cnt-fade {
+  margin: 20px 0 0;
+  text-align: center;
+  color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+.cnt-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* B */
+.cnt-bubble {
+  position: absolute;
+  top: calc(var(--article-top) - 2px);
+  right: 0;
+  width: 30px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cnt-bubble-frame {
+  transform: scale(-1, -1);
+}
+
+/* C */
+.cnt-line {
+  margin: 10px 0 0;
+  text-align: center;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+  cursor: pointer;
+}
+
+/* D */
+.cnt-corner {
+  position: absolute;
+  top: calc(var(--article-top) + 4px);
+  right: 0;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* E */
+.cnt-card {
+  width: min(300px, 100% - 40px);
+  margin: 30px auto 0;
+}
+
+.cnt-card-note {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -20,7 +20,7 @@ import { usePaperless } from './paperless'
 // the card separates it from the one before (on phones the first card has
 // none); on wider screens the first card of each row stretches it across the
 // grid (SectionPage.css).
-export default function ArticleCard({ category, title, excerpt, author, mainImage, illustrationScale, illustrationGap, publishedAt, slug, language, section, picture, pictureStyle, appearIndex, riseOnScroll }) {
+export default function ArticleCard({ category, title, excerpt, author, mainImage, illustrationScale, illustrationGap, publishedAt, slug, language, section, picture, pictureStyle, appearIndex, riseOnScroll, dateNote }) {
   const t = i18n[language] ?? i18n.en
   // On a page that builds up, the first cards rise in as in the app, once the
   // title's asterisk is up, or at once if they arrived later than that. With
@@ -114,7 +114,8 @@ export default function ArticleCard({ category, title, excerpt, author, mainImag
           ? <Illustration image={mainImage} scale={illustrationScale} gap={illustrationGap} title={title} />
           : <div className="article-image article-image--placeholder" />}
       {author && <p className="article-author">{t.by} {author}</p>}
-      {publishedAt && <p className="article-date">{longDate(publishedAt, language)}</p>}
+      {/* `dateNote`: TEMPORARY, a comment count tried beside the date on /:lang/count-options. */}
+      {publishedAt && <p className="article-date">{longDate(publishedAt, language)}{dateNote}</p>}
     </Link>
   )
 }

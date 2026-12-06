@@ -3,10 +3,12 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import { getArticleBySlug } from './sanity/queries'
 import { shortDate } from '../shared/dates.js'
-import { rubriqueOf } from './sections'
 import { fadeOut, leaving, opening } from './fade'
 import { i18n } from './i18n'
 import Arrow from './Arrow'
+import DrawnFrame from './DrawnFrame'
+import Comments from './Comments'
+import { ACCOUNTS_OPEN, rubriqueOf } from './sections'
 import './ArticlePage.css'
 
 // An article's page, as in the app (mobile/src/ArticleScreen.js and
@@ -25,6 +27,9 @@ export default function ArticlePage() {
   const [since] = useState(() => opened?.since ?? performance.now())
   const [elapsed] = useState(() => performance.now() - since)
   const [bodyElapsed, setBodyElapsed] = useState(0)
+  // How many comments the article has (Comments.jsx tells it), for the
+  // bubble at the top right.
+  const [commentCount, setCommentCount] = useState(0)
   const location = useLocation()
   const navigate = useNavigate()
   const t = i18n[lang] ?? i18n.en
@@ -70,6 +75,20 @@ export default function ArticlePage() {
       >
         <Arrow />
       </Link>
+      {/* The comments' count in a drawn speech bubble, level with the back
+          arrow on the right (B on /:lang/count-options), once there is one:
+          a click goes down to them. */}
+      {ACCOUNTS_OPEN && commentCount > 0 && (
+        <button
+          type="button"
+          className="article-page-comments"
+          aria-label={COMMENT_COUNT[lang]?.(commentCount) ?? COMMENT_COUNT.en(commentCount)}
+          onClick={() => document.querySelector('.comments')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+        >
+          <DrawnFrame seed={2} wobble={0.5} tail={6} tailSize={0.45} className="article-page-comments-frame" />
+          {commentCount}
+        </button>
+      )}
       <ArticleHeading
         category={shown.category}
         byline={shown.author ?? ''}
@@ -77,8 +96,15 @@ export default function ArticlePage() {
         date={date}
       />
       {article && <ArticleText body={article.body ?? []} poems={article.poems ?? []} dropCapLength={article.dropCapLength} />}
+      {/* Readers' comments, while accounts are being built (ACCOUNTS_OPEN). */}
+      {ACCOUNTS_OPEN && article?._id && <Comments articleId={article._id} lang={lang} onCount={setCommentCount} />}
     </main>
   )
+}
+
+const COMMENT_COUNT = {
+  fr: (n) => `${n} commentaire${n > 1 ? 's' : ''}`,
+  en: (n) => `${n} comment${n > 1 ? 's' : ''}`,
 }
 
 // The block above an article's text, also About's: the category, the author

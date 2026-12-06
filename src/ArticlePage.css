@@ -66,6 +66,34 @@
   display: block;
 }
 
+/* The comments' count in a drawn speech bubble, level with the back arrow
+   on the right (ArticlePage.jsx); the frame is turned over so its tail
+   points down at the left. */
+.article-page-comments {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--article-top) + (var(--category-leading) * var(--category-size) - 24px) / 2);
+  right: 0;
+  width: 30px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: var(--article-rise-heading);
+}
+
+.article-page-comments-frame {
+  transform: scale(-1, -1);
+}
+
 /* The heading (category, author, title, date) is centred; the back arrow
    beside it and the text below stay on the left. */
 .article-page-heading,

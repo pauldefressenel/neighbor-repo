@@ -64,6 +64,7 @@ export function AccountProvider({ children }) {
       ready: ready && (!user || profile !== undefined),
       member: user
         ? {
+            id: user.id,
             email: user.email,
             firstName: profile?.first_name ?? null,
             // null until answered: it is asked, never ticked in advance.

@@ -285,7 +285,7 @@ function SignIn({ w, lang }) {
             spellCheck={false}
             disabled={busy}
           />
-          <Button type="submit" disabled={busy}>{busy ? '…' : w.getCode}</Button>
+          <Button type="submit" disabled={busy}>{w.getCode}</Button>
           {error && <p className="account-error">{error}</p>}
           <p className="account-panel-small">
             {creating ? w.haveAccount : w.noAccount}{' '}
@@ -308,7 +308,7 @@ function SignIn({ w, lang }) {
             onChange={(e) => typeCode(e.target.value)}
             disabled={busy}
           />
-          <Button type="submit" disabled={busy}>{busy ? '…' : w.confirm}</Button>
+          <Button type="submit" disabled={busy}>{w.confirm}</Button>
           {error && <p className="account-error">{error}</p>}
           <p className="account-panel-small account-pair">
             <button type="button" className="account-textlink" onClick={() => send(true)} disabled={busy}>{w.resend}</button>
@@ -376,7 +376,7 @@ function Profile({ w, lang }) {
           <span className="account-check-note">{w.letterNote}</span>
         </span>
       </button>
-      <Button type="submit" disabled={busy}>{busy ? '…' : w.join}</Button>
+      <Button type="submit" disabled={busy}>{w.join}</Button>
       {error && <p className="account-error">{error}</p>}
     </form>
   )

@@ -1,0 +1,171 @@
+/* TEMPORARY: designs for the comments (CommentOptionsPage.jsx). */
+
+.copt {
+  width: min(600px, 100% - 40px);
+  margin: 0 auto;
+  padding: 170px 0 120px;
+  color: var(--ink);
+}
+
+.copt-option + .copt-option {
+  margin-top: 110px;
+}
+
+.copt-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+.copt-letter-mark {
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  color: var(--red);
+}
+
+.copt-note {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.copt-comments {
+  margin-top: 0;
+}
+
+.copt-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.copt-form--wide .comments-post {
+  align-self: center;
+}
+
+.copt-form .comments-post {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* B: letters to the editor. */
+.copt-letter + .copt-letter {
+  margin-top: 34px;
+}
+
+.copt-signature {
+  margin: 10px 0 0;
+  text-align: right;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.copt-signature::before {
+  content: '— ';
+}
+
+.copt-signature-date {
+  margin-left: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--text-font);
+  font-size: 15px;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+/* C: drawn boxes. */
+.copt-boxes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.copt-box {
+  position: relative;
+  padding: 18px 20px 20px;
+}
+
+/* D: centred. */
+.copt-title--centred {
+  justify-content: center;
+}
+
+.copt-centred {
+  text-align: center;
+}
+
+.copt-short-rule {
+  width: 60px;
+  margin: 30px auto;
+}
+
+.copt-centred-name {
+  margin: 0;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.copt-centred-date {
+  margin: 2px 0 10px;
+  font-family: var(--text-font);
+  font-size: 15px;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+/* E: a margin. */
+.copt-margin {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+}
+
+.copt-margin + .copt-margin {
+  margin-top: 26px;
+}
+
+.copt-margin-who {
+  display: flex;
+  flex-direction: column;
+  margin: 2px 0 0;
+}
+
+/* F: speech bubbles, the tail turned to point down at the name. */
+.copt-said + .copt-said {
+  margin-top: 24px;
+}
+
+.copt-bubble {
+  position: relative;
+  padding: 14px 18px 16px;
+}
+
+.copt-flip {
+  transform: scale(-1, -1);
+}
+
+.copt-said-who {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 18px 0 0 18px;
+}
+
+@media (max-width: 699.98px) {
+  .copt-margin {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .copt-margin-who {
+    flex-direction: row;
+    gap: 12px;
+  }
+}

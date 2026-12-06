@@ -148,6 +148,25 @@
   cursor: default;
 }
 
+/* While it works (the button is disabled only then), the button keeps its
+   words, which fade in and out, rather than turning into "…". */
+.account-panel-button:disabled > span {
+  animation: account-panel-busy 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes account-panel-busy {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-panel-button:disabled > span {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
 /* On hover the button stays black and its letters open out (C on
    /:lang/panel-options; wider, 0.24em, was too much): red, even a deep one, was too sharp
    on so much black. */
