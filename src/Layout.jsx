@@ -18,6 +18,8 @@ import AccountIconsPage from './AccountIconsPage' // TEMPORARY: the account icon
 import PanelOptionsPage from './PanelOptionsPage' // TEMPORARY: the account panel's outline and height
 import CommentOptionsPage from './CommentOptionsPage' // TEMPORARY: designs for the comments
 import CountOptionsPage from './CountOptionsPage' // TEMPORARY: where an article shows its comment count
+import NewsletterOptionsPage from './NewsletterOptionsPage' // TEMPORARY: the newsletter box ticked
+import ProfileOptionsPage from './ProfileOptionsPage' // TEMPORARY: a signed-in neighbour's account
 import Footer from './Footer'
 import Rule from './Rule'
 import RubriqueSwitch from './RubriqueSwitch'
@@ -314,6 +316,8 @@ export default function Layout() {
         <Route path="comment-options" element={<CommentOptionsPage />} />
         {/* TEMPORARY: where an article shows its comment count. */}
         <Route path="count-options" element={<CountOptionsPage />} />
+        <Route path="newsletter-options" element={<NewsletterOptionsPage />} />
+        <Route path="profile-options" element={<ProfileOptionsPage />} />
         <Route path="five" element={FIVE_OPEN ? <FivePage /> : <Navigate to={`/${lang}`} replace />} />
         <Route
           path="five/:painter"

@@ -74,6 +74,12 @@
   text-align: center;
 }
 
+/* Two small lines in a row (« Mot de passe oublié ? », then « Pas encore
+   voisin ? ») sit close together. */
+.account-panel-small + .account-panel-small {
+  margin-top: 6px;
+}
+
 .account-panel-small.account-pair {
   text-align: left;
 }
@@ -204,7 +210,10 @@
 }
 
 .account-tick {
-  position: relative;
+  position: absolute;
+  left: 1px;
+  bottom: 1px;
+  color: var(--ink);
 }
 
 .account-check-title {
@@ -216,7 +225,6 @@
 .account-check-note {
   display: block;
   font-family: var(--text-font);
-  font-style: italic;
   font-size: 15px;
   color: color-mix(in srgb, var(--ink) 60%, transparent);
 }
@@ -256,4 +264,220 @@
 .account-panel-field .account-input--code {
   font-family: Baskerville, 'Libre Baskerville', serif;
   font-size: 27px;
+}
+
+/* The password's line in the signed-in panel, and its field once opened. */
+.account-panel-password {
+  margin-bottom: 18px;
+}
+
+.account-panel-password .account-form {
+  margin-top: 12px;
+}
+
+.account-panel-saved {
+  margin: 6px 0 0;
+  font-family: var(--text-font);
+  font-size: 15px;
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+/* Under the letter's line: one rule between the two, not two. */
+.account-panel-password .account-panel-line {
+  border-top: none;
+}
+
+/* The country's list on the profile step: the field's look, the browser's
+   own arrow replaced by the drawn chevron, turned down. */
+.account-panel-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.account-panel-select .account-input--empty {
+  color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+.account-panel-select option {
+  color: var(--ink);
+}
+
+.account-panel-chevron {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  display: flex;
+  transform: translateY(-50%) rotate(-90deg) scale(0.7);
+  pointer-events: none;
+}
+
+/* On the code step, the address the code went to, right under the note. */
+.account-panel .account-note--above {
+  margin-bottom: 2px;
+}
+
+.account-panel .account-sent-to {
+  overflow-wrap: anywhere;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+/* The first and last names side by side on the profile step. */
+.account-panel-names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.account-panel-names > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.account-panel-names .account-input {
+  min-width: 0;
+}
+
+/* Signed in, the title is the first name alone, on the left. */
+.account-panel-title.account-panel-title--name {
+  text-align: left;
+}
+
+/* Signed in, the neighbour's card: the portrait on the left (or a drawn
+   box with a + to make one), the first name, the activity and since when
+   on its right. */
+.account-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+.account-card-portrait {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 104px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.account-card-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.account-card-plus {
+  position: relative;
+  font-family: 'EB Garamond', serif;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.account-card-words {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 6px;
+}
+
+.account-card-words .account-panel-title {
+  margin-bottom: 6px;
+}
+
+.account-card-activity {
+  margin: 0 0 4px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.account-card-since {
+  margin: 0;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.account-card-make {
+  align-self: flex-start;
+  margin-top: 10px;
+  font-family: var(--text-font);
+  font-size: 16px;
+}
+
+.account-panel .account-panel-muted {
+  margin-top: 0;
+}
+
+.account-panel-line--first {
+  border-top: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+
+/* The profile's fields, opened under its line. */
+.account-panel-details {
+  padding: 14px 0 4px;
+}
+
+.account-panel-details .account-panel-small {
+  margin-top: 10px;
+}
+
+/* The portrait step: the selfie in a drawn box, then the activity. */
+.account-portrait-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 200px;
+  margin-bottom: 10px;
+  padding: 8px;
+  border: none;
+  background: none;
+  color: var(--ink);
+  font-family: var(--text-font);
+  font-size: 17px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.account-portrait-photo img {
+  max-width: 100%;
+  max-height: 184px;
+  object-fit: contain;
+}
+
+/* While the portrait is drawn, the selfie breathes. */
+.account-portrait-photo--busy img {
+  animation: account-panel-busy 0.9s ease-in-out infinite alternate;
+}
+
+.account-portrait-other {
+  margin: 0 0 14px;
+}
+
+.account-portrait-drawn {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  margin-bottom: 18px;
+}
+
+.account-portrait-left {
+  margin: 0;
+  font-size: 15px;
 }

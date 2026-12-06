@@ -1,0 +1,201 @@
+/* TEMPORARY: a signed-in neighbour's account (ProfileOptionsPage.jsx). */
+
+.pro {
+  padding: 150px 20px 120px;
+  color: var(--ink);
+}
+
+.pro-option + .pro-option {
+  margin-top: 110px;
+}
+
+.pro-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: min(900px, 100%);
+  margin: 0 auto 24px;
+}
+
+.pro-letter {
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  color: var(--red);
+}
+
+.pro-note {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The panel, standing still on the page instead of hanging from the link. */
+.pro-stage {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.pro-panel.account-panel {
+  position: relative;
+  top: auto;
+  right: auto;
+  animation: none;
+}
+
+.pro-line {
+  border-top: none;
+  align-items: center;
+}
+
+.pro-line-label {
+  display: block;
+}
+
+.pro-line-value {
+  display: block;
+  font-family: var(--text-font);
+  font-size: 15px;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.pro-link {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pro-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-family: var(--text-font);
+  font-size: 16px;
+}
+
+.pro-remove {
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+
+.pro-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pro-button {
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+}
+
+/* The pages. */
+.pro-page {
+  width: min(900px, 100%);
+  margin: 60px auto 0;
+}
+
+.pro-page--narrow {
+  width: min(460px, 100%);
+}
+
+.pro-title {
+  margin: 0 0 30px;
+  font-family: 'NeighborFont', serif;
+  font-weight: 400;
+  font-size: 44px;
+  text-align: center;
+}
+
+.pro-section {
+  margin: 30px 0 16px;
+  font-family: 'Averia Libre', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pro-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pro-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  object-fit: contain;
+  font-family: 'NeighborFont', serif;
+  font-size: 56px;
+}
+
+.pro-name {
+  margin: 18px 0 4px;
+  font-family: 'NeighborFont', serif;
+  font-weight: 400;
+  font-size: 40px;
+}
+
+.pro-meta {
+  margin: 0;
+  font-family: var(--text-font);
+  font-size: 18px;
+}
+
+.pro-meta--faint {
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.pro-edit {
+  margin-top: 16px;
+  font-family: var(--text-font);
+  font-size: 16px;
+}
+
+.pro-comments {
+  align-self: stretch;
+  margin-top: 36px;
+  text-align: left;
+}
+
+.pro-comment + .pro-comment {
+  margin-top: 18px;
+}
+
+.pro-comment p {
+  margin: 4px 0 0;
+  font-family: var(--text-font);
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.pro-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+
+.pro-two-right > .pro-section:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .pro-two {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+.pro-tabs {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}

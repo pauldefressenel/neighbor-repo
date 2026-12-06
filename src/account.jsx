@@ -12,10 +12,17 @@ const SITE = 'https://www.theneighborr.com'
 // the code's e-mail, which follows the site at each sign-in). Signing up
 // and signing in are the same two steps, an address and then the six-digit
 // code e-mailed to it; a new address then has no profile until the reader
-// gives their first name and answers the newsletter question. No avatar for
-// now. Provided in App.jsx, above the language, so switching language keeps
+// gives their first name and answers the newsletter question. Then they may
+// make their portrait from a selfie (drawAvatar, keepAvatar). Provided in App.jsx, above the language, so switching language keeps
 // it. Shown in AccountDrawer.jsx.
 const AccountContext = createContext(null)
+
+// What the panel shows of the neighbour's own profile.
+const PROFILE = 'first_name, last_name, location, activity, avatar_path, newsletter, created_at'
+
+// A selfie is made smaller in the browser before it is sent (the model
+// works at about 1024px anyway).
+const SELFIE_SIZE = 1280
 
 export function AccountProvider({ children }) {
   const [user, setUser] = useState(null)
@@ -50,7 +57,7 @@ export function AccountProvider({ children }) {
     let live = true
     supabase
       .from('profiles')
-      .select('first_name, newsletter, created_at')
+      .select(PROFILE)
       .eq('id', userId)
       .maybeSingle()
       .then(({ data, error }) => live && !error && setLoaded({ id: userId, data }))
@@ -67,6 +74,10 @@ export function AccountProvider({ children }) {
             id: user.id,
             email: user.email,
             firstName: profile?.first_name ?? null,
+            lastName: profile?.last_name ?? null,
+            location: profile?.location ?? null,
+            activity: profile?.activity ?? null,
+            avatarPath: profile?.avatar_path ?? null,
             // null until answered: it is asked, never ticked in advance.
             newsletter: profile?.newsletter ?? null,
             letterLang: user.user_metadata?.letter_lang ?? user.user_metadata?.lang ?? null,
@@ -74,6 +85,7 @@ export function AccountProvider({ children }) {
             // A new neighbour, whose code was accepted but who hasn't given
             // their first name yet.
             needsProfile: profile === null,
+            hasPassword: Boolean(user.user_metadata?.has_password),
           }
         : null,
       // Each returns null when it worked, else the message to show. The
@@ -99,14 +111,39 @@ export function AccountProvider({ children }) {
         if (data.user?.user_metadata?.lang !== lang) supabase.auth.updateUser({ data: { lang } })
         return null
       },
-      // The welcome's answers: the first name, the newsletter and, if
-      // wanted, its language.
-      saveProfile: async ({ firstName, newsletter, letterLang }, lang) => {
+      // Signing in with a password, once the neighbour has chosen one (on
+      // the welcome step, or later from the account panel). The code by
+      // e-mail stays the other way in, for anyone who forgot it or never
+      // chose one.
+      signInWithPassword: async (email, password, lang) => {
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+        if (error) return passwordError(error, lang)
+        if (data.user?.user_metadata?.lang !== lang) supabase.auth.updateUser({ data: { lang } })
+        return null
+      },
+      // Choosing or changing the password, signed in (just after a code,
+      // or from the panel). `has_password` in the user's metadata lets the
+      // panel say "change" rather than "choose".
+      // It doesn't look at `user`, which is still null when the sign-up form
+      // sets the password chosen on its first screen, right after the code.
+      setPassword: async (password, lang) => {
+        if (password.length < PASSWORD_MIN) return messages(lang).shortPassword
+        const { error } = await supabase.auth.updateUser({ password, data: { has_password: true } })
+        if (!error) return null
+        if (error.name === 'AuthSessionMissingError') return messages(lang).signedOut
+        if (error.code === 'same_password') return null
+        if (error.code === 'weak_password') return messages(lang).shortPassword
+        return messages(lang).passwordNotSaved
+      },
+      // The welcome's answers: the first and last names, the country (its
+      // English name), the newsletter and, if wanted, its language. The last
+      // name stays private: the neighbours view shows the first name only.
+      saveProfile: async ({ firstName, lastName, location, newsletter, letterLang }, lang) => {
         if (!user) return messages(lang).signedOut
         const { data, error } = await supabase
           .from('profiles')
-          .upsert({ id: user.id, first_name: firstName, newsletter })
-          .select('first_name, newsletter, created_at')
+          .upsert({ id: user.id, first_name: firstName, last_name: lastName, location, newsletter })
+          .select(PROFILE)
           .single()
         if (error) return messages(lang).profile
         if (letterLang) await supabase.auth.updateUser({ data: { letter_lang: letterLang } })
@@ -118,6 +155,52 @@ export function AccountProvider({ children }) {
         const { error } = await supabase.from('profiles').update({ first_name: firstName }).eq('id', user.id)
         if (error) return messages(lang).profile
         setProfile((p) => ({ ...p, first_name: firstName }))
+        return null
+      },
+      // The names and the country, changed from the panel.
+      saveDetails: async ({ firstName, lastName, location }, lang) => {
+        if (!user || !profile) return messages(lang).signedOut
+        const { data, error } = await supabase
+          .from('profiles')
+          .update({ first_name: firstName, last_name: lastName, location })
+          .eq('id', user.id)
+          .select(PROFILE)
+          .single()
+        if (error) return messages(lang).profile
+        setProfile(data)
+        return null
+      },
+      // A portrait drawn from a selfie: the selfie goes to the private
+      // `photos` bucket under the neighbour's id, then the draw-avatar
+      // function draws it (supabase/functions/draw-avatar). Returns
+      // { path, left } (the drawing, not yet kept, and how many more may be
+      // asked for today) or { error }.
+      // `selfie` is the photo as readSelfie made it.
+      drawAvatar: async (selfie, activity, lang) => {
+        if (!user) return { error: messages(lang).signedOut }
+        const m = messages(lang)
+        const photo = `${user.id}/selfie-${Date.now()}.jpg`
+        const { error: notSent } = await supabase.storage.from('photos').upload(photo, selfie, { contentType: 'image/jpeg' })
+        if (notSent) return { error: m.notDrawn }
+        const { data, error } = await supabase.functions.invoke('draw-avatar', { body: { photo, activity } })
+        if (error) {
+          const code = await error.context?.json?.().then((b) => b.error).catch(() => null)
+          return { error: code === 'too_many' ? m.tooManyDrawings : code === 'refused' ? m.refused : m.notDrawn }
+        }
+        return data
+      },
+      // Keeping a drawing: it becomes the neighbour's portrait, shown on
+      // the neighbours' wall with their first name, country and activity.
+      keepAvatar: async (path, activity, lang) => {
+        if (!user || !profile) return messages(lang).signedOut
+        const { data, error } = await supabase
+          .from('profiles')
+          .update({ avatar_path: path, activity: activity || null })
+          .eq('id', user.id)
+          .select(PROFILE)
+          .single()
+        if (error) return messages(lang).profile
+        setProfile(data)
         return null
       },
       setNewsletter: async (newsletter) => {
@@ -156,6 +239,13 @@ const MESSAGES = {
     expired: 'Ce code ne fonctionne pas ou a expiré.',
     tooManyTries: 'Trop d’essais. Réessayez dans une minute.',
     wrongCode: 'Ce code ne fonctionne pas.',
+    wrongPassword: 'Adresse ou mot de passe incorrect.',
+    shortPassword: 'Le mot de passe doit faire au moins 6 caractères.',
+    passwordNotSaved: 'Le mot de passe n’a pas pu être enregistré. Réessayez.',
+    badPhoto: 'Cette image n’a pas pu être lue. Essayez une autre photo.',
+    notDrawn: 'Le portrait n’a pas pu être dessiné. Réessayez.',
+    tooManyDrawings: 'Vous avez demandé assez de portraits pour aujourd’hui. Revenez demain.',
+    refused: 'Cette photo n’a pas pu être dessinée. Essayez-en une autre, de vous seul.',
   },
   en: {
     signedOut: 'You are not signed in.',
@@ -167,6 +257,13 @@ const MESSAGES = {
     expired: "This code doesn't work or has expired.",
     tooManyTries: 'Too many tries. Try again in a minute.',
     wrongCode: "This code doesn't work.",
+    wrongPassword: 'Wrong address or password.',
+    shortPassword: 'The password needs at least 6 characters.',
+    passwordNotSaved: 'The password could not be saved. Try again.',
+    badPhoto: 'This image couldn’t be read. Try another photo.',
+    notDrawn: 'The portrait couldn’t be drawn. Try again.',
+    tooManyDrawings: 'That’s enough portraits for today. Come back tomorrow.',
+    refused: 'This photo couldn’t be drawn. Try another, of you alone.',
   },
 }
 const messages = (lang) => MESSAGES[lang] ?? MESSAGES.en
@@ -185,12 +282,59 @@ function codeError(error, lang) {
   return m.wrongCode
 }
 
+function passwordError(error, lang) {
+  const m = messages(lang)
+  if (error.status === 429) return m.tooManyTries
+  return m.wrongPassword
+}
+
+// The chosen photo made at most SELFIE_SIZE wide or high, as a JPEG: read
+// as soon as it is chosen, so the panel shows it (as `url`) before it is
+// sent, and says at once if the browser can't read it (an iPhone's HEIC
+// outside Safari). Returns { blob, url } or { error }.
+// eslint-disable-next-line react-refresh/only-export-components
+export async function readSelfie(file, lang) {
+  try {
+    const blob = await shrink(file)
+    return { blob, url: URL.createObjectURL(blob) }
+  } catch {
+    return { error: messages(lang).badPhoto }
+  }
+}
+
+// An iPhone's HEIC photo is read by the browser only in Safari; elsewhere
+// it is turned into a JPEG first, by heic-to (libheif), loaded only then.
+const isHeic = (file) => /hei[cf]$/i.test(file.type) || /\.hei[cf]$/i.test(file.name)
+
+async function decode(file) {
+  try {
+    return await createImageBitmap(file)
+  } catch (error) {
+    if (!isHeic(file)) throw error
+    const { heicTo } = await import('heic-to')
+    return createImageBitmap(await heicTo({ blob: file, type: 'image/jpeg', quality: 0.92 }))
+  }
+}
+
+async function shrink(file) {
+  const bitmap = await decode(file)
+  const scale = Math.min(1, SELFIE_SIZE / Math.max(bitmap.width, bitmap.height))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(bitmap.width * scale)
+  canvas.height = Math.round(bitmap.height * scale)
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+  return new Promise((done, fail) => canvas.toBlob((b) => (b ? done(b) : fail()), 'image/jpeg', 0.88))
+}
+
 // eslint-disable-next-line react-refresh/only-export-components
 export const useAccount = () => useContext(AccountContext)
 
 // Loose on purpose: the server will have the last word.
 // eslint-disable-next-line react-refresh/only-export-components
 export const isEmail = (text) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text.trim())
+
+// A password's least length (Supabase asks for 6; we ask for 8).
+export const PASSWORD_MIN = 6
 
 // The code sent by e-mail: six digits.
 export const CODE_LENGTH = 6

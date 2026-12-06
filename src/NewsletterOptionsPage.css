@@ -1,0 +1,67 @@
+/* TEMPORARY: the newsletter box's ticked look (NewsletterOptionsPage.jsx). */
+
+.nlo {
+  padding: 150px 20px 120px;
+  color: var(--ink);
+}
+
+.nlo-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: min(820px, 100%);
+  margin: 0 auto;
+}
+
+.nlo-option + .nlo-option {
+  margin-top: 50px;
+}
+
+.nlo-letter {
+  width: 30px;
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--red);
+}
+
+.nlo-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* The panel's width inside, its paper and no frame. */
+.nlo-card {
+  width: 340px;
+}
+
+.nlo-card .account-check {
+  margin: 0;
+}
+
+.nlo-box {
+  overflow: visible;
+}
+
+.nlo-mark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  color: var(--ink);
+}
+
+/* The pen's tick starts in the box and leaves it at the top right. */
+.nlo-mark--tick {
+  inset: auto;
+  left: 1px;
+  bottom: 1px;
+  margin: 0;
+}
+
+.nlo-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
