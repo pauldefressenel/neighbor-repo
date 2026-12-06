@@ -1,0 +1,10 @@
+/* The Voisinage (NeighboursPage.jsx); its pieces are styled in
+   neighbourhood.css. */
+
+.neighbours-body {
+  width: min(1100px, 100% - 40px);
+  margin: 0 auto;
+  /* Rising in like the lists' first cards, at their moment. */
+  --rise: var(--appear-card-rise);
+  animation: rise var(--appear-card-duration) var(--appear-card-easing) 0.4s backwards;
+}

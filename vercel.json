@@ -56,7 +56,7 @@
     },
     {
       "source": "/neighborhood/en",
-      "destination": "/en/neighborhood",
+      "destination": "/en/neighbors",
       "permanent": true
     },
     {
@@ -66,12 +66,12 @@
     },
     {
       "source": "/neighborhood/fr",
-      "destination": "/fr/neighborhood",
+      "destination": "/fr/neighbors",
       "permanent": true
     },
     {
       "source": "/neighborhood/en-2",
-      "destination": "/en/neighborhood",
+      "destination": "/en/neighbors",
       "permanent": true
     },
     {

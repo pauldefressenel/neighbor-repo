@@ -9,7 +9,7 @@ import LatestPage from './LatestPage'
 import AboutPage from './AboutPage'
 import ManifestoPage from './ManifestoPage'
 import PrivacyPage from './PrivacyPage'
-import VoisinagePage from './VoisinagePage'
+import NeighboursPage from './NeighboursPage'
 import FivePage from './FivePage'
 import FivePainterPage from './FivePainterPage'
 import NavOptionsPage from './NavOptionsPage' // TEMPORARY: the nav comparison
@@ -20,6 +20,9 @@ import CommentOptionsPage from './CommentOptionsPage' // TEMPORARY: designs for 
 import CountOptionsPage from './CountOptionsPage' // TEMPORARY: where an article shows its comment count
 import NewsletterOptionsPage from './NewsletterOptionsPage' // TEMPORARY: the newsletter box ticked
 import ProfileOptionsPage from './ProfileOptionsPage' // TEMPORARY: a signed-in neighbour's account
+import NeighboursOptionsPage from './NeighboursOptionsPage' // TEMPORARY: the neighbours together
+import NeighbourhoodOptionsPage from './NeighbourhoodOptionsPage' // TEMPORARY: the Voisinage page's set-ups
+import NeighbourhoodIdeasPage from './NeighbourhoodIdeasPage' // TEMPORARY: what the Voisinage could hold
 import Footer from './Footer'
 import Rule from './Rule'
 import RubriqueSwitch from './RubriqueSwitch'
@@ -52,7 +55,7 @@ function navSections(t) {
     latest(t),
     { label: t.manifesto, value: 'manifesto' },
     ...t.sections,
-    ...(NEIGHBORHOOD_OPEN ? [{ label: t.neighborhood, value: 'neighborhood' }] : []),
+    ...(NEIGHBORHOOD_OPEN ? [{ label: t.neighborhood, value: 'neighbors' }] : []),
     ...(ABOUT_OPEN ? [{ label: t.about, value: 'about' }] : []),
   ]
 }
@@ -318,15 +321,20 @@ export default function Layout() {
         <Route path="count-options" element={<CountOptionsPage />} />
         <Route path="newsletter-options" element={<NewsletterOptionsPage />} />
         <Route path="profile-options" element={<ProfileOptionsPage />} />
+        <Route path="neighbours-options" element={<NeighboursOptionsPage />} />
+        <Route path="neighborhood-options" element={<NeighbourhoodOptionsPage />} />
+        <Route path="neighborhood-ideas" element={<NeighbourhoodIdeasPage />} />
         <Route path="five" element={FIVE_OPEN ? <FivePage /> : <Navigate to={`/${lang}`} replace />} />
         <Route
           path="five/:painter"
           element={FIVE_OPEN ? <FivePainterPage key={pathname} /> : <Navigate to={`/${lang}`} replace />}
         />
         <Route
-          path="neighborhood"
-          element={NEIGHBORHOOD_OPEN ? <VoisinagePage /> : <Navigate to={`/${lang}`} replace />}
+          path="neighbors"
+          element={NEIGHBORHOOD_OPEN ? <NeighboursPage /> : <Navigate to={`/${lang}`} replace />}
         />
+        {/* Its first address. */}
+        <Route path="neighborhood" element={<Navigate to={`/${lang}/${NEIGHBORHOOD_OPEN ? 'neighbors' : ''}`} replace />} />
         {Object.entries(LEGACY_SECTIONS).map(([from, to]) => (
           <Route key={from} path={`${from}/*`} element={<LegacySection to={to} />} />
         ))}

@@ -23,3 +23,8 @@ export const supabase = createClient(URL, KEY, {
 
 // A neighbour's avatar, from its path in the public `avatars` bucket.
 export const avatarUrl = (path) => `${URL}/storage/v1/object/public/avatars/${path}`
+
+// Its small copy, 180px high, beside it (`<name>.small.png`, made by the
+// draw-avatar function and import/make-small-avatars.mjs): what lists of
+// neighbours show. Fall back on avatarUrl if it fails to load.
+export const smallAvatarUrl = (path) => avatarUrl(path.replace(/\.[a-z]+$/i, '.small.png'))

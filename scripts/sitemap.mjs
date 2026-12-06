@@ -23,7 +23,7 @@ for (const lang of LANGS) {
   urls.push(`/${lang}/manifesto`)
   if (ABOUT_OPEN) urls.push(`/${lang}/about`)
   urls.push(`/${lang}/privacy`)
-  if (NEIGHBORHOOD_OPEN) urls.push(`/${lang}/neighborhood`)
+  if (NEIGHBORHOOD_OPEN) urls.push(`/${lang}/neighbors`)
   for (const { value } of RUBRIQUES) urls.push(`/${lang}/${value}`)
   if (FIVE_OPEN) urls.push(`/${lang}/five`) // the website's own rubrique (src/five.js)
 }

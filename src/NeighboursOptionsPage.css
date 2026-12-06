@@ -1,0 +1,288 @@
+/* TEMPORARY: the neighbours together (NeighboursOptionsPage.jsx). */
+
+.nbo {
+  padding: 150px 0 120px;
+  color: var(--ink);
+}
+
+.nbo-option + .nbo-option {
+  margin-top: 110px;
+}
+
+.nbo-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: min(1100px, 100% - 40px);
+  margin: 0 auto 30px;
+}
+
+.nbo-letter {
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  color: var(--red);
+}
+
+.nbo-note {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nbo-name {
+  margin: 4px 0 0;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nbo-doing {
+  margin: 2px 0 0;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.nbo-since {
+  margin: 6px 0 0;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.nbo-you-mark {
+  color: var(--red);
+}
+
+/* A */
+.nbo-one {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 300px;
+  animation: nbo-in 0.3s ease-out both;
+}
+
+.nbo-one img {
+  height: 160px;
+  object-fit: contain;
+}
+
+@keyframes nbo-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* B */
+.nbo-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 60px, #000 calc(100% - 60px), transparent);
+}
+
+.nbo-row {
+  overflow: hidden;
+}
+
+.nbo-track {
+  display: flex;
+  width: max-content;
+  animation: nbo-turn linear infinite;
+}
+
+.nbo-rows:hover .nbo-track {
+  animation-play-state: paused;
+}
+
+@keyframes nbo-turn {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nbo-track {
+    animation: none;
+  }
+}
+
+.nbo-track figure {
+  flex: none;
+  width: 50px;
+  margin: 0 1px;
+  text-align: center;
+}
+
+.nbo-track img {
+  width: 100%;
+  height: 50px;
+  object-fit: contain;
+}
+
+.nbo-track figcaption {
+  /* The portraits have room under their feet: the name comes up into it. */
+  margin-top: -4px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nbo-grid figure,
+.nbo-crowd figure,
+.nbo-street figure {
+  margin: 0;
+  text-align: center;
+}
+
+/* C */
+.nbo-street {
+  display: flex;
+  gap: 40px;
+  overflow-x: auto;
+  padding: 0 40px 20px;
+  scroll-snap-type: x mandatory;
+  mask-image: linear-gradient(to right, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+
+.nbo-street figure {
+  flex: none;
+  width: 180px;
+  scroll-snap-align: center;
+}
+
+.nbo-street img {
+  width: 100%;
+  height: 200px;
+  object-fit: contain;
+}
+
+.nbo-street .nbo-name {
+  font-size: 16px;
+}
+
+.nbo-street .nbo-doing {
+  font-size: 12px;
+}
+
+/* D */
+.nbo-register {
+  width: min(1100px, 100% - 40px);
+  margin: 0 auto;
+}
+
+.nbo-register-head {
+  margin: 0 0 18px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nbo-register ol {
+  columns: 3 280px;
+  column-gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nbo-register li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  break-inside: avoid;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+.nbo-register img {
+  flex: none;
+  width: 52px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.nbo-register li > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.nbo-register-name {
+  font-family: var(--text-font);
+  font-size: 18px;
+}
+
+.nbo-register-doing {
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 15px;
+}
+
+.nbo-register-meta {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+/* E */
+.nbo-crowd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: min(1100px, 100% - 40px);
+  margin: 0 auto;
+}
+
+.nbo-crowd figure {
+  position: relative;
+  width: 74px;
+  margin: 0 -6px -10px;
+}
+
+.nbo-crowd img {
+  width: 100%;
+  height: 92px;
+  object-fit: contain;
+}
+
+.nbo-crowd figcaption {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.nbo-crowd figure:hover {
+  z-index: 1;
+}
+
+.nbo-crowd figure:hover figcaption,
+.nbo-crowd .nbo-you figcaption {
+  opacity: 1;
+  color: var(--red);
+}

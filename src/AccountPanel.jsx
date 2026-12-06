@@ -116,7 +116,7 @@ const COPY = {
     letterNote: 'New pieces and news from the paper.',
     join: 'Create my account',
     hello: (name) => `Hello, ${name}`,
-    newsletter: 'The Neighbor’s newsletter',
+    newsletter: 'Receive the newsletter',
     yes: 'Yes',
     no: 'No',
     signOut: 'Sign out',

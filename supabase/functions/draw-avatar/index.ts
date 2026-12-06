@@ -10,7 +10,8 @@
 // (the panel sets profiles.avatar_path).
 //
 // The prompt and settings are the old server's: the selfie alone, the
-// activity, 1024×1536 on a transparent background.
+// activity, 1024×1536 on a transparent background (PNG, which
+// the small copy can be made from here).
 //
 // A neighbour gets DAILY drawings a day (public.avatar_drawings,
 // supabase/migrations/20261207000000_avatar_drawings.sql).
@@ -27,8 +28,14 @@
 // neighbour):
 //   npx supabase functions deploy draw-avatar --project-ref btwgwcmxercrdrncqerp --use-api
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { Image } from 'https://deno.land/x/imagescript@1.3.0/mod.ts'
 
 const DAILY = 5
+
+// Beside each drawing, its small copy, `<name>.small.png`, 180px high, for
+// the neighbours' rows and the panel's card (import/make-small-avatars.mjs
+// made those of the imported portraits).
+const SMALL = 180
 
 // The old project's prompt, word for word (getPrompt in its server.js):
 // with the activity when there is one.
@@ -110,7 +117,7 @@ Deno.serve(async (req) => {
   form.append('size', '1024x1536')
   form.append('background', 'transparent')
   form.append('quality', 'medium')
-  form.append('output_format', 'webp')
+  form.append('output_format', 'png')
   form.append('image', new File([selfie], 'selfie.jpg', { type: selfie.type || 'image/jpeg' }))
 
   const response = await fetch('https://api.openai.com/v1/images/edits', {
@@ -127,9 +134,16 @@ Deno.serve(async (req) => {
   }
 
   const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
-  const path = `${user.id}/${Date.now()}.webp`
-  const { error: notStored } = await admin.storage.from('avatars').upload(path, bytes, { contentType: 'image/webp' })
+  const path = `${user.id}/${Date.now()}.png`
+  const { error: notStored } = await admin.storage.from('avatars').upload(path, bytes, { contentType: 'image/png' })
   if (notStored) return json({ error: 'not_drawn' }, 500)
+  try {
+    const small = (await Image.decode(bytes)).resize(Image.RESIZE_AUTO, SMALL)
+    await admin.storage.from('avatars').upload(path.replace(/\.png$/, '.small.png'), await small.encode(), { contentType: 'image/png' })
+  } catch (error) {
+    // The page falls back on the full drawing.
+    console.error('small copy', String(error))
+  }
 
   await admin.from('avatar_drawings').insert({ user_id: user.id, photo_path: photo, avatar_path: path, activity })
   return json({ path, left: DAILY - (count ?? 0) - 1 })

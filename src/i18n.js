@@ -25,7 +25,7 @@ export const i18n = {
     // The wide header's link left of A La Une (ManifestoPage.jsx).
     manifesto: 'Manifesto',
     sections: nav('en'),
-    neighborhood: 'The Neighborhood',
+    neighborhood: 'Neighbors',
     about: 'About',
     // The phone menu drops the article: "Neighborhood", not "The Neighborhood".
     menuNeighborhood: 'Neighborhood',
@@ -38,6 +38,7 @@ export const i18n = {
     intros: {
       portraits: 'Artists, friends and figures who stay with us, each with their story and a little drawn figure.',
       five: 'Five works to step into an artist\u2019s world, each one looked at closely and slowly, one at a time.',
+      neighborhood: 'The Neighbor\u2019s readers, each drawn from their own photo, doing what they love.',
     },
     five: fiveName.en,
     // The red word over a Five card.
@@ -56,7 +57,8 @@ export const i18n = {
     ...shared.fr,
     manifesto: 'Manifeste',
     sections: nav('fr'),
-    neighborhood: 'Le Voisinage',
+    // Called Neighbors in French too.
+    neighborhood: 'Neighbors',
     about: 'A Propos',
     menuNeighborhood: 'Voisinage',
     back: 'Retour',
@@ -64,6 +66,7 @@ export const i18n = {
     intros: {
       portraits: 'Des artistes, des amis et des figures qui nous accompagnent, chacun avec son histoire et son petit personnage dessiné.',
       five: 'Cinq œuvres pour entrer dans le monde d\u2019un artiste, regardées de près, une par une.',
+      neighborhood: 'Les lecteurs du Neighbor, chacun dessiné d\u2019après sa photo, en train de faire ce qu\u2019il aime.',
     },
     five: fiveName.fr,
     fiveCategory: 'Peintre',

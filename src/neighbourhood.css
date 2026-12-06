@@ -1,0 +1,440 @@
+/* The Voisinage page's pieces (neighbourhood.jsx). */
+
+.nhi-kicker,
+.nhi-meta,
+.nhi-window-label,
+.nhi-join {
+  font-family: 'Averia Libre', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nhi-page {
+  width: min(1100px, 100% - 40px);
+  margin: 0 auto;
+}
+
+.nhi-title {
+  margin: 0 0 30px;
+  font-family: 'NeighborFont', serif;
+  font-weight: 400;
+  font-size: 48px;
+  text-align: center;
+}
+
+.nhi-title--left {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.nhi-center {
+  text-align: center;
+}
+
+.nhi-kicker {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--red);
+}
+
+.nhi-soon {
+  color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.nhi-meta {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+.nhi-meta a {
+  color: var(--ink);
+}
+
+.nhi-lead {
+  margin: 0 0 8px;
+  font-family: var(--text-font);
+  font-size: 22px;
+}
+
+/* The window. */
+.nhi-window {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nhi-window--wide {
+  height: 230px;
+}
+
+.nhi-window--tall {
+  height: 420px;
+}
+
+.nhi-window--small {
+  height: 200px;
+}
+
+.nhi-window--round {
+  width: 220px;
+  height: 220px;
+  flex: none;
+}
+
+.nhi-window--round .nhi-window-inside,
+.nhi-window--round > .drawn-frame {
+  border-radius: 50%;
+}
+
+.nhi-window-inside {
+  position: absolute;
+  inset: 6px;
+  overflow: hidden;
+}
+
+.nhi-window--round .nhi-window-inside {
+  clip-path: circle(48% at 50% 50%);
+}
+
+/* The panes' crossbars, drawn thin. */
+.nhi-window-bars {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 50% 0 / 1.5px 100% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 1.5px no-repeat;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.nhi-window-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -26px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.nhi-window:hover .nhi-window-label {
+  color: var(--red);
+}
+
+.nhi-stroller {
+  position: absolute;
+  width: 58px;
+  animation: nhi-stroll ease-in-out infinite alternate;
+}
+
+.nhi-stroller img {
+  display: block;
+  width: 100%;
+  height: 58px;
+  object-fit: contain;
+}
+
+@keyframes nhi-stroll {
+  from {
+    transform: translateX(-30px);
+  }
+  to {
+    transform: translateX(30px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nhi-stroller,
+  .nhi-dweller {
+    animation: none;
+  }
+}
+
+/* The habitat, full screen. */
+.nhi-habitat {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  background: var(--paper);
+  animation: nhi-open 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes nhi-open {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+.nhi-habitat-close {
+  position: fixed;
+  top: 20px;
+  right: 28px;
+  z-index: 1;
+  border: none;
+  background: none;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nhi-habitat-ground {
+  position: relative;
+  height: 1700px;
+  margin: 50px 30px;
+}
+
+.nhi-dweller {
+  position: absolute;
+  width: 84px;
+  margin: 0;
+  text-align: center;
+  animation: nhi-wander ease-in-out infinite alternate;
+}
+
+.nhi-dweller img {
+  display: block;
+  width: 100%;
+  height: 96px;
+  object-fit: contain;
+}
+
+.nhi-dweller figcaption {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nhi-dweller figcaption span {
+  display: block;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.nhi-dweller:hover figcaption span {
+  opacity: 1;
+}
+
+@keyframes nhi-wander {
+  from {
+    transform: translate(-24px, 0);
+  }
+  50% {
+    transform: translate(6px, -8px);
+  }
+  to {
+    transform: translate(28px, 4px);
+  }
+}
+
+/* Blocks. */
+.nhi-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-top: 60px;
+}
+
+.nhi-two {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 50px;
+}
+
+.nhi-two > div:last-child .rule,
+.nhi-gazette .rule {
+  margin: 30px 0;
+}
+
+.nhi-join {
+  display: block;
+  margin: 46px auto 0;
+  border: none;
+  background: none;
+  font-size: 14px;
+  color: var(--red);
+  cursor: pointer;
+}
+
+.nhi-arrivals,
+.nhi-comments {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nhi-arrivals li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.nhi-arrivals img {
+  flex: none;
+  width: 56px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.nhi-arrivals li > span {
+  display: flex;
+  flex-direction: column;
+}
+
+.nhi-name {
+  font-family: var(--text-font);
+  font-size: 18px;
+}
+
+.nhi-doing {
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 15px;
+}
+
+.nhi-comments li + li {
+  margin-top: 20px;
+}
+
+.nhi-comment-body {
+  margin: 0;
+  font-family: var(--text-font);
+  font-size: 17px;
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nhi-comments--large .nhi-comment-body {
+  font-size: 21px;
+  -webkit-line-clamp: unset;
+}
+
+.nhi-comments--large li + li {
+  margin-top: 34px;
+  padding-top: 34px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+.nhi-game-title {
+  margin: 0 0 8px;
+  font-family: 'NeighborFont', serif;
+  font-size: 28px;
+}
+
+.nhi-game-quote {
+  margin: 0 0 16px;
+  font-family: var(--text-font);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.nhi-game--large {
+  margin: 60px auto;
+  max-width: 620px;
+  text-align: center;
+}
+
+.nhi-game--large .nhi-game-title {
+  font-size: 40px;
+}
+
+.nhi-game--large .nhi-game-quote {
+  font-size: 24px;
+}
+
+.nhi-game-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.nhi-game--large .nhi-game-choices {
+  justify-content: center;
+}
+
+.nhi-game-choice {
+  position: relative;
+  padding: 8px 14px;
+  font-family: var(--text-font);
+  font-size: 16px;
+}
+
+.nhi-game-choice > span {
+  position: relative;
+}
+
+.nhi-letters {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 60px;
+}
+
+.nhi-letters aside {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.nhi-porch {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nhi-countries {
+  margin: 6px 0 0;
+  font-family: var(--text-font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.nhi-gazette-head {
+  margin: 6px 0 10px;
+  font-family: 'NeighborFont', serif;
+  font-weight: 400;
+  font-size: 52px;
+  text-align: center;
+}
+
+.nhi-gazette-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.nhi-gazette-cols > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+@media (max-width: 900px) {
+  .nhi-three,
+  .nhi-two,
+  .nhi-letters,
+  .nhi-gazette-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .nhi-porch {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
