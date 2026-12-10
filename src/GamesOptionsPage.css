@@ -1,0 +1,706 @@
+/* TEMPORARY: the Games page's entrance, four set-ups (GamesOptionsPage.jsx). */
+
+.go {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+
+/* The two games in the middle of the room left under the title, each half
+   running from the window's edge to the line in the middle, the game
+   centred in it. */
+.go > .ge-split {
+  flex: 1;
+  width: auto;
+  margin: 40px -50px -80px;
+}
+
+/* The line in the middle runs the room's full height, down to the footer;
+   each game sits halfway down it. */
+.go > .ge-split .ge-half {
+  justify-content: center;
+  padding-top: 0;
+  padding-bottom: 80px;
+}
+
+/* The line: the room's full height, less the 80px at its foot, so it is
+   centred on the games. */
+.go > .ge-split .ge-split-line {
+  top: 0;
+  height: calc(100% - 80px);
+}
+
+.go-nav-note {
+  width: min(1100px, 100% - 40px);
+  margin: 0 auto 40px;
+  font-family: var(--text-font);
+  font-size: 16px;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.go-nav-sample {
+  margin: 0 10px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.go-nav-sample--on {
+  color: var(--red);
+}
+
+.go-option + .go-option {
+  margin-top: 140px;
+  padding-top: 60px;
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.go-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: min(1100px, 100% - 40px);
+  margin: 0 auto 10px;
+}
+
+.go-letter {
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  color: var(--red);
+}
+
+.go-note {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.go-intro {
+  margin: 0 auto;
+  text-align: center;
+  font-family: var(--text-font);
+  font-size: 19px;
+}
+
+/* What the four share. */
+.ge-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(1000px, 100% - 40px);
+  margin: 50px auto 0;
+}
+
+.ge-gap {
+  gap: 60px;
+}
+
+@media (max-width: 799px) {
+  .ge-two,
+  .ge-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ge-kicker,
+.ge-meta {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ge-kicker {
+  margin: 0 0 8px;
+  color: var(--red);
+}
+
+.ge-meta {
+  margin: 0 0 18px;
+  color: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+.ge-red {
+  color: var(--red);
+}
+
+.ge-name {
+  margin: 0 0 10px;
+  font-family: 'EB Garamond', serif;
+  font-weight: 400;
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+.ge-rule {
+  margin: 0 0 10px;
+  font-family: var(--text-font);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.ge-center {
+  text-align: center;
+}
+
+.ge-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ge-play-arrow {
+  display: flex;
+  transform: scaleX(-1) scale(0.8);
+}
+
+/* A: the cards. */
+.ge-card {
+  position: relative;
+  display: block;
+  padding: 40px 36px 34px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+.ge-card:hover {
+  transform: translateY(-3px);
+}
+
+/* B: the split page. */
+.ge-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(1100px, 100% - 40px);
+  margin: 50px auto 0;
+}
+
+.ge-half {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 50px 40px;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ge-big {
+  margin: -4px 0 18px;
+  font-family: 'NeighborFont', serif;
+  font-weight: 400;
+  font-size: 84px;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.ge-half:hover .ge-big {
+  color: var(--red);
+}
+
+.ge-teaser {
+  margin: 0 0 18px;
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.ge-split-line {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  width: 8px;
+  height: 100%;
+}
+
+/* C: the folded sheets. */
+.ge-sheet-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ge-sheet {
+  position: relative;
+  padding: 26px 26px 22px;
+  margin-bottom: 22px;
+  transition: transform 0.25s ease;
+}
+
+.ge-sheet-link:hover .ge-sheet {
+  transform: rotate(-0.6deg);
+}
+
+.ge-fold {
+  position: relative;
+  height: 18px;
+}
+
+.ge-fold-line {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  width: calc(100% - 64px);
+  height: 8px;
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+.ge-fold-who {
+  position: absolute;
+  right: 0;
+  top: 2px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+
+.ge-sheet-open {
+  margin: 14px 0 0;
+  font-family: var(--text-font);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.ge-sheet-link .ge-meta {
+  text-align: center;
+}
+
+/* D: numbered like the Manifesto. */
+.ge-d-game {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ge-numeral {
+  flex: none;
+  font-family: 'NeighborFont', serif;
+  font-size: 110px;
+  line-height: 0.8;
+  transition: color 0.2s ease;
+}
+
+.ge-d-game:hover .ge-numeral {
+  color: var(--red);
+}
+
+/* E: two plain columns, left-aligned, a drawn line between. */
+.ge-plain {
+  width: min(900px, 100% - 40px);
+}
+
+.ge-half--plain {
+  align-items: center;
+  text-align: left;
+  padding: 10px 60px 14px;
+}
+
+.ge-half--plain .ge-rule {
+  margin-bottom: 22px;
+}
+
+/* Only the game's words react and open it, not the empty half around them. */
+.ge-half--plain {
+  pointer-events: none;
+}
+
+.ge-half--plain .ge-half-inner {
+  pointer-events: auto;
+}
+
+.ge-half-inner:hover .ge-name {
+  color: var(--red);
+}
+
+/* F: the plain cards; "Jouer" comes on hover. */
+.ge-card--plain {
+  text-align: center;
+  padding: 44px 36px 52px;
+}
+
+.ge-hover-play {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 18px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.ge-card--plain:hover .ge-hover-play {
+  opacity: 1;
+}
+
+/* G: the name, a short drawn line, the rule. */
+.ge-g {
+  width: min(800px, 100% - 40px);
+}
+
+.ge-g-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ge-g-game:hover .ge-name {
+  color: var(--red);
+}
+
+.ge-g-line {
+  display: block;
+  width: 70px;
+  height: 8px;
+  margin: 2px 0 14px;
+}
+
+/* E's takes. */
+.ge-name--big {
+  font-family: 'NeighborFont', serif;
+  font-size: 54px;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.ge-teaser--plain {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+.ge-people {
+  margin: -4px 0 20px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.ge-half-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 320px;
+}
+
+/* The doodles round each game: placed in its half, behind its words. */
+.ge-doodles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ge-doodle {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--turn));
+  animation: ge-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) var(--pop) both;
+}
+
+@keyframes ge-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+/* The line boiling: three frames, each shown a third of the time, about
+   seven a second. */
+.ge-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  animation: ge-boil 0.42s step-end infinite;
+  animation-delay: calc(var(--f) * -0.14s);
+}
+
+@keyframes ge-boil {
+  0% {
+    opacity: 1;
+  }
+  33.333% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ge-doodle {
+    animation: none;
+  }
+
+  .ge-frame {
+    animation: none;
+  }
+
+  .ge-frame:first-child {
+    opacity: 1;
+  }
+}
+
+/* The note: still while off, boiling while the playlist plays. */
+.go-note-icon {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+
+.go-note-icon:not(.go-note-icon--on) .ge-frame {
+  animation: none;
+}
+
+.go-note-icon:not(.go-note-icon--on) .ge-frame:first-child {
+  opacity: 1;
+}
+
+/* The playlist as a small link: its note, then its words. */
+.go-pl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.go-pl--on {
+  color: var(--red);
+}
+
+@media (hover: hover) {
+  .go-pl:hover {
+    color: var(--red);
+  }
+}
+
+/* The small type they share: the nav's capitals, faint. */
+.go-small {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 65%, transparent);
+}
+
+.go-signin-link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .go-signin-link:hover {
+    color: var(--red);
+  }
+}
+
+/* In the small lines, the playlist's link is set like its neighbours. */
+.go-small .go-pl {
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* A: one faint line at the foot, the playlist left, the accounts right. */
+.go-foot {
+  position: absolute;
+  left: 50px;
+  right: 50px;
+  bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* B: the note alone in the top right corner. */
+.go-pl-corner {
+  position: absolute;
+  top: 26px;
+  right: 50px;
+}
+
+/* C: the asterisk after the title, a footnote at the foot, the playlist
+   a small link at the top left. */
+.go-star {
+  font-family: 'Averia Serif Libre', serif;
+  color: var(--red);
+}
+
+.page-title .go-star {
+  font-size: 0.45em;
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+.go-footnote {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 28px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--text-font);
+  font-size: 14px;
+  font-style: italic;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+}
+
+.go-footnote .go-star {
+  font-style: normal;
+}
+
+/* The playlist at the right end of the title's row, its middle level with
+   the title's. */
+.go-title-row {
+  position: relative;
+  margin-top: -10px;
+}
+
+.go-pl-side {
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  line-height: 1.2;
+  position: absolute;
+  top: 50%;
+  right: 40px;
+  transform: translateY(-50%);
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* D: both in one small line under the title. */
+.go-under {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 0;
+}
+
+.go-sep {
+  color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+/* The playlist's words, set beside the headphones. */
+.go-pl-side > span {
+  position: relative;
+}
+
+.go-pl-play {
+  display: inline-block;
+  width: 8px;
+  height: 9px;
+  margin-left: 6px;
+  vertical-align: 0;
+  overflow: visible;
+}
+
+
+/* The word on accounts: in small capitals (B), or under the title (C). */
+.go-footnote--caps {
+  font-family: 'Averia Libre', sans-serif;
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.go-footnote--caps .go-signin-link {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: none;
+}
+
+/* I and II, large, left of each game's name. */
+/* A grid: the number centred on the name and the rule alone, "Jouer"
+   under them in the words' column. */
+.ge-half-inner--numbered {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 22px;
+  max-width: 400px;
+}
+
+.ge-half-words {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 320px;
+}
+
+.ge-num {
+  flex: none;
+  font-family: 'NeighborFont', serif;
+  font-size: 84px;
+  line-height: 0.8;
+  transition: color 0.2s ease;
+}
+
+/* A little above the middle of the name and the rule. */
+.ge-half-inner--numbered .ge-num {
+  position: relative;
+  top: -9px;
+}
+
+.ge-half-inner:hover .ge-num {
+  color: var(--red);
+}
+
+.ge-half-play {
+  grid-column: 2;
+}
+
+/* The drawn numerals, their frames stacked and boiling. */
+.ge-num-drawn {
+  position: relative;
+  top: -8px;
+  display: block;
+  flex: none;
+  color: var(--ink);
+  transition: color 0.2s ease;
+}
+
+.ge-num-drawn .ge-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ge-half-inner:hover .ge-num-drawn {
+  color: var(--red);
+}
