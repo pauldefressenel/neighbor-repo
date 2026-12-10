@@ -1,0 +1,265 @@
+/* The neighbours' village (Village.jsx). */
+
+.vo-note,
+.vo-hint,
+.vo-place,
+.vo-person figcaption,
+.vo-window figcaption,
+.vo-bubble-who,
+.vo-sign-count {
+  font-family: 'Averia Libre', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vo-ink {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Each scene keeps its people's z-indexes to itself, under the header. */
+.vo-street,
+.vo-map,
+.vo-fit {
+  isolation: isolate;
+}
+
+.vo-fit {
+  position: relative;
+  width: min(1200px, 100% - 40px);
+  margin: 0 auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.vo-fit-room {
+  position: relative;
+}
+
+/* The buildings take the width they are given; on phones, too narrow to
+   read, they keep 0.62 of their size and scroll sideways. */
+.vo-fit--windows {
+  width: 100%;
+}
+
+.vo-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+/* A neighbour. */
+.vo-person {
+  position: absolute;
+  margin: 0;
+}
+
+.vo-person img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+
+.vo-person figcaption,
+.vo-window figcaption {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% 0;
+  padding: 3px 6px;
+  white-space: nowrap;
+  font-size: 10px;
+  background: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
+
+.vo-person figcaption span,
+.vo-window figcaption span {
+  display: block;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.vo-person:hover,
+.vo-window:hover {
+  z-index: 2000 !important;
+}
+
+.vo-person:hover figcaption,
+.vo-window:hover figcaption {
+  opacity: 1;
+}
+
+.vo-person--wander {
+  animation: vo-wander ease-in-out infinite alternate;
+}
+
+@keyframes vo-wander {
+  from {
+    transform: translateX(calc(var(--reach) * -1));
+  }
+  to {
+    transform: translateX(var(--reach));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vo-person--wander {
+    animation: none;
+  }
+}
+
+/* A place's label. */
+.vo-place {
+  position: absolute;
+  z-index: 1500;
+  padding: 5px 10px;
+  border: none;
+  background: var(--paper);
+  font-size: 11px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.vo-place:hover {
+  color: var(--red);
+}
+
+.vo-poster {
+  position: absolute;
+  z-index: 1500;
+  width: 30px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: 'NeighborFont', serif;
+  font-size: 8px;
+  line-height: 1.05;
+  color: var(--red);
+  cursor: pointer;
+}
+
+.vo-bubble {
+  position: absolute;
+  z-index: 1600;
+  width: 170px;
+  padding: 8px 10px;
+  border: none;
+  background: var(--paper);
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.vo-bubble-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--text-font);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.vo-bubble-who {
+  display: block;
+  margin-top: 4px;
+  font-size: 9px;
+  color: var(--red);
+}
+
+.vo-bubble:hover .vo-bubble-text {
+  color: var(--red);
+}
+
+.vo-hint {
+  position: absolute;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+}
+
+/* C: the windows. */
+.vo-window {
+  position: absolute;
+  margin: 0;
+  background: color-mix(in srgb, var(--red) 6%, var(--paper));
+  transition: transform 0.2s;
+}
+
+.vo-window img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.vo-window--shut {
+  background: repeating-linear-gradient(90deg, transparent 0 4px, color-mix(in srgb, var(--ink) 18%, transparent) 4px 5px);
+}
+
+.vo-window:hover {
+  transform: scale(1.1);
+}
+
+/* The street, scrolled sideways. */
+.vo-row {
+  overflow-x: auto;
+  overflow-y: hidden;
+  isolation: isolate;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.vo-row::-webkit-scrollbar {
+  display: none;
+}
+
+.vo-row--dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* What a place holds. */
+.vo-panel {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  z-index: 3000;
+  width: min(460px, 100% - 40px);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 26px 28px 22px;
+  translate: -50% 0;
+  background: var(--paper);
+  color: var(--ink);
+  animation: vo-panel 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vo-panel {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.vo-panel-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  color: var(--ink);
+  cursor: pointer;
+}

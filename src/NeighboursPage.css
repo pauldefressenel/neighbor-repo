@@ -1,6 +1,15 @@
 /* The Voisinage (NeighboursPage.jsx); its pieces are styled in
    neighbourhood.css. */
 
+.neighbours-street {
+  /* Edge to edge, out of the page's margins. */
+  margin-inline: calc(50% - 50vw);
+  min-height: 760px;
+  margin-bottom: 30px;
+  --rise: var(--appear-card-rise);
+  animation: rise var(--appear-card-duration) var(--appear-card-easing) 0.4s backwards;
+}
+
 .neighbours-body {
   width: min(1100px, 100% - 40px);
   margin: 0 auto;

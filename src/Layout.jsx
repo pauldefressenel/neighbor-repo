@@ -23,6 +23,7 @@ import ProfileOptionsPage from './ProfileOptionsPage' // TEMPORARY: a signed-in 
 import NeighboursOptionsPage from './NeighboursOptionsPage' // TEMPORARY: the neighbours together
 import NeighbourhoodOptionsPage from './NeighbourhoodOptionsPage' // TEMPORARY: the Voisinage page's set-ups
 import NeighbourhoodIdeasPage from './NeighbourhoodIdeasPage' // TEMPORARY: what the Voisinage could hold
+import VillageOptionsPage from './VillageOptionsPage' // TEMPORARY: the neighbours in a village
 import Footer from './Footer'
 import Rule from './Rule'
 import RubriqueSwitch from './RubriqueSwitch'
@@ -324,6 +325,7 @@ export default function Layout() {
         <Route path="neighbours-options" element={<NeighboursOptionsPage />} />
         <Route path="neighborhood-options" element={<NeighbourhoodOptionsPage />} />
         <Route path="neighborhood-ideas" element={<NeighbourhoodIdeasPage />} />
+        <Route path="village-options" element={<VillageOptionsPage />} />
         <Route path="five" element={FIVE_OPEN ? <FivePage /> : <Navigate to={`/${lang}`} replace />} />
         <Route
           path="five/:painter"

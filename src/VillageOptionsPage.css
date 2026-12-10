@@ -1,0 +1,96 @@
+/* TEMPORARY: the village options (VillageOptionsPage.jsx). */
+
+.vo {
+  padding: 130px 0 160px;
+  color: var(--ink);
+}
+
+.vo-option + .vo-option {
+  margin-top: 110px;
+  padding-top: 40px;
+  border-top: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.vo-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: min(1100px, 100% - 40px);
+  margin: 0 auto 24px;
+}
+
+.vo-letter {
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  color: var(--red);
+}
+
+.vo-note {
+  font-size: 12px;
+}
+
+.vo-canvas {
+  position: relative;
+}
+
+/* A: the street. */
+.vo-street {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.vo-sign {
+  position: absolute;
+  height: 54px;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: center;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.vo-sign-name {
+  display: block;
+  margin-top: 7px;
+  font-family: 'NeighborFont', serif;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.vo-sign-count {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+}
+
+.vo-sign:hover .vo-sign-name {
+  color: var(--red);
+}
+
+/* B: the map. */
+.vo-map {
+  position: relative;
+  width: min(1200px, 100% - 40px);
+  height: 70vh;
+  margin: 0 auto;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+
+.vo-map:active {
+  cursor: grabbing;
+}
+
+.vo-map > .vo-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.vo-hint--fixed {
+  right: 14px;
+  bottom: 10px;
+}
