@@ -58,7 +58,7 @@ export const article = defineType({
     defineField({
       name: 'excerpt',
       title: 'Excerpt',
-      description: 'Short description shown on article cards',
+      description: 'Short description shown on article cards. Put words between asterisks to set them in italic: un *mot* en italique.',
       type: 'text',
       rows: 3,
       validation: Rule => Rule.required(),

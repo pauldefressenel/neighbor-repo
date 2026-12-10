@@ -1,6 +1,7 @@
 import { useContext, useEffect, useLayoutEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { longDate } from '../shared/dates.js'
+import { italicParts } from '../shared/emphasis.js'
 import { illustrationSize } from '../shared/illustration.js'
 import { appear } from '../shared/tokens.js'
 import { AppearContext, delayLeft } from './appear'
@@ -107,7 +108,11 @@ export default function ArticleCard({ category, title, excerpt, author, mainImag
       <Rule className="card-rule" />
       {category && <p className="article-category">{category}</p>}
       <CardTitle>{title}</CardTitle>
-      {excerpt && <p className="article-description">{excerpt}</p>}
+      {excerpt && (
+        <p className="article-description">
+          {italicParts(excerpt).map((p, i) => (p.italic ? <em key={i}>{p.text}</em> : p.text))}
+        </p>
+      )}
       {picture
         ? <div className="article-picture" style={pictureStyle}>{picture}</div>
         : mainImage

@@ -2,6 +2,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import { Image } from 'expo-image'
 import { useGlobalSearchParams } from 'expo-router'
 import { longDate } from '../../shared/dates'
+import { italicParts } from '../../shared/emphasis'
 import { illustrationSize } from '../../shared/illustration'
 import { card, type } from '../../shared/tokens'
 import BalancedText from './BalancedText'
@@ -34,7 +35,11 @@ export default function ArticleCard({ category, title, excerpt, author, mainImag
       {category ? <Text style={styles.category}>{category}</Text> : null}
       {/* A one-line title wider than 80% of the card goes onto two lines. */}
       <BalancedText style={styles.title} maxFill={card.titleMaxFill}>{title}</BalancedText>
-      {excerpt ? <BalancedText style={styles.excerpt}>{excerpt}</BalancedText> : null}
+      {excerpt ? (
+        <BalancedText style={styles.excerpt}>
+          {italicParts(excerpt).map((p, i) => (p.italic ? <Text key={i} style={styles.italic}>{p.text}</Text> : p.text))}
+        </BalancedText>
+      ) : null}
     </>
   )
   if (pictureFirst) {
@@ -139,6 +144,10 @@ const styles = StyleSheet.create({
     fontSize: type.excerpt.size,
     lineHeight: type.excerpt.size * type.excerpt.leading,
     letterSpacing: 0,
+  },
+  // Words between asterisks in the excerpt (shared/emphasis.js).
+  italic: {
+    fontFamily: fonts.garamondItalic,
   },
   image: {
     width: '100%',

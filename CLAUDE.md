@@ -52,6 +52,7 @@ What the website and the app must agree on, as plain data and functions with no 
 - `sanity.js` — the project (`SANITY`) and the queries both run: latest, a rubrique, an article, the About page
 - `i18n.js` — the strings both print; `src/i18n.js` and `mobile/src/i18n.js` add their own on top
 - `dates.js` — "9 mai 2026" / "May 9, 2026", spelled out by hand in UTC, and `shortDate`, "9 nov. 2026" / "Nov. 9, 2026", for the website's article heading
+- `emphasis.js` — italics in a card's excerpt: a plain text field in the Studio, where words between asterisks (`un *mot*`) are set in italic by both `ArticleCard`s (`italicParts`). The excerpt stays a string so the App Store build, which shows it as is, keeps working.
 - `tokens.js` — the design values both use (colours, the title / category / excerpt / byline type, the card's image gap and proportions). The app reads them through `mobile/src/theme.js`; the website as CSS variables (`--red`, `--title-size`, …) from `virtual:tokens.css`, which the `tokens` plugin in `vite.config.js` builds from the file. Only values both sides really share go here; font family names differ per side and stay local. Text and drawn lines are in `--ink` on the website (plain black, `#000`, in light mode), so dark mode can turn them; the app still writes `#000`.
 
 The website and the Studio import it by relative path; the app through Metro's `watchFolders` (`mobile/metro.config.js`). `studio/sanity.cli.js` writes the project id out instead, since the Sanity CLI can't follow an import out of `studio/`.
