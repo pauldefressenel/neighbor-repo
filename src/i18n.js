@@ -44,13 +44,15 @@ export const i18n = {
     // The red word over a Five card.
     fiveCategory: 'Painter',
     lightMode: 'Light mode',
-    // The footer (Footer.jsx): its two columns' headings and the e-mail
-    // link.
+    // The footer (Footer.jsx). Beckett's line is his own English, from
+    // Endgame.
     footer: {
-      sections: 'Sections',
-      paper: 'The paper',
-      submit: 'Submit a piece',
-      email: 'paul@theneighborr.com',
+      write: 'A piece to send us? Write to',
+      email: 'dear@theneighborr.com',
+      privacy: 'Privacy',
+      appStore: 'On the App Store',
+      quote: 'Finished, it\u2019s finished, nearly finished, it must be nearly finished.',
+      source: 'Beckett, Endgame',
     },
   },
   fr: {
@@ -72,10 +74,12 @@ export const i18n = {
     fiveCategory: 'Peintre',
     lightMode: 'Mode clair',
     footer: {
-      sections: 'Rubriques',
-      paper: 'Le journal',
-      submit: 'Proposer un texte',
-      email: 'paul@theneighborr.com',
+      write: 'Un texte \u00e0 nous proposer\u00a0? \u00c9crivez-nous \u00e0',
+      email: 'dear@theneighborr.com',
+      privacy: 'Confidentialit\u00e9',
+      appStore: 'Sur l\u2019App Store',
+      quote: 'Fini, c\u2019est fini, \u00e7a va finir, \u00e7a va peut-\u00eatre finir.',
+      source: 'Beckett, Fin de partie',
     },
   },
 }

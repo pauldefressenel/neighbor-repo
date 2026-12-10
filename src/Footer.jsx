@@ -1,19 +1,88 @@
+import { Fragment, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { i18n } from './i18n'
+import Rule from './Rule'
 import './Footer.css'
 
-// Centred, as the app closes a page: the page title's asterisk, the
-// wordmark, and the year in faint capitals under it (A on the footer
-// comparison sheet). (It had two newspaper columns, the sections and the
-// paper's own pages with the submission e-mail, chosen on an earlier sheet;
-// they went while The Neighborhood and About are closed. Their words are
-// still `footer` in i18n.js.)
+const APP_STORE = 'https://apps.apple.com/app/id6832768670'
+
+// Word joiners either side of a hyphen, so a line never breaks there
+// ("Écrivez-/nous", "peut-/être" on phones).
+const keepHyphens = (text) => text.replace(/-/g, '⁠-⁠')
+
+// Two balanced lines, never three: the text is measured on one line, and its
+// box set to a little over half that, where text-wrap: balance evens the two
+// lines out. Measured again once the fonts have loaded.
+function useTwoLines(deps) {
+  const ref = useRef(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let live = true
+    const fit = () => {
+      if (!live) return
+      el.style.maxWidth = 'none'
+      el.style.width = 'max-content'
+      const one = el.getBoundingClientRect().width
+      el.style.width = ''
+      // Half, and wider until it fits in two: words that can't be broken
+      // (the address) may leave no break near the middle.
+      const line = parseFloat(getComputedStyle(el).lineHeight)
+      for (let w = Math.ceil(one / 2) + 24; w < one + 10; w += 8) {
+        el.style.maxWidth = `${w}px`
+        if (el.getBoundingClientRect().height < line * 2.5) break
+      }
+    }
+    fit()
+    document.fonts?.ready.then(fit)
+    // In development, a CSS change (a size) arrives without remounting, and
+    // the old measure gave one or three lines: measure again after it.
+    const hot = import.meta.hot
+    hot?.on('vite:afterUpdate', fit)
+    return () => {
+      live = false
+      hot?.off?.('vite:afterUpdate', fit)
+    }
+  }, deps) // eslint-disable-line react-hooks/exhaustive-deps
+  return ref
+}
+
+// A drawn line across the page's width, then one row of three: on the left the invitation to send a piece, with the
+// paper's address; in the middle the links (the rubriques, the Manifesto,
+// the privacy page, the App Store) in the nav's capitals; on the right
+// Beckett's line from Fin de partie / Endgame, in the invitation's type.
+// Both side texts take two balanced lines (useTwoLines). The year under them, centred, in small faint capitals.
+// Narrower, the links go on top of the other two (below 1200px), then all
+// is one centred column (below 900px). (Before it, the same pieces centred
+// under a drawn line and « À bientôt, voisin. », Beckett small in the
+// corner.)
 export default function Footer({ lang }) {
+  const t = i18n[lang] ?? i18n.en
+  const f = t.footer
+  const writeRef = useTwoLines([lang])
+  const quoteRef = useTwoLines([lang])
+  const links = [
+    ...t.sections.map((s) => ({ label: s.label, to: `/${lang}/${s.value}` })),
+    { label: t.manifesto, to: `/${lang}/manifesto` },
+    { label: f.privacy, to: `/${lang}/privacy` },
+  ]
   return (
     <footer className="site-footer">
-      <span className="footer-mark" aria-hidden="true">*</span>
-      <Link to={`/${lang}`} className="footer-wordmark">
-        The Neighbor
-      </Link>
+      <Rule className="footer-rule" />
+      <p className="footer-write" ref={writeRef}>
+        {keepHyphens(f.write)} <a href={`mailto:${f.email}`}>{f.email}</a>
+      </p>
+      <nav className="footer-links">
+        {links.map((l) => (
+          <Fragment key={l.to}>
+            <Link to={l.to}>{l.label}</Link>{' '}
+          </Fragment>
+        ))}
+        <a href={APP_STORE}>{f.appStore}</a>
+      </nav>
+      <p className="footer-quote" ref={quoteRef}>
+        <em>{keepHyphens(f.quote)}</em> <span className="footer-quote-source">{f.source}</span>
+      </p>
       <p className="footer-rights">© {new Date().getFullYear()} The Neighbor</p>
     </footer>
   )

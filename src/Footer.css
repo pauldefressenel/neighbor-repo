@@ -1,35 +1,94 @@
-/* The footer (Footer.jsx): centred, the page's side margins, as .main has
-   them. */
+/* The footer (Footer.jsx): the invitation, the links and Beckett in one row,
+   the year under them, within the page's side margins, as .main has them. */
 .site-footer {
   margin-top: auto;
-  padding: 60px 50px 50px;
-  display: flex;
-  flex-direction: column;
+  padding: 60px 50px 40px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    'rule rule rule'
+    'write links quote'
+    'rights rights rights';
   align-items: center;
-  gap: 14px;
-  text-align: center;
+  /* 12px under the line; 40px between the columns. */
+  gap: 12px 40px;
   color: var(--ink);
+  hyphens: manual;
 }
 
-/* The page title's asterisk (PageTitle.css), 18px more above the wordmark. */
-.footer-mark {
-  font-family: 'Averia Serif Libre', serif;
-  font-size: var(--title-mark-size);
-  line-height: var(--title-mark-size);
-  margin-bottom: 18px;
-}
-
-.footer-wordmark {
-  font-family: 'NeighborFont', serif;
-  font-size: 30px;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: var(--ink);
+.site-footer a {
+  color: inherit;
   text-decoration: none;
 }
 
-/* The year under the wordmark, in small faint capitals. */
+.site-footer a:hover {
+  color: var(--red);
+}
+
+/* The drawn line over the footer, the page's width. */
+.footer-rule {
+  grid-area: rule;
+  width: 100%;
+}
+
+/* The invitation and Beckett: the text face, smaller than the cards' excerpt. */
+.footer-write,
+.footer-quote {
+  margin: 0;
+  font-family: var(--text-font);
+  font-size: 18px;
+  line-height: 1.2;
+  /* Two lines, balanced: Footer.jsx sets the width (useTwoLines). */
+  text-wrap: balance;
+}
+
+.footer-write {
+  grid-area: write;
+}
+
+.footer-write a {
+  font-style: italic;
+}
+
+.footer-quote {
+  grid-area: quote;
+  justify-self: end;
+  text-align: right;
+}
+
+.footer-quote-source {
+  margin-left: 6px;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+
+/* The nav's capitals, as a line of text rather than a flex row, so that
+   when they take two lines, the two are balanced. Each link stays whole. */
+.footer-links {
+  grid-area: links;
+  text-align: center;
+  text-wrap: balance;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.8;
+}
+
+.footer-links a {
+  margin: 0 12px;
+  white-space: nowrap;
+}
+
+/* The year, in small faint capitals. */
 .footer-rights {
+  grid-area: rights;
+  justify-self: center;
+  /* 24px under the row above. */
+  margin: 12px 0 0;
   font-family: 'Averia Libre', sans-serif;
   font-size: 12px;
   letter-spacing: 0.06em;
@@ -38,15 +97,60 @@
   color: color-mix(in srgb, var(--ink) 40%, transparent);
 }
 
-@media (min-width: 700px) and (max-width: 899.98px) {
+/* No room for three side by side: the links go on top. */
+@media (max-width: 1199.98px) {
   .site-footer {
+    grid-template-columns: auto auto;
+    grid-template-areas:
+      'rule rule'
+      'links links'
+      'write quote'
+      'rights rights';
+    justify-content: space-between;
+  }
+
+  /* 40px between the links and the row under them. */
+  .footer-links {
+    margin-bottom: 28px;
+  }
+}
+
+/* Narrower still: one centred column. */
+@media (max-width: 899.98px) {
+  .site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
     padding-left: 30px;
     padding-right: 30px;
+    text-align: center;
+  }
+
+  .footer-quote {
+    text-align: center;
+  }
+
+  /* 12px under the line, the year 12px under the quote. */
+  .footer-rule {
+    margin-bottom: -16px;
+  }
+
+  .footer-links {
+    margin-bottom: 0;
+  }
+
+  .footer-rights {
+    margin-top: -16px;
   }
 }
 
 @media (max-width: 699.98px) {
   .site-footer {
     padding: 60px 20px 40px;
+  }
+
+  .footer-links a {
+    margin: 0 11px;
   }
 }
