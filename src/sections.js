@@ -32,6 +32,11 @@ export const ABOUT_OPEN = false
 export const THEME_OPEN = false
 export const FIVE_OPEN = false
 export const ACCOUNTS_OPEN = false
+// AVATARS_OPEN: neighbours' portraits drawn from a selfie (the portrait
+// step after the profile, the card's portrait in the account panel; the
+// draw-avatar function). Off, accounts go without them: the panel shows the
+// first name and since when (A on /:lang/no-avatar-options). The code stays.
+export const AVATARS_OPEN = false
 
 // The website's old section URLs, before the rubriques. vercel.json redirects
 // them in production; Layout does the same in development.

@@ -3,8 +3,10 @@ import { CODE_LENGTH, PASSWORD_MIN, isEmail, readSelfie, useAccount } from './ac
 import accountIcon from './accountIcons'
 import DrawnFrame from './DrawnFrame'
 import Arrow from './Arrow'
+import Rule from './Rule'
 import { countries } from './countries'
 import { avatarUrl } from './supabase'
+import { AVATARS_OPEN } from './sections'
 import './AccountDrawer.css'
 import './AccountPanel.css'
 
@@ -25,6 +27,7 @@ const COPY = {
     invalid: "Cette adresse n'est pas valide.",
     getCode: 'Recevoir un code',
     noAccount: 'Pas encore voisin ?',
+    invite: 'En tant que voisin, vous obtenez le privilège d’ajouter des commentaires aux textes, de jouer aux jeux The Neighbor et de recevoir la newsletter, si vous le voulez.',
     create: 'Créer un compte',
     haveAccount: 'Déjà voisin ?',
     codeNote: 'Un code à six chiffres a été envoyé.',
@@ -85,6 +88,8 @@ const COPY = {
     later: 'Plus tard',
     cancel: 'Annuler',
     noPhoto: 'Choisissez d’abord une photo.',
+    remove: 'Supprimer mon compte',
+    confirmRemove: 'Supprimer votre compte ? Votre profil et vos commentaires seront effacés, et vous ne recevrez plus la lettre. Cela ne peut pas être annulé.',
   },
   en: {
     signIn: 'Sign in',
@@ -94,6 +99,7 @@ const COPY = {
     invalid: "This address doesn't look right.",
     getCode: 'Get a code',
     noAccount: 'Not a neighbor yet?',
+    invite: 'As a neighbor, you can comment on the pieces, play The Neighbor games and get the newsletter, if you like.',
     create: 'Create an account',
     haveAccount: 'Already a neighbor?',
     codeNote: 'A six-digit code was sent.',
@@ -154,6 +160,8 @@ const COPY = {
     later: 'Later',
     cancel: 'Cancel',
     noPhoto: 'Choose a photo first.',
+    remove: 'Delete my account',
+    confirmRemove: 'Delete your account? Your profile and comments will be erased, and you will no longer get the newsletter. This cannot be undone.',
   },
 }
 
@@ -361,8 +369,8 @@ export default function AccountPanel({ open, onClose, lang, anchor }) {
       ) : choosing ? (
         <NewPassword w={w} lang={lang} onDone={() => setChoosing(false)} />
       ) : member.needsProfile ? (
-        <Profile w={w} lang={lang} onSaved={() => setPortrait(true)} />
-      ) : portrait ? (
+        <Profile w={w} lang={lang} onSaved={() => AVATARS_OPEN && setPortrait(true)} />
+      ) : AVATARS_OPEN && portrait ? (
         <Portrait w={w} lang={lang} onDone={() => setPortrait(false)} />
       ) : (
         <Menu w={w} lang={lang} onPortrait={() => setPortrait(true)} />
@@ -521,6 +529,14 @@ function SignIn({ w, lang, onForgot }) {
                 {mode === 'create' ? w.signIn : w.create}
               </button>
             </p>
+          )}
+          {/* What an account is for, said at the foot under a rule rather
+              than above the fields (after C on /:lang/account-why-options). */}
+          {mode !== 'forgot' && (
+            <div className="account-panel-invite">
+              <Rule className="account-panel-invite-rule" />
+              <p><span className="account-panel-invite-mark" aria-hidden="true">*</span>{w.invite}</p>
+            </div>
           )}
         </>
       ) : (
@@ -735,10 +751,28 @@ const monthYear = (iso, lang) =>
 // their first name, what they are doing in it, since when they are here.
 // Then their profile, the letter, the password and signing out.
 function Menu({ w, lang, onPortrait }) {
-  const { member, setNewsletter, signOut } = useAccount()
+  const { member, setNewsletter, signOut, deleteAccount } = useAccount()
   const [editing, setEditing] = useState(false)
+  const [error, setError] = useState(null)
+  // Without portraits, nothing on the card speaks of one.
+  const avatar = AVATARS_OPEN && member.avatarPath
+  const remove = async () => {
+    if (!window.confirm(w.confirmRemove)) return
+    const failed = await deleteAccount(lang)
+    if (failed) setError(failed)
+  }
   return (
     <div className="account-panel-form">
+      {!AVATARS_OPEN ? (
+        // The first name and since when, no picture (A on
+        // /:lang/no-avatar-options).
+        <div className="account-card account-card--plain">
+          <div className="account-card-words">
+            <p className="account-panel-title account-panel-title--name">{member.firstName}</p>
+            <p className="account-card-since">{w.since(monthYear(member.since, lang))}</p>
+          </div>
+        </div>
+      ) : (
       <div className="account-card">
         <button type="button" className="account-card-portrait" onClick={onPortrait} aria-label={member.avatarPath ? w.redo : w.makePortrait}>
           {member.avatarPath ? (
@@ -759,14 +793,15 @@ function Menu({ w, lang, onPortrait }) {
           )}
         </div>
       </div>
+      )}
       <p className="account-panel-muted">{member.email}</p>
-      {member.avatarPath && (
+      {avatar && (
         <div className="account-panel-line account-panel-line--first">
           <span>{w.portrait}</span>
           <button type="button" className="section-link" onClick={onPortrait}>{w.redo}</button>
         </div>
       )}
-      <div className={`account-panel-line${member.avatarPath ? '' : ' account-panel-line--first'}`}>
+      <div className={`account-panel-line${avatar ? '' : ' account-panel-line--first'}`}>
         <span>{w.profile}</span>
         {!editing && (
           <button type="button" className="section-link" onClick={() => setEditing(true)}>{w.edit}</button>
@@ -795,7 +830,11 @@ function Menu({ w, lang, onPortrait }) {
         </span>
       </div>
       <PasswordLine w={w} lang={lang} hasPassword={member.hasPassword} />
-      <button type="button" className="account-textlink account-panel-signout" onClick={signOut}>{w.signOut}</button>
+      {error && <p className="account-error">{error}</p>}
+      <p className="account-panel-foot">
+        <button type="button" className="account-textlink" onClick={signOut}>{w.signOut}</button>
+        <button type="button" className="account-textlink account-panel-remove" onClick={remove}>{w.remove}</button>
+      </p>
     </div>
   )
 }

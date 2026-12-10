@@ -54,14 +54,14 @@
   width: 340px;
 }
 
-/* The title in EB Garamond, at the right (C on /:lang/panel-options):
+/* The title in EB Garamond, centred (at the right first, C on /:lang/panel-options):
    NeighborFont, made for large sizes, read badly this small. (Fraunces,
    and Newsreader's display cut, smaller or in capitals, were tried and
    turned down.) */
 .account-panel-title {
   font-family: 'EB Garamond', serif;
   font-size: 24px;
-  text-align: right;
+  text-align: center;
   line-height: 1.1;
   margin-bottom: 16px;
 }
@@ -480,4 +480,53 @@
 .account-portrait-left {
   margin: 0;
   font-size: 15px;
+}
+
+/* Without portraits (AVATARS_OPEN off), the card is the first name and
+   since when alone. */
+.account-card--plain .account-card-words {
+  padding-top: 0;
+}
+
+/* Signing out, and deleting the account on the far side, quieter. */
+.account-panel-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-family: var(--text-font);
+  font-size: 16px;
+}
+
+.account-panel-foot .account-panel-remove {
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+}
+
+/* Signed out, at the sign-in form's foot: what an account is for, set
+   apart by a rule. */
+.account-panel-invite {
+  margin-top: 20px;
+  font-family: var(--text-font);
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: center;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+}
+
+/* The hand-drawn line over it, lighter than the words. */
+.account-panel-invite-rule {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-bottom: 12px;
+  color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+.account-panel-invite p {
+  margin: 0;
+}
+
+/* The asterisk before it, in the page titles' asterisk face. */
+.account-panel-invite-mark {
+  margin-right: 3px;
+  font-family: 'Averia Serif Libre', serif;
 }
