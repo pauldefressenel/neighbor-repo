@@ -24,7 +24,8 @@ import NeighboursOptionsPage from './NeighboursOptionsPage' // TEMPORARY: the ne
 import NeighbourhoodOptionsPage from './NeighbourhoodOptionsPage' // TEMPORARY: the Voisinage page's set-ups
 import NeighbourhoodIdeasPage from './NeighbourhoodIdeasPage' // TEMPORARY: what the Voisinage could hold
 import VillageOptionsPage from './VillageOptionsPage' // TEMPORARY: the neighbours in a village
-import GamesPage from './GamesPage'
+import GamesPage, { Playlist } from './GamesPage'
+import GamePage from './GamePage'
 import Footer from './Footer'
 import Rule from './Rule'
 import RubriqueSwitch from './RubriqueSwitch'
@@ -304,6 +305,15 @@ export default function Layout() {
       </header>
       {ACCOUNTS_OPEN && !DROPDOWN && <AccountDrawer open={accountOpen} onClose={closeAccount} lang={lang} />}
 
+      {/* The playlist, on the Games page and the games' own: outside the
+          pages, so that it stays in its place, and on, from one to the
+          other, rather than going and coming back with each. Level with
+          the Games page's title (GamesPage.css). */}
+      {GAMES_OPEN && /^\/(fr|en)\/games(\/|$)/.test(pathname) && (
+        <div className="main games-pl-anchor">
+          <Playlist className="go-pl-side" page={pathname} />
+        </div>
+      )}
 
       <Routes>
         <Route index element={<LatestPage key={useLocation().pathname} />} />
@@ -328,6 +338,8 @@ export default function Layout() {
         <Route path="neighborhood-options" element={<NeighbourhoodOptionsPage />} />
         <Route path="neighborhood-ideas" element={<NeighbourhoodIdeasPage />} />
         <Route path="village-options" element={<VillageOptionsPage />} />
+        <Route path="games/vers" element={GAMES_OPEN ? <GamePage key="vers" game="vers" /> : <Navigate to={`/${lang}`} replace />} />
+        <Route path="games/prose" element={GAMES_OPEN ? <GamePage key="prose" game="prose" /> : <Navigate to={`/${lang}`} replace />} />
         <Route path="games" element={GAMES_OPEN ? <GamesPage /> : <Navigate to={`/${lang}`} replace />} />
         <Route path="five" element={FIVE_OPEN ? <FivePage /> : <Navigate to={`/${lang}`} replace />} />
         <Route

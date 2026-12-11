@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Link, useParams } from 'react-router-dom'
 import { openAccount } from './commentsData'
 import './PageTitle.css'
 import Rule from './Rule'
@@ -16,12 +17,15 @@ import './GamesPage.css'
 // large, folded sheets, numbered like the Manifesto; this is E, in plain
 // columns.)
 
+
 const GAMES = [
   {
     n: 'I',
     name: 'Cadavre en Vers',
+    // Each has its own page (GamePage.jsx).
+    path: 'vers',
     short: 'en vers',
-    rule: 'Un vers chacun. Vous ne voyez que le précédent.',
+    rule: 'Un vers chacun, à la suite des autres.',
     week: '9 vers sur 14',
     people: '9 voisins y ont écrit cette semaine',
     ends: 'Dévoilé dimanche',
@@ -31,8 +35,9 @@ const GAMES = [
   {
     n: 'II',
     name: 'Cadavre en Prose',
+    path: 'prose',
     short: 'en prose',
-    rule: 'Une ou deux phrases chacun. Vous ne voyez que les deux dernières.',
+    rule: 'Une phrase chacun, à la suite des autres.',
     week: '12 contributions',
     people: '12 voisins y ont écrit cette semaine',
     ends: 'Dévoilée dimanche',
@@ -123,6 +128,8 @@ const BLUE = '#A9CFF0'
 const GREEN = '#C3D66A'
 const RED = 'var(--red)'
 const YELLOW = '#F3D36B'
+// A lighter red, for the pawn alone.
+const LIGHT_RED = '#F2958B'
 
 // [shape, left %, top %, size px, turn °, fill]: one large drawing a side,
 // the others small round it, one colour a side, red for the verse, yellow
@@ -140,7 +147,7 @@ const DOODLES = [
     ['leaf', 14, 18, 48, -20, RED],
   ],
   [
-    ['sun', 86, 22, 130, 0, YELLOW],
+    ['sun', 86, 22, 110, 0, YELLOW],
     ['snail', 70, 72, 64, 0, YELLOW],
     ['dice', 18, 18, 48, 10, YELLOW],
     ['lightning', 12, 70, 66, -8, YELLOW],
@@ -171,7 +178,8 @@ function partsOf(shape) {
   return typeof s === 'string' ? [[s, 'fill']] : s
 }
 
-// `ink` draws every doodle in ink alone, without the colours.
+// `ink` draws every doodle in ink alone, without the colours. Both sides'
+// doodles come up together, one by one on each side at the same pace.
 function Doodles({ set, ink, offset = 0 }) {
   return (
     <span className="ge-doodles" aria-hidden="true">
@@ -179,7 +187,7 @@ function Doodles({ set, ink, offset = 0 }) {
         <span
           key={i}
           className="ge-doodle"
-          style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, '--turn': `${turn}deg`, '--pop': `${(offset + i) * 0.08}s` }}
+          style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, '--turn': `${turn}deg`, '--pop': `${i * 0.08}s`, '--tx': 50 - left, '--ty': 45 - top }}
         >
           {Array.from({ length: FRAMES }, (_, f) => (
             <svg key={f} className="ge-frame" style={{ '--f': f }} viewBox="0 0 40 40" fill="none">
@@ -203,15 +211,29 @@ function Doodles({ set, ink, offset = 0 }) {
   )
 }
 
+// A game's half: a link to its page once it has one.
+function Half({ to, children }) {
+  return to ? (
+    <Link className="ge-half ge-half--plain" to={to}>
+      {children}
+    </Link>
+  ) : (
+    <a className="ge-half ge-half--plain" href="#" onClick={(e) => e.preventDefault()}>
+      {children}
+    </a>
+  )
+}
+
 // E: A without its frames and labels: two columns, the name, the rule,
 // "Jouer"; one standing drawn line between them.
 // `teaser` adds the last words left open, `big` sets the name large in
 // NeighborFont, `people` says how many neighbours wrote this week.
 function OptionE({ teaser, big, people, doodles, playLabel, sets = DOODLES }) {
+  const { lang } = useParams()
   return (
     <div className="ge-split ge-plain">
       {GAMES.map((g, i) => (
-        <a key={g.name} className="ge-half ge-half--plain" href="#" onClick={(e) => e.preventDefault()}>
+        <Half key={g.name} to={g.path && `/${lang}/games/${g.path}`}>
           {doodles && <Doodles set={sets[i]} ink={doodles === 'ink'} offset={i * sets[0].length} />}
           {/* Set on the left, the block itself in the middle of its half. */}
           <div className="ge-half-inner ge-half-inner--numbered">
@@ -227,7 +249,7 @@ function OptionE({ teaser, big, people, doodles, playLabel, sets = DOODLES }) {
             <div className="ge-half-play"><Play label={playLabel} /></div>
           </div>
           {i === 0 && <Rule vertical className="ge-split-line" />}
-        </a>
+        </Half>
       ))}
     </div>
   )
@@ -294,6 +316,15 @@ const ICONS = {
     ['M5 10 L35 10 L35 30.5 L5 30.5 Z', BLUE],
     ['M5 10 L20 22 L35 10', null],
   ],
+  // For « Connectez-vous pour jouer », as chosen (2026-12-11), in red as
+  // the verse side beside it: a pawn. (The neighbour above, a letterbox,
+  // the building's bell plate, a building, a keyhole and a ticket were
+  // turned down.)
+  pawn: [
+    ['M20 4.5 C23.2 4.5 25.3 6.8 25.3 9.8 C25.3 12.8 23.2 15 20 15 C16.8 15 14.7 12.8 14.7 9.8 C14.7 6.8 16.8 4.5 20 4.5 Z', LIGHT_RED],
+    ['M17.5 17 L22.5 17 C22.5 23 25 27.5 27.5 30.5 L12.5 30.5 C15 27.5 17.5 23 17.5 17 Z', LIGHT_RED],
+    ['M9.5 30.5 L30.5 30.5 L31 35.5 L9 35.5 Z', LIGHT_RED],
+  ],
   // F: a treble clef, in ink, with a red dot.
   F: [
     ['M21.5 37 C17.5 38 15.5 34 18.5 32.5 C21.5 31 23.5 35 21 36.5 M20 33 L22.5 4 C26.5 6.5 26.5 12.5 22 16.5 C14.5 22.5 11 27 13.5 31 C16.5 35.5 27 34.5 27.5 27.5 C28 21.5 19.5 20 17.5 25.5', null],
@@ -332,10 +363,33 @@ const PlayMark = () => (
 // closed by a play triangle (B of four; a drawn frame, a black pill and
 // the headphones in a circle were turned down). Not wired to any music
 // yet: a click switches it on and off.
-function Playlist({ className = '', icon }) {
-  const [on, setOn] = useState(false)
+// Whether it plays is kept for the whole visit, so that it stays on from
+// the Games page to a game's own page and back (GamePage.jsx shows it too).
+let playing = false
+const listeners = new Set()
+const subscribe = (fn) => {
+  listeners.add(fn)
+  return () => listeners.delete(fn)
+}
+const setPlaying = (on) => {
+  playing = on
+  listeners.forEach((fn) => fn())
+}
+
+// `page`: the page it stands over (Layout.jsx passes the address); when it
+// changes, the headphones give a little hop, the page changing under them.
+export function Playlist({ className = '', icon = 'D', page }) {
+  const on = useSyncExternalStore(subscribe, () => playing)
+  const setOn = setPlaying
+  const [hop, setHop] = useState(0)
+  const first = useRef(page)
+  useEffect(() => {
+    if (page === first.current) return
+    first.current = null
+    setHop((n) => n + 1)
+  }, [page])
   return (
-    <button type="button" className={`go-pl${on ? ' go-pl--on' : ''} ${className}`} onClick={() => setOn(!on)} aria-pressed={on}>
+    <button type="button" className={`go-pl${on ? ' go-pl--on' : ''}${hop ? ` go-pl--hop${hop % 2}` : ''} ${className}`} onClick={() => setOn(!on)} aria-pressed={on}>
       <Note on={on} icon={icon} size={32} />
       <span>
         {on ? 'Couper la playlist' : <>Écouter la playlist<br />de The Neighbor</>}
@@ -357,8 +411,8 @@ function Playlist({ className = '', icon }) {
 // « Connectez-vous pour jouer », left of the title, set as the playlist is
 // at its right: an icon, two lines, the play triangle. It opens the account
 // panel. (It stood at the foot, « Réservé aux voisins — se connecter ».)
-// Its icon is a neighbour, head and shoulders (C of six; a key, a door, a
-// window, a nib and a letter were tried and stay in ICONS for now).
+// Its icon is a pawn (the neighbour, head and shoulders, came first; a key,
+// a door, a window, a nib and a letter were tried and stay in ICONS).
 
 function SignInSide({ icon }) {
   return (
@@ -381,9 +435,10 @@ export default function GamesPage() {
       {/* The title; « Connectez-vous pour jouer » at its left, the playlist
           at its right, both level with it. */}
       <div className="go-title-row">
-        <SignInSide icon="person" />
+        <SignInSide icon="pawn" />
         <h2 className="page-title">Jeux</h2>
-        <Playlist className="go-pl-side" icon="D" />
+        {/* The playlist stands here, level with the title, but is drawn by
+            Layout.jsx, so that it stays put on the games' own pages. */}
       </div>
       <OptionE doodles="colour" />
     </main>
