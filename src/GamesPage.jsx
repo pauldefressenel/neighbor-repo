@@ -4,20 +4,17 @@ import './PageTitle.css'
 import Rule from './Rule'
 import DrawnNumeral from './DrawnNumeral'
 import Arrow from './Arrow'
-import './GamesOptionsPage.css'
+import './GamesPage.css'
 
-// (B, the split page, C, the folded sheets, D, numbered, then A, F, G and
-// E's takes E1–E3 were turned down; the page shows E alone, with doodles
-// in colour round the games, gathered close to them (ink alone was the
-// other look).)
-// TEMPORARY: the Games page's entrance, /:lang/games-options: the page "Jeux"
-// in the nav opens, two weekly games written by the neighbours together, the
-// Cadavre en vers on the left and the Cadavre en prose on the right; a click
-// on one opens it (its own page, not here). Four set-ups: A, two drawn
-// cards; B, the page split in two by a drawn line, the names large; C, two
-// folded sheets; D, numbered like the Manifesto. Still pictures, in French:
-// nothing opens. Delete this file, its CSS and its route once one is chosen
-// (and only when asked).
+// The Games page, /:lang/games (while GAMES_OPEN, sections.js): « Jeux »,
+// « Connectez-vous pour jouer » left of it and the playlist right of it,
+// each over a drawn line, then the two weekly games written by the
+// neighbours together, the Cadavre en vers on the left and the Cadavre en
+// prose on the right, either side of a standing drawn line, with doodles
+// round them. In French only for now; nothing opens yet. (Chosen of
+// several set-ups: two drawn cards, the page split in two with the names
+// large, folded sheets, numbered like the Manifesto; this is E, in plain
+// columns.)
 
 const GAMES = [
   {
@@ -73,26 +70,82 @@ const SHAPES = {
   cup: 'M8 15 L30 15 C30 27 26 33 19 33 C12 33 8 27 8 15 Z M30 18 C36 17 37 25 29 26 M14 5 C12 8 16 9 14 12 M21 4 C19 7 23 8 21 11',
 }
 
+// The doodles the page draws now: a string is one line filled with the
+// doodle's colour; a list is its parts, each [path, 'fill' (the doodle's
+// colour), 'ink' or null (no fill)].
+const MORE_SHAPES = {
+  eye: [
+    ['M3 20 C10 9 30 9 37 20 C30 31 10 31 3 20 Z', null],
+    ['M20 14 C23.5 14 26 16.5 26 20 C26 23.5 23.5 26 20 26 C16.5 26 14 23.5 14 20 C14 16.5 16.5 14 20 14 Z', 'fill'],
+    ['M20 18 C21.2 18 22 18.8 22 20 C22 21.2 21.2 22 20 22 C18.8 22 18 21.2 18 20 C18 18.8 18.8 18 20 18 Z', 'ink'],
+    ['M8 11 L6 7 M14 8 L13 4 M20 7 L20 3 M26 8 L27 4 M32 11 L34 7', null],
+  ],
+  lips: [
+    ['M4 20 C9 13 15 11 20 15 C25 11 31 13 36 20 C30 29 10 29 4 20 Z', 'fill'],
+    ['M4 20 C14 22.5 26 22.5 36 20', null],
+  ],
+  fish: [
+    ['M6 20 C12 11 25 11 31 20 C25 29 12 29 6 20 Z', 'fill'],
+    ['M31 20 L37 13 L37 27 Z', 'fill'],
+    ['M12 18.5 C12.8 18.5 13.3 19 13.3 19.8 C13.3 20.6 12.8 21 12 21 C11.2 21 10.8 20.6 10.8 19.8 C10.8 19 11.2 18.5 12 18.5 Z', 'ink'],
+    ['M18 15 C20 18 20 22 18 25', null],
+  ],
+  lamp: [
+    ['M15 9 L25 9 L20 3.5 Z', 'ink'],
+    ['M15 9 L25 9 L23 19 L17 19 Z', 'fill'],
+    ['M20 19 L20 37 M15 37 L25 37 M20 25 L25 25', null],
+  ],
+  birds: [['M2 17 C7 13 12 14 16 19 C20 14 25 13 30 17 M22 30 C25 27.5 27.5 28 29.5 31 C31.5 28 34 27.5 38 30', null]],
+  leaf: [
+    ['M6 34 C5 18 17 6 35 5 C35 22 24 34 6 34 Z', 'fill'],
+    ['M6 34 C14 26 22 17 30 10 M15 25 L14 18 M22 19 L28 20', null],
+  ],
+  flower: [
+    ['M20 3.5 C24.1 3.5 27.5 6.9 27.5 11 C27.5 15.1 24.1 18.5 20 18.5 C15.9 18.5 12.5 15.1 12.5 11 C12.5 6.9 15.9 3.5 20 3.5 Z M29 12.5 C33.1 12.5 36.5 15.9 36.5 20 C36.5 24.1 33.1 27.5 29 27.5 C24.9 27.5 21.5 24.1 21.5 20 C21.5 15.9 24.9 12.5 29 12.5 Z M20 21.5 C24.1 21.5 27.5 24.9 27.5 29 C27.5 33.1 24.1 36.5 20 36.5 C15.9 36.5 12.5 33.1 12.5 29 C12.5 24.9 15.9 21.5 20 21.5 Z M11 12.5 C15.1 12.5 18.5 15.9 18.5 20 C18.5 24.1 15.1 27.5 11 27.5 C6.9 27.5 3.5 24.1 3.5 20 C3.5 15.9 6.9 12.5 11 12.5 Z', 'fill'],
+    ['M20 15.5 C22.5 15.5 24.5 17.5 24.5 20 C24.5 22.5 22.5 24.5 20 24.5 C17.5 24.5 15.5 22.5 15.5 20 C15.5 17.5 17.5 15.5 20 15.5 Z', 'ink'],
+  ],
+  sun: [
+    ['M20 13 C24 13 27 16 27 20 C27 24 24 27 20 27 C16 27 13 24 13 20 C13 16 16 13 20 13 Z', 'fill'],
+    ['M20 3 L20 8 M20 32 L20 37 M3 20 L8 20 M32 20 L37 20 M8 8 L11.5 11.5 M28.5 28.5 L32 32 M32 8 L28.5 11.5 M11.5 28.5 L8 32', null],
+  ],
+  snail: [
+    ['M9 32 C8 21 15 13 23 13 C30 13 34 18 34 24 C34 29 30 32 25 32 Z', 'fill'],
+    ['M24 22 C24 20 22 19.5 21 21 C20 23 22 26 25 25 C28 24 29 20 27 17.5 M3 33 L37 33 M9 32 C6 28 5 24 6 21 M6 21 L4 16 M6 21 L9 17', null],
+  ],
+  lightning: 'M23 3 L10 22 L19 22 L15 37 L30 16 L21 16 Z',
+  dice: [
+    ['M7 9 L29 6.5 L33 30 L10 33 Z', 'fill'],
+    ['M14 14 C15 14 15.6 14.6 15.6 15.4 C15.6 16.2 15 16.8 14.2 16.8 C13.4 16.8 12.8 16.2 12.8 15.4 C12.8 14.6 13.3 14 14 14 Z M20.5 18.5 C21.5 18.5 22.1 19.1 22.1 19.9 C22.1 20.7 21.5 21.3 20.7 21.3 C19.9 21.3 19.3 20.7 19.3 19.9 C19.3 19.1 19.8 18.5 20.5 18.5 Z M26.5 23 C27.5 23 28.1 23.6 28.1 24.4 C28.1 25.2 27.5 25.8 26.7 25.8 C25.9 25.8 25.3 25.2 25.3 24.4 C25.3 23.6 25.8 23 26.5 23 Z', 'ink'],
+  ],
+}
+
 const BLUE = '#A9CFF0'
 const GREEN = '#C3D66A'
 const RED = 'var(--red)'
+const YELLOW = '#F3D36B'
 
-// [shape, left %, top %, size px, turn °, fill]
+// [shape, left %, top %, size px, turn °, fill]: one large drawing a side,
+// the others small round it, one colour a side, red for the verse, yellow
+// for the prose (the birds in ink). Chosen 2026-12-11 of six sets of
+// drawings, six placings and five pairs of colours; a theme a game (night /
+// day, water / earth, dream / house) was turned down. (Before them, a cloud,
+// a moon, sparkles, stars, hearts and a speech bubble in three colours.)
 const DOODLES = [
   [
-    ['cloud', 14, 21, 88, 0, GREEN],
-    ['moon', 79, 17, 76, 10, BLUE],
-    ['sparkle', 90, 39, 49, 0, GREEN],
-    ['star', 28, 86, 57, 12, RED],
-    ['heart', 76, 78, 49, -10, RED],
+    ['lamp', 12, 62, 150, 0, RED],
+    ['birds', 62, 14, 88, 0, null],
+    ['sparkle', 42, 90, 30, 0, RED],
+    ['eye', 74, 82, 70, -6, RED],
+    ['lips', 88, 36, 44, 8, RED],
+    ['leaf', 14, 18, 48, -20, RED],
   ],
   [
-    ['bubble', 18, 18, 87, -6, GREEN],
-    ['sparkle', 49, 14, 42, 0, BLUE],
-    ['cloud', 82, 77, 99, 0, BLUE],
-    ['star', 93, 45, 46, -12, GREEN],
-    ['heart', 7, 48, 42, 8, RED],
-    ['moon', 20, 80, 62, -14, RED],
+    ['sun', 86, 22, 130, 0, YELLOW],
+    ['snail', 70, 72, 64, 0, YELLOW],
+    ['dice', 18, 18, 48, 10, YELLOW],
+    ['lightning', 12, 70, 66, -8, YELLOW],
+    ['fish', 44, 90, 54, 6, YELLOW],
+    ['flower', 60, 10, 38, 0, YELLOW],
   ],
 ]
 
@@ -111,6 +164,13 @@ function jitter(d, seed) {
   return d.replace(/-?\d+(\.\d+)?/g, (n) => (Number(n) + (rand() - 0.5) * 1.6).toFixed(2))
 }
 
+// A doodle's lines: [path, paint], from SHAPES (one line in its colour) or
+// MORE_SHAPES.
+function partsOf(shape) {
+  const s = MORE_SHAPES[shape] ?? SHAPES[shape]
+  return typeof s === 'string' ? [[s, 'fill']] : s
+}
+
 // `ink` draws every doodle in ink alone, without the colours.
 function Doodles({ set, ink, offset = 0 }) {
   return (
@@ -123,15 +183,18 @@ function Doodles({ set, ink, offset = 0 }) {
         >
           {Array.from({ length: FRAMES }, (_, f) => (
             <svg key={f} className="ge-frame" style={{ '--f': f }} viewBox="0 0 40 40" fill="none">
-              <path
-                d={f === 0 ? SHAPES[shape] : jitter(SHAPES[shape], i * 7 + f * 13 + offset)}
-                fill={!ink && fill ? fill : 'none'}
-                stroke="var(--ink)"
-                strokeWidth={shape === 'dot' ? 3 : 2.6}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-              />
+              {partsOf(shape).map(([d, paint], k) => (
+                <path
+                  key={k}
+                  d={f === 0 ? d : jitter(d, i * 7 + f * 13 + k * 5 + offset)}
+                  fill={paint === 'ink' ? 'var(--ink)' : paint === 'fill' && !ink && fill ? fill : 'none'}
+                  stroke="var(--ink)"
+                  strokeWidth={shape === 'dot' ? 3 : 2.6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
             </svg>
           ))}
         </span>
@@ -144,12 +207,12 @@ function Doodles({ set, ink, offset = 0 }) {
 // "Jouer"; one standing drawn line between them.
 // `teaser` adds the last words left open, `big` sets the name large in
 // NeighborFont, `people` says how many neighbours wrote this week.
-function OptionE({ teaser, big, people, doodles, playLabel }) {
+function OptionE({ teaser, big, people, doodles, playLabel, sets = DOODLES }) {
   return (
     <div className="ge-split ge-plain">
       {GAMES.map((g, i) => (
         <a key={g.name} className="ge-half ge-half--plain" href="#" onClick={(e) => e.preventDefault()}>
-          {doodles && <Doodles set={DOODLES[i]} ink={doodles === 'ink'} offset={i * DOODLES[0].length} />}
+          {doodles && <Doodles set={sets[i]} ink={doodles === 'ink'} offset={i * sets[0].length} />}
           {/* Set on the left, the block itself in the middle of its half. */}
           <div className="ge-half-inner ge-half-inner--numbered">
             {/* The game's number, large, left of its name. */}
@@ -188,11 +251,11 @@ const ICONS = {
     ['M20 14 C23.5 14 26 16.5 26 20 C26 23.5 23.5 26 20 26 C16.5 26 14 23.5 14 20 C14 16.5 16.5 14 20 14 Z', RED],
     ['M9 15 C10.5 11.5 13 9.5 16.5 8.5 M31 25 C29.5 28.5 27 30.5 23.5 31.5', null],
   ],
-  // D: headphones, their cups blue (green, then red, first).
+  // D: headphones, their cups yellow, as the prose side (blue, green, then red, first).
   D: [
     ['M7 25 C6 14 12 6 20 6 C28 6 34 14 33 25', null],
-    ['M5 23 C5 21 7 20 9.5 20.5 L11.5 21 L11 33 L9 33.5 C6.5 34 5 32 5 30 Z', BLUE],
-    ['M35 23 C35 21 33 20 30.5 20.5 L28.5 21 L29 33 L31 33.5 C33.5 34 35 32 35 30 Z', BLUE],
+    ['M5 23 C5 21 7 20 9.5 20.5 L11.5 21 L11 33 L9 33.5 C6.5 34 5 32 5 30 Z', YELLOW],
+    ['M35 23 C35 21 33 20 30.5 20.5 L28.5 21 L29 33 L31 33.5 C33.5 34 35 32 35 30 Z', YELLOW],
   ],
   // E: a small speaker sending out waves, the speaker red.
   E: [
@@ -211,10 +274,10 @@ const ICONS = {
     ['M25 20.5 C25.9 20.5 26.4 21.1 26.4 21.8 C26.4 22.6 25.9 23.1 25 23.1 C24.2 23.1 23.7 22.6 23.7 21.8 C23.7 21.1 24.2 20.5 25 20.5 Z', 'var(--ink)'],
     ['M5 36 L35 36', null],
   ],
-  // a neighbour, head and shoulders, green;
+  // a neighbour, head and shoulders, red, as the verse side;
   person: [
-    ['M20 5 C24 5 26.5 8 26.5 12 C26.5 16 24 19 20 19 C16 19 13.5 16 13.5 12 C13.5 8 16 5 20 5 Z', GREEN],
-    ['M7 36 C7 28.5 12.5 23.5 20 23.5 C27.5 23.5 33 28.5 33 36 Z', GREEN],
+    ['M20 5 C24 5 26.5 8 26.5 12 C26.5 16 24 19 20 19 C16 19 13.5 16 13.5 12 C13.5 8 16 5 20 5 Z', RED],
+    ['M7 36 C7 28.5 12.5 23.5 20 23.5 C27.5 23.5 33 28.5 33 36 Z', RED],
   ],
   // a window, blue, its cross and sill;
   window: [
@@ -278,6 +341,8 @@ function Playlist({ className = '', icon }) {
         {on ? 'Couper la playlist' : <>Écouter la playlist<br />de The Neighbor</>}
         <PlayMark />
       </span>
+      {/* A drawn line under it. */}
+      <Rule className="go-pl-rule" />
     </button>
   )
 }
@@ -305,11 +370,12 @@ function SignInSide({ icon }) {
         pour jouer
         <PlayMark />
       </span>
+      <Rule className="go-pl-rule" />
     </button>
   )
 }
 
-export default function GamesOptionsPage() {
+export default function GamesPage() {
   return (
     <main className="main go">
       {/* The title; « Connectez-vous pour jouer » at its left, the playlist

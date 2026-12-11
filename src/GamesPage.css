@@ -1,4 +1,4 @@
-/* TEMPORARY: the Games page's entrance, four set-ups (GamesOptionsPage.jsx). */
+/* The Games page (GamesPage.jsx). */
 
 .go {
   position: relative;
@@ -598,12 +598,23 @@
   line-height: 1.2;
   position: absolute;
   top: 50%;
-  right: 40px;
+  /* Close to the title: 330px from the page's middle. */
+  left: min(50% + 330px, 100% - 200px);
   transform: translateY(-50%);
   font-family: 'Averia Libre', sans-serif;
   font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* A drawn line under each, 8px past it either side, 18px under it (D of
+   seven: its width, under the words alone, a short dash, over it, an
+   underline, under the symbol were turned down). */
+.go-pl-rule {
+  position: absolute;
+  left: -8px;
+  bottom: -18px;
+  width: calc(100% + 16px);
 }
 
 /* D: both in one small line under the title. */
@@ -707,6 +718,6 @@
 
 /* « Connectez-vous pour jouer », the playlist's mirror at the title's left. */
 .go-pl-side.go-signin-side {
-  right: auto;
-  left: 40px;
+  left: auto;
+  right: min(50% + 330px, 100% - 200px);
 }

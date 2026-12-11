@@ -24,6 +24,7 @@ export const i18n = {
     latest: 'Top Stories',
     // The wide header's link left of A La Une (ManifestoPage.jsx).
     manifesto: 'Manifesto',
+    games: 'Games',
     sections: nav('en'),
     neighborhood: 'Neighbors',
     about: 'About',
@@ -49,7 +50,6 @@ export const i18n = {
     footer: {
       write: 'A piece to send us? Write to',
       email: 'dear@theneighborr.com',
-      games: 'Games',
       account: 'Account',
       privacy: 'Privacy',
       appStore: 'App Store',
@@ -60,6 +60,7 @@ export const i18n = {
   fr: {
     ...shared.fr,
     manifesto: 'Manifeste',
+    games: 'Jeux',
     sections: nav('fr'),
     // Called Neighbors in French too.
     neighborhood: 'Neighbors',
@@ -78,7 +79,6 @@ export const i18n = {
     footer: {
       write: 'Un texte \u00e0 nous proposer\u00a0? \u00c9crivez-nous \u00e0',
       email: 'dear@theneighborr.com',
-      games: 'Jeux',
       account: 'Compte',
       privacy: 'Confidentialit\u00e9',
       appStore: 'App Store',

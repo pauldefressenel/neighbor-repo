@@ -2,7 +2,7 @@ import { Fragment, useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { i18n } from './i18n'
 import Rule from './Rule'
-import { ACCOUNTS_OPEN } from './sections'
+import { ACCOUNTS_OPEN, GAMES_OPEN } from './sections'
 import { openAccount } from './commentsData'
 import './Footer.css'
 
@@ -73,9 +73,8 @@ export default function Footer({ lang }) {
     section('essays-critiques'),
     section('prose-poetry'),
     { label: t.manifesto, to: `/${lang}/manifesto` },
-    // Games: no page yet (GamesOptionsPage.jsx is still being settled), so
-    // the link goes nowhere. Once the page is validated, give it its address.
-    { label: f.games, to: null },
+    // Games: its page while GAMES_OPEN, else nowhere.
+    { label: t.games, to: GAMES_OPEN ? `/${lang}/games` : null },
     section('five'), // only while FIVE_OPEN
     section('portraits'),
     { label: f.appStore, href: APP_STORE },

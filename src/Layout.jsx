@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { NavLink, Link, Navigate, Routes, Route, useParams, useNavigate, useLocation } from 'react-router-dom'
 import { i18n } from './i18n'
-import { ABOUT_OPEN, ACCOUNTS_OPEN, FIVE_OPEN, LEGACY_SECTIONS, NEIGHBORHOOD_OPEN, THEME_OPEN } from './sections'
+import { ABOUT_OPEN, ACCOUNTS_OPEN, FIVE_OPEN, GAMES_OPEN, LEGACY_SECTIONS, NEIGHBORHOOD_OPEN, THEME_OPEN } from './sections'
 import './Layout.css'
 import SectionPage from './SectionPage'
 import ArticlePage from './ArticlePage'
@@ -24,7 +24,7 @@ import NeighboursOptionsPage from './NeighboursOptionsPage' // TEMPORARY: the ne
 import NeighbourhoodOptionsPage from './NeighbourhoodOptionsPage' // TEMPORARY: the Voisinage page's set-ups
 import NeighbourhoodIdeasPage from './NeighbourhoodIdeasPage' // TEMPORARY: what the Voisinage could hold
 import VillageOptionsPage from './VillageOptionsPage' // TEMPORARY: the neighbours in a village
-import GamesOptionsPage from './GamesOptionsPage' // TEMPORARY: the Games page's set-ups
+import GamesPage from './GamesPage'
 import Footer from './Footer'
 import Rule from './Rule'
 import RubriqueSwitch from './RubriqueSwitch'
@@ -56,6 +56,7 @@ function navSections(t) {
   return [
     latest(t),
     { label: t.manifesto, value: 'manifesto' },
+    ...(GAMES_OPEN ? [{ label: t.games, value: 'games' }] : []),
     ...t.sections,
     ...(NEIGHBORHOOD_OPEN ? [{ label: t.neighborhood, value: 'neighbors' }] : []),
     ...(ABOUT_OPEN ? [{ label: t.about, value: 'about' }] : []),
@@ -327,7 +328,7 @@ export default function Layout() {
         <Route path="neighborhood-options" element={<NeighbourhoodOptionsPage />} />
         <Route path="neighborhood-ideas" element={<NeighbourhoodIdeasPage />} />
         <Route path="village-options" element={<VillageOptionsPage />} />
-        <Route path="games-options" element={<GamesOptionsPage />} />
+        <Route path="games" element={GAMES_OPEN ? <GamesPage /> : <Navigate to={`/${lang}`} replace />} />
         <Route path="five" element={FIVE_OPEN ? <FivePage /> : <Navigate to={`/${lang}`} replace />} />
         <Route
           path="five/:painter"
