@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { TRACKS, getState, next, pause, play, subscribe } from './playlist'
 import { Link, useParams } from 'react-router-dom'
 import { openAccount } from './commentsData'
 import './PageTitle.css'
@@ -363,24 +364,14 @@ const PlayMark = () => (
 // closed by a play triangle (B of four; a drawn frame, a black pill and
 // the headphones in a circle were turned down). Not wired to any music
 // yet: a click switches it on and off.
-// Whether it plays is kept for the whole visit, so that it stays on from
-// the Games page to a game's own page and back (GamePage.jsx shows it too).
-let playing = false
-const listeners = new Set()
-const subscribe = (fn) => {
-  listeners.add(fn)
-  return () => listeners.delete(fn)
-}
-const setPlaying = (on) => {
-  playing = on
-  listeners.forEach((fn) => fn())
-}
-
 // `page`: the page it stands over (Layout.jsx passes the address); when it
 // changes, the headphones give a little hop, the page changing under them.
+// It plays the paper's playlist (playlist.js): one player for the whole
+// visit, so the music goes on from the Games page to a game's own and back.
+// While it plays, the track in course shows under it, with a way to the next.
 export function Playlist({ className = '', icon = 'D', page }) {
-  const on = useSyncExternalStore(subscribe, () => playing)
-  const setOn = setPlaying
+  const { playing: on, index } = useSyncExternalStore(subscribe, getState)
+  const track = TRACKS[index]
   const [hop, setHop] = useState(0)
   const first = useRef(page)
   useEffect(() => {
@@ -389,15 +380,43 @@ export function Playlist({ className = '', icon = 'D', page }) {
     setHop((n) => n + 1)
   }, [page])
   return (
-    <button type="button" className={`go-pl${on ? ' go-pl--on' : ''}${hop ? ` go-pl--hop${hop % 2}` : ''} ${className}`} onClick={() => setOn(!on)} aria-pressed={on}>
-      <Note on={on} icon={icon} size={32} />
-      <span>
-        {on ? 'Couper la playlist' : <>Écouter la playlist<br />de The Neighbor</>}
-        <PlayMark />
-      </span>
-      {/* A drawn line under it. */}
-      <Rule className="go-pl-rule" />
-    </button>
+    <>
+      <button type="button" className={`go-pl${on ? ' go-pl--on' : ''}${hop ? ` go-pl--hop${hop % 2}` : ''} ${className}`} onClick={() => (on ? pause() : play())} aria-pressed={on}>
+        <Note on={on} icon={icon} size={32} />
+        <span>
+          {on ? (
+            <>
+              Couper la playlist
+              <PlayMark />
+              {/* The track in course, on the second line, where « de The
+                  Neighbor » stands while it is off. */}
+              <span className="go-pl-track" aria-live="polite">
+                {track ? (
+                  <>
+                    {track.title}
+                    {track.artist && <> — {track.artist}</>}
+                  </>
+                ) : (
+                  'Pas encore de morceaux'
+                )}
+              </span>
+            </>
+          ) : (
+            <>
+              Écouter la playlist<br />de The Neighbor
+              <PlayMark />
+            </>
+          )}
+        </span>
+        {/* A drawn line under it. */}
+        <Rule className="go-pl-rule" />
+      </button>
+      {on && TRACKS.length > 1 && (
+        <button type="button" className="go-pl-next" onClick={next}>
+          Suivant
+        </button>
+      )}
+    </>
   )
 }
 

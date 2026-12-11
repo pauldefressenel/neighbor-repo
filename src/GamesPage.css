@@ -489,9 +489,7 @@
   cursor: pointer;
 }
 
-.go-pl--on {
-  color: var(--red);
-}
+/* Playing, its words stay in ink (they turned red). */
 
 /* Under the pointer only their words turn red, not the symbol or the
    line under them. */
@@ -504,22 +502,12 @@
     color: var(--red);
   }
 
-  /* And they rise as in the hop when the page changes, but stop at the
-     top while the pointer stays, and come down when it leaves: the
-     symbol, then the words, then the line. */
+  /* And the symbol alone rises as in the hop when the page changes, but
+     stops at the top while the pointer stays, and comes down when it
+     leaves (the words and the line rose after it, at first). */
   .go-pl:hover .go-note-icon {
     translate: 0 -5px;
     rotate: -12deg;
-  }
-
-  .go-pl:hover > span:not(.go-note-icon) {
-    translate: 0 -3px;
-    transition-delay: 0.05s;
-  }
-
-  .go-pl:hover .go-pl-rule {
-    translate: 0 -2px;
-    transition-delay: 0.1s;
   }
 }
 
@@ -960,4 +948,54 @@
   .go-pl--hop1 > span {
     animation: none;
   }
+}
+
+/* While the playlist plays: the track in course on the button's second
+   line, under « Couper la playlist », and the way to the next under its
+   line. */
+.go-pl-track {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--text-font);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.go-pl-next {
+  position: absolute;
+  top: 92px;
+  left: calc(min(50% + 330px, 100% - 200px) + 42px);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: inherit;
+  cursor: pointer;
+}
+
+.go-pl-next::after {
+  content: ' ›';
+}
+
+@media (hover: hover) {
+  .go-pl-next:hover {
+    color: var(--red);
+  }
+}
+
+/* The playlist's YouTube player (playlist.js): out of sight but not
+   hidden away, which YouTube's player would not play in. */
+.yt-player {
+  position: fixed;
+  left: -400px;
+  top: 0;
+  width: 200px;
+  height: 200px;
+  opacity: 0;
+  pointer-events: none;
 }
