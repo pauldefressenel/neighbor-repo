@@ -31,6 +31,14 @@
   height: calc(100% - 80px);
 }
 
+/* The middle line bolder: its pen stroke outlined in ink. */
+.go > .ge-split .ge-split-line path {
+  stroke: currentColor;
+  stroke-width: 1.2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
 .go-nav-note {
   width: min(1100px, 100% - 40px);
   margin: 0 auto 40px;
@@ -695,4 +703,10 @@
 
 .ge-half-inner:hover .ge-num-drawn {
   color: var(--red);
+}
+
+/* « Connectez-vous pour jouer », the playlist's mirror at the title's left. */
+.go-pl-side.go-signin-side {
+  right: auto;
+  left: 40px;
 }

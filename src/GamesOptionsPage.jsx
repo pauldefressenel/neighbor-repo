@@ -199,6 +199,38 @@ const ICONS = {
     ['M5 16 L11 16 L19 9 L19 31 L11 24 L5 24 Z', RED],
     ['M24.5 14.5 C27.5 17.5 27.5 22.5 24.5 25.5 M29 10.5 C34.5 15.5 34.5 24.5 29 29.5', null],
   ],
+  // For « Connectez-vous pour jouer » (the left-hand options): a key, its
+  // bow blue;
+  key: [
+    ['M8.5 20 C8.5 15.5 11.5 12.5 15.5 12.5 C19.5 12.5 22.5 15.5 22.5 20 C22.5 24.5 19.5 27.5 15.5 27.5 C11.5 27.5 8.5 24.5 8.5 20 Z', BLUE],
+    ['M22.5 20 L36 20 M31.5 20 L31.5 25.5 M35.5 20 L35.5 24', null],
+  ],
+  // a door, red, ajar on its knob;
+  door: [
+    ['M10 36 L10 6.5 C10 5 11 4 12.5 4 L27.5 4 C29 4 30 5 30 6.5 L30 36 Z', RED],
+    ['M25 20.5 C25.9 20.5 26.4 21.1 26.4 21.8 C26.4 22.6 25.9 23.1 25 23.1 C24.2 23.1 23.7 22.6 23.7 21.8 C23.7 21.1 24.2 20.5 25 20.5 Z', 'var(--ink)'],
+    ['M5 36 L35 36', null],
+  ],
+  // a neighbour, head and shoulders, green;
+  person: [
+    ['M20 5 C24 5 26.5 8 26.5 12 C26.5 16 24 19 20 19 C16 19 13.5 16 13.5 12 C13.5 8 16 5 20 5 Z', GREEN],
+    ['M7 36 C7 28.5 12.5 23.5 20 23.5 C27.5 23.5 33 28.5 33 36 Z', GREEN],
+  ],
+  // a window, blue, its cross and sill;
+  window: [
+    ['M9 5 L31 5 L31 34 L9 34 Z', BLUE],
+    ['M20 5 L20 34 M9 19.5 L31 19.5 M5.5 34.5 L34.5 34.5', null],
+  ],
+  // a pen's nib, green;
+  nib: [
+    ['M20 4 L29.5 18 L24.5 35 L15.5 35 L10.5 18 Z', GREEN],
+    ['M20 21 L20 35 M20 17 C21.1 17 21.7 17.8 21.7 18.7 C21.7 19.6 21.1 20.4 20 20.4 C18.9 20.4 18.3 19.6 18.3 18.7 C18.3 17.8 18.9 17 20 17 Z', null],
+  ],
+  // a letter, blue, its flap drawn.
+  letter: [
+    ['M5 10 L35 10 L35 30.5 L5 30.5 Z', BLUE],
+    ['M5 10 L20 22 L35 10', null],
+  ],
   // F: a treble clef, in ink, with a red dot.
   F: [
     ['M21.5 37 C17.5 38 15.5 34 18.5 32.5 C21.5 31 23.5 35 21 36.5 M20 33 L22.5 4 C26.5 6.5 26.5 12.5 22 16.5 C14.5 22.5 11 27 13.5 31 C16.5 35.5 27 34.5 27.5 27.5 C28 21.5 19.5 20 17.5 25.5', null],
@@ -250,9 +282,6 @@ function Playlist({ className = '', icon }) {
   )
 }
 
-const SignIn = ({ children }) => (
-  <button type="button" className="go-signin-link" onClick={openAccount}>{children}</button>
-)
 
 // The playlist and the word on accounts, as chosen (C of four): the
 // title's asterisk sends to a footnote ("réservé aux voisins"), the
@@ -260,29 +289,37 @@ const SignIn = ({ children }) => (
 // the note alone in the corner and "Se connecter pour jouer", and D, one
 // small line under the title, were turned down.)
 
-// The word on accounts, at the foot, in the playlist's small capitals and
-// closed by its triangle (B of four; the footnote in italics, under the
-// title, and "devenez voisin" were turned down, as was the red asterisk
-// tying it to the title).
-function Footnote() {
+// « Connectez-vous pour jouer », left of the title, set as the playlist is
+// at its right: an icon, two lines, the play triangle. It opens the account
+// panel. (It stood at the foot, « Réservé aux voisins — se connecter ».)
+// Its icon is a neighbour, head and shoulders (C of six; a key, a door, a
+// window, a nib and a letter were tried and stay in ICONS for now).
+
+function SignInSide({ icon }) {
   return (
-    <p className="go-footnote go-footnote--caps">
-      Réservé aux voisins — <SignIn>se connecter<PlayMark /></SignIn>
-    </p>
+    <button type="button" className="go-pl go-pl-side go-signin-side" onClick={openAccount}>
+      <Note icon={icon} size={32} />
+      <span>
+        Connectez-vous
+        <br />
+        pour jouer
+        <PlayMark />
+      </span>
+    </button>
   )
 }
-
 
 export default function GamesOptionsPage() {
   return (
     <main className="main go">
-      {/* The title, and the playlist at the right, level with it. */}
+      {/* The title; « Connectez-vous pour jouer » at its left, the playlist
+          at its right, both level with it. */}
       <div className="go-title-row">
+        <SignInSide icon="person" />
         <h2 className="page-title">Jeux</h2>
         <Playlist className="go-pl-side" icon="D" />
       </div>
       <OptionE doodles="colour" />
-      <Footnote />
     </main>
   )
 }
