@@ -22,7 +22,7 @@ import './GamesOptionsPage.css'
 const GAMES = [
   {
     n: 'I',
-    name: 'Cadavre en vers',
+    name: 'Cadavre en Vers',
     short: 'en vers',
     rule: 'Un vers chacun. Vous ne voyez que le précédent.',
     week: '9 vers sur 14',
@@ -33,7 +33,7 @@ const GAMES = [
   },
   {
     n: 'II',
-    name: 'Cadavre en prose',
+    name: 'Cadavre en Prose',
     short: 'en prose',
     rule: 'Une ou deux phrases chacun. Vous ne voyez que les deux dernières.',
     week: '12 contributions',
@@ -153,7 +153,7 @@ function OptionE({ teaser, big, people, doodles, playLabel }) {
           {/* Set on the left, the block itself in the middle of its half. */}
           <div className="ge-half-inner ge-half-inner--numbered">
             {/* The game's number, large, left of its name. */}
-            <DrawnNumeral n={g.n} className="ge-num-drawn" />
+            <DrawnNumeral n={g.n} className="ge-num-drawn" apart />
             <div className="ge-half-words">
             <h3 className={big ? 'ge-name ge-name--big' : 'ge-name'}>{g.name}</h3>
             {teaser && <p className="ge-teaser ge-teaser--plain">{g.teaser}</p>}

@@ -19,8 +19,10 @@ function jitter(d, seed) {
 
 export default function DrawnNumeral({ n, height = 102, className = '', still = false, apart = false }) {
   const count = Math.max(1, n.replace(/[^I]/g, '').length)
-  const stems = Array.from({ length: count }, (_, k) => 12 + k * 20)
-  const w = stems[stems.length - 1] + 12
+  // With their own serifs the stems sit closer to the box's edges.
+  const edge = apart ? 7 : 12
+  const stems = Array.from({ length: count }, (_, k) => edge + k * 20)
+  const w = stems[stems.length - 1] + edge
   const lines = stems.map((x) => `M${x} 9 C${x - 0.8} 40 ${x + 0.9} 78 ${x + 0.2} 111`)
   if (apart)
     // Each stem its own short serifs, not joined to the next.

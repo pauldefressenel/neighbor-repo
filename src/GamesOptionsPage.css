@@ -650,7 +650,7 @@
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  column-gap: 22px;
+  column-gap: 15px;
   max-width: 400px;
 }
 
