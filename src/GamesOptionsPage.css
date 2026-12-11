@@ -693,14 +693,6 @@
   transition: color 0.2s ease;
 }
 
-.ge-num-drawn .ge-frame {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
 .ge-half-inner:hover .ge-num-drawn {
   color: var(--red);
 }

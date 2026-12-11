@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom'
 import manifesto from './manifesto'
+import DrawnNumeral from './DrawnNumeral'
 
 // The Manifesto: its text, with no title or date shown, from manifesto.js, in
 // two columns on wide screens (the sections before the one marked
@@ -38,7 +39,16 @@ export default function ManifestoPage() {
       const rest = number ? text : text.slice(1)
       return (
         <p key={`${key}-${i}`} className={balance ? 'manifesto-opening manifesto-opening--balanced' : 'manifesto-opening'}>
-          <span className="article-drop-cap">{cap}</span>
+          {/* A section's number drawn with a pen (to try), the Games
+              page's I and II; read out as text. */}
+          {number ? (
+            <>
+              <DrawnNumeral n={number} height={78} className="manifesto-numeral" still apart />
+              <span className="manifesto-title">{number}</span>
+            </>
+          ) : (
+            <span className="article-drop-cap">{cap}</span>
+          )}
           {rest}
         </p>
       )

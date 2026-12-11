@@ -312,6 +312,13 @@
   }
 }
 
+/* The sections' numbers drawn with a pen (DrawnNumeral), over about three
+   lines, to try. */
+.manifesto-numeral {
+  float: left;
+  margin: 6px 14px 0 0;
+}
+
 /* The Manifesto's title is not shown, only to screen readers, and it has
    no date: the text opens the page. */
 .manifesto-title {

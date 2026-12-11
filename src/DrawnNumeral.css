@@ -1,0 +1,45 @@
+/* The drawn numeral: its three drawings stacked, shown in turn. */
+.drawn-numeral {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.drawn-numeral-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  animation: drawn-numeral-boil 0.42s step-end infinite;
+  animation-delay: calc(var(--f) * -0.14s);
+}
+
+@keyframes drawn-numeral-boil {
+  0% {
+    opacity: 1;
+  }
+  33.333% {
+    opacity: 0;
+  }
+}
+
+/* Still: the first drawing alone. */
+.drawn-numeral--still .drawn-numeral-frame {
+  animation: none;
+}
+
+.drawn-numeral--still .drawn-numeral-frame:first-child {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawn-numeral-frame {
+    animation: none;
+  }
+
+  .drawn-numeral-frame:first-child {
+    opacity: 1;
+  }
+}

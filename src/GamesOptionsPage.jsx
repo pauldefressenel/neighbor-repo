@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { openAccount } from './commentsData'
 import './PageTitle.css'
 import Rule from './Rule'
+import DrawnNumeral from './DrawnNumeral'
 import Arrow from './Arrow'
 import './GamesOptionsPage.css'
 
@@ -152,7 +153,7 @@ function OptionE({ teaser, big, people, doodles, playLabel }) {
           {/* Set on the left, the block itself in the middle of its half. */}
           <div className="ge-half-inner ge-half-inner--numbered">
             {/* The game's number, large, left of its name. */}
-            <DrawnNumeral n={g.n} />
+            <DrawnNumeral n={g.n} className="ge-num-drawn" />
             <div className="ge-half-words">
             <h3 className={big ? 'ge-name ge-name--big' : 'ge-name'}>{g.name}</h3>
             {teaser && <p className="ge-teaser ge-teaser--plain">{g.teaser}</p>}
@@ -271,25 +272,6 @@ function Footnote() {
   )
 }
 
-// I and II drawn with a pen: tall, narrow stems, a little bowed, with
-// serifs, boiling as the doodles do, in the text's colour (C of four; the
-// font's numerals, stretched or not, and bare strokes were tried).
-function DrawnNumeral({ n, serifs = true }) {
-  const stems = n === 'II' ? [12, 32] : [12]
-  const w = stems[stems.length - 1] + 12
-  const lines = stems.map((x) => `M${x} ${serifs ? 9 : 6} C${x - 0.8} 40 ${x + 0.9} 78 ${x + 0.2} ${serifs ? 111 : 114}`)
-  if (serifs) lines.push(`M3 9 C${w * 0.35} 7.8 ${w * 0.7} 9.6 ${w - 3} 8.4`, `M3 111.4 C${w * 0.4} 112.4 ${w * 0.7} 110.6 ${w - 3} 111.6`)
-  const d = lines.join(' ')
-  return (
-    <span className="ge-num-drawn" style={{ width: w * 0.85, height: 102 }} aria-hidden="true">
-      {Array.from({ length: FRAMES }, (_, f) => (
-        <svg key={f} className="ge-frame" style={{ '--f': f }} viewBox={`0 0 ${w} 120`} fill="none" preserveAspectRatio="none">
-          <path d={f === 0 ? d : jitter(d, 70 + f * 11)} stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        </svg>
-      ))}
-    </span>
-  )
-}
 
 export default function GamesOptionsPage() {
   return (
