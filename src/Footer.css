@@ -62,7 +62,7 @@
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 40%, transparent);
+  color: var(--ink);
 }
 
 /* The nav's capitals, as a line of text rather than a flex row, so that
@@ -150,7 +150,31 @@
     padding: 60px 20px 40px;
   }
 
+  /* Two equal columns, 25px apart either side of the page's centre, the
+     left one set on the right, the right one on the left: the rubriques on
+     the left, the rest on the right (Footer.jsx gives the number of rows and
+     marks the right column). Rows close together. */
+  .footer-links {
+    align-self: stretch;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(var(--rows), auto);
+    column-gap: 25px;
+    line-height: 1.4;
+    text-align: right;
+  }
+
   .footer-links a {
-    margin: 0 11px;
+    margin: 0;
+  }
+
+  .footer-links .footer-link-right {
+    text-align: left;
+  }
+
+  /* Beckett smaller than the invitation. */
+  .footer-quote {
+    font-size: 15px;
   }
 }
