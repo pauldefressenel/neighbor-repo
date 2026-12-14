@@ -8,8 +8,8 @@
     display: flex;
     position: fixed;
     z-index: 101;
-    left: 18px;
-    top: 16px;
+    left: 21px;
+    top: 15px;
     padding: 8px 10px;
     border: 0;
     background: none;
@@ -80,7 +80,7 @@
 
   .phone-menu {
     text-align: center;
-    padding-top: 90px;
+    padding-top: 80px;
   }
 
   .phone-menu-group {
@@ -162,5 +162,31 @@
   .phone-menu > :not(.ge-doodles) {
     position: relative;
     z-index: 1;
+  }
+}
+
+/* The page's blocks knocked askew while the menu is open, each about its
+   own centre. */
+.pmb-block {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.phone-menu-button--open .pmb-block:nth-child(1) {
+  transform: rotate(-9deg) translate(-0.5px, 0.6px);
+}
+
+.phone-menu-button--open .pmb-block:nth-child(2) {
+  transform: rotate(14deg) translate(0.8px, -0.8px);
+}
+
+.phone-menu-button--open .pmb-block:nth-child(3) {
+  transform: rotate(-7deg) translate(0.6px, 0.8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pmb-block {
+    transition: none;
   }
 }

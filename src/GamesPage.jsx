@@ -236,16 +236,14 @@ function Doodles({ set, ink, offset = 0, phone = [] }) {
 // The phone menu's doodles (PhoneMenu.jsx): the two games' drawings mixed,
 // the red ones and the yellow round the menu's links, in its margins, as
 // [shape, left %, top %, size px, turn °, fill].
+// The menu's four doodles, in a zigzag down the sides, left and right in
+// turn (B of four placements on 2026-12-14, the sun, leaf and snail then
+// moved round; nine came first, too many).
 const MENU_DOODLES = [
-  ['lamp', 11, 30, 70, 0, RED],
-  ['sun', 87, 13, 60, 0, YELLOW],
-  ['leaf', 12, 8, 34, -20, RED],
-  ['dice', 89, 38, 32, 10, YELLOW],
-  ['eye', 87, 60, 40, -6, RED],
-  ['snail', 13, 56, 38, 0, YELLOW],
-  ['birds', 50, 95, 58, 0, null],
-  ['fish', 84, 86, 36, 6, YELLOW],
-  ['lips', 14, 84, 30, 8, RED],
+  ['sun', 13, 12, 60, 0, YELLOW],
+  ['snail', 87, 30, 38, 0, YELLOW],
+  ['lamp', 11, 55, 70, 0, RED],
+  ['leaf', 88, 80, 34, 15, RED],
 ]
 
 export function MenuDoodles() {

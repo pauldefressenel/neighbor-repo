@@ -15,29 +15,25 @@ import './PhoneMenu.css'
 // cross while the menu is open. (Chosen on 2026-12-14 after many: a table of
 // contents, lines straight or wavy, a book, rings, four or nine squares.)
 const PAGE = ["M3.0 2.3 Q6.0 2.1 9.1 2.2 Q8.6 9.3 8.8 16.6 Q5.8 16.2 2.6 16.4 Q2.6 9.2 2.2 2.3 Q3.2 1.7 4.2 1.7", "M12.6 2.1 Q15.2 2.2 17.3 2.6 Q17.6 5.2 17.4 7.9 Q14.6 8.3 11.7 8.1 Q11.9 5.4 11.9 2.0 Q12.8 1.6 13.8 1.7", "M12.5 10.6 Q15.0 10.3 17.9 10.1 Q17.6 13.1 17.7 16.2 Q14.3 15.9 11.5 16.0 Q11.8 13.3 11.8 10.7 Q12.8 10.5 13.8 10.8"]
-const CROSS = ['M4.5 4.5 C8.2 8.3 11.9 11.8 15.5 15.5', 'M15.5 4.5 C11.8 8.1 8.3 11.9 4.5 15.5']
 
-function Stroke({ d }) {
-  return <path d={d} stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
-}
 
+// While the menu is open the page's blocks are knocked askew, each its own
+// way, turning there and back (D of four on 2026-12-14, with the page
+// mirrored, two columns and the small blocks inked in; a cross came first).
 export function PhoneMenuButton({ open, onToggle, t }) {
-  let drawn
-  if (open)
-    drawn = (
-      <svg width={18.5} height={18.5} viewBox="2 2 16 16" fill="none" aria-hidden="true">
-        {CROSS.map((d) => <Stroke key={d} d={d} />)}
-      </svg>
-    )
-  else
-    drawn = (
-      <svg width={20} height={18.5} viewBox="0 0 20 18.5" fill="none" aria-hidden="true">
-        {PAGE.map((d) => <Stroke key={d} d={d} />)}
-      </svg>
-    )
   return (
-    <button type="button" className="phone-menu-button" onClick={onToggle} aria-expanded={open} aria-label={open ? t.close ?? 'Fermer' : 'Menu'}>
-      {drawn}
+    <button
+      type="button"
+      className={`phone-menu-button${open ? ' phone-menu-button--open' : ''}`}
+      onClick={onToggle}
+      aria-expanded={open}
+      aria-label={open ? t.close ?? 'Fermer' : 'Menu'}
+    >
+      <svg width={22} height={20.35} viewBox="0 0 20 18.5" fill="none" overflow="visible" aria-hidden="true">
+        {PAGE.map((d) => (
+          <path key={d} className="pmb-block" d={d} stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+        ))}
+      </svg>
     </button>
   )
 }
