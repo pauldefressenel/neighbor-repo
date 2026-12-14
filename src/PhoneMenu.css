@@ -15,6 +15,7 @@
     background: none;
     color: var(--ink);
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* The account is in the menu alone (2026-12-14: beside the menu, at
@@ -44,25 +45,53 @@
   }
 
   .phone-menu > * {
-    animation: phone-menu-slide 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+    animation: phone-menu-slide 0.45s cubic-bezier(0.25, 0.8, 0.4, 1) 0.06s both;
   }
 
   @keyframes phone-menu-slide {
     from {
       opacity: 0;
-      translate: -14px 0;
+      translate: -6px 0;
     }
   }
 
-  /* Closing, the other way round: the menu goes back to the left, fading,
-     and the page comes back under it. */
+  /* And its names and asterisms come in one after the other, quickly, each rising a
+     little as it fades in. */
+  .phone-menu-link,
+  .phone-menu-asterism {
+    animation: phone-menu-name 0.45s cubic-bezier(0.25, 0.8, 0.4, 1) calc(0.08s + var(--i, 0) * 0.03s) both;
+  }
+
+  @keyframes phone-menu-name {
+    from {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  /* Leaving, the same the other way round: from the foot up, each goes
+     back down 4px as it fades out (--n, how many there are). */
+  .phone-menu--closing .phone-menu-link,
+  .phone-menu--closing .phone-menu-asterism {
+    animation: phone-menu-name-out 0.22s cubic-bezier(0.6, 0, 0.75, 0.2) calc((var(--n) - 1 - var(--i, 0)) * 0.02s) both;
+  }
+
+  @keyframes phone-menu-name-out {
+    to {
+      opacity: 0;
+      translate: 0 4px;
+    }
+  }
+
+  /* Closing, the other way round: the menu goes back 6px to the left as
+     its names leave, then the page comes back under it (0.4s in all). */
   .phone-menu--closing {
     pointer-events: none;
-    animation: phone-menu-out 0.12s ease-in 0.06s both;
+    animation: phone-menu-out 0.12s ease-in 0.26s both;
   }
 
   .phone-menu--closing > * {
-    animation: phone-menu-slide-out 0.14s cubic-bezier(0.64, 0, 0.78, 0) both;
+    animation: phone-menu-slide-out 0.36s cubic-bezier(0.6, 0, 0.75, 0.2) both;
   }
 
   @keyframes phone-menu-out {
@@ -73,14 +102,13 @@
 
   @keyframes phone-menu-slide-out {
     to {
-      opacity: 0;
-      translate: -14px 0;
+      translate: -6px 0;
     }
   }
 
   .phone-menu {
     text-align: center;
-    padding-top: 80px;
+    padding-top: 90px;
   }
 
   .phone-menu-group {
@@ -91,6 +119,7 @@
   }
 
   .phone-menu-link {
+    -webkit-tap-highlight-color: transparent;
     font-family: 'Averia Libre', sans-serif;
     font-size: 17px;
     letter-spacing: 0.1em;
@@ -137,7 +166,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .phone-menu,
-  .phone-menu > * {
+  .phone-menu > *,
+  .phone-menu .phone-menu-link,
+  .phone-menu .phone-menu-asterism {
     animation: none;
   }
 }
@@ -149,14 +180,14 @@
 }
 
 /* The Games page's doodles in the menu's margins (MenuDoodles), boiling,
-   popping in as it opens, behind its links. */
+   popping in all at once as it opens, behind its links. */
 @media (max-width: 749.98px) {
   .phone-menu .ge-doodles {
     z-index: 0;
   }
 
   .phone-menu .ge-doodle {
-    animation-delay: calc(var(--pop) + 0.15s);
+    animation-delay: 0.15s;
   }
 
   .phone-menu > :not(.ge-doodles) {

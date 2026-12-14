@@ -39,7 +39,7 @@ export function PhoneMenuButton({ open, onToggle, t }) {
 }
 
 // Closing, it goes the way it came (PhoneMenu.css), then leaves the page.
-const CLOSE_MS = 190
+const CLOSE_MS = 400
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // The menu's layout: all in the nav's capitals, centred and spaced, the
@@ -82,32 +82,35 @@ export default function PhoneMenu({ open, onClose, lang, t, account, onAccount, 
     { label: t.manifesto, to: `/${lang}/manifesto` },
     ...(GAMES_OPEN ? [{ label: t.games, to: `/${lang}/games` }] : []),
   ]
+  // Each name, and each asterism, comes in after the one above, quickly
+  // (--i, its rank, counted as they are drawn).
+  let rank = 0
   const link = ({ label, to, end }) => (
-    <NavLink key={to} to={to} end={end} className={({ isActive }) => `phone-menu-link${isActive ? ' phone-menu-link--active' : ''}`}>
+    <NavLink key={to} to={to} end={end} style={{ '--i': rank++ }} className={({ isActive }) => `phone-menu-link${isActive ? ' phone-menu-link--active' : ''}`}>
       {label}
     </NavLink>
   )
-  const asterism = (
-    <span className="phone-menu-asterism" aria-hidden="true">
+  const asterism = () => (
+    <span className="phone-menu-asterism" style={{ '--i': rank++ }} aria-hidden="true">
       <span>*</span>
       <span>*&nbsp;*</span>
     </span>
   )
   return (
-    <nav className={`phone-menu${open ? '' : ' phone-menu--closing'}`}>
+    <nav className={`phone-menu${open ? '' : ' phone-menu--closing'}`} style={{ '--n': (account ? 2 : 0) + main.length + 1 + more.length }}>
       <MenuDoodles />
       {account && (
         <>
           <div className="phone-menu-group">
-            <button type="button" className="phone-menu-link phone-menu-account" onClick={onAccount}>
+            <button type="button" className="phone-menu-link phone-menu-account" style={{ '--i': rank++ }} onClick={onAccount}>
               {accountLabel}
             </button>
           </div>
-          {asterism}
+          {asterism()}
         </>
       )}
       <div className="phone-menu-group">{main.map(link)}</div>
-      {asterism}
+      {asterism()}
       <div className="phone-menu-group">{more.map(link)}</div>
     </nav>
   )
