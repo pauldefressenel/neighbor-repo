@@ -251,9 +251,11 @@
 }
 
 @media (max-width: 749.98px) {
+  /* Over the menu (101), from which it is opened, and the header (100):
+     on phones the panel is drawn on the page itself (AccountPanel.jsx). */
   .account-panel {
     position: fixed;
-    z-index: 70;
+    z-index: 102;
     top: auto !important;
     left: 0;
     right: 0;
@@ -600,4 +602,123 @@
 .account-panel-invite-mark {
   margin-right: 3px;
   font-family: 'Averia Serif Libre', serif;
+}
+
+/* On phones (2026-12-14, chosen of four sheets, three layouts and four
+   ways of saying less): the sheet has square corners and a drawn line for
+   its top edge, over the page (or the menu it is opened from) whitened
+   rather than greyed; a drawn cross; the title in the paper's face with
+   the page titles' asterisk under it; no labels over the address and the
+   password, whose fields say what they are in grey, each a drawn line to
+   write on rather than a box; the button its words in capitals over a
+   drawn line; the fields drawn shakier (AccountPanel.jsx); the two links
+   on one line. */
+.account-panel-close-drawn {
+  display: block;
+  margin: auto;
+}
+
+@media (max-width: 749.98px) {
+  .account-panel {
+    border-radius: 0;
+    box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--paper) 75%, transparent);
+  }
+
+  .account-panel::before {
+    display: none;
+  }
+
+  /* Inside its top edge, as the sheet scrolls when it is long. */
+  .account-panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background-color: var(--ink);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  .account-panel-title {
+    font-family: 'NeighborFont', serif;
+    font-size: 32px;
+    margin-bottom: 22px;
+  }
+
+  .account-panel-title::after {
+    content: '*';
+    display: block;
+    margin-top: 8px;
+    font-family: 'Averia Serif Libre', serif;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .account-field-label {
+    font-family: var(--text-font);
+    font-size: 17px;
+    letter-spacing: 0;
+    text-transform: none;
+    margin-bottom: 4px;
+  }
+
+  label[for='account-email'],
+  label[for='account-password'] {
+    display: none;
+  }
+
+  .account-panel-field > .drawn-frame {
+    display: none;
+  }
+
+  .account-panel-field::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 8px;
+    background-color: var(--ink);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  .account-panel-field .account-input {
+    padding: 0 2px;
+  }
+
+  .account-panel-field {
+    margin-bottom: 26px;
+  }
+
+  .account-panel-button > .drawn-frame {
+    display: none;
+  }
+
+  .account-panel-button {
+    color: var(--ink);
+    font-size: 16px;
+  }
+
+  .account-panel-button::after {
+    content: '';
+    position: absolute;
+    left: 30%;
+    right: 30%;
+    bottom: 4px;
+    height: 8px;
+    background-color: var(--ink);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  .account-panel-dot {
+    margin: 0 8px;
+  }
+
+  .account-panel-invite {
+    font-size: 15px;
+  }
 }

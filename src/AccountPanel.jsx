@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { CODE_LENGTH, PASSWORD_MIN, isEmail, readSelfie, useAccount } from './account'
 import accountIcon from './accountIcons'
 import DrawnFrame from './DrawnFrame'
@@ -24,6 +25,7 @@ const COPY = {
     newTitle: 'Créer un compte',
     email: 'Adresse e-mail',
     emailPlaceholder: 'vous@exemple.fr',
+    signInPasswordPlaceholder: 'Votre mot de passe',
     invalid: "Cette adresse n'est pas valide.",
     getCode: 'Recevoir un code',
     noAccount: 'Pas encore voisin ?',
@@ -96,6 +98,7 @@ const COPY = {
     newTitle: 'Create an account',
     email: 'E-mail address',
     emailPlaceholder: 'you@example.com',
+    signInPasswordPlaceholder: 'Your password',
     invalid: "This address doesn't look right.",
     getCode: 'Get a code',
     noAccount: 'Not a neighbor yet?',
@@ -191,12 +194,15 @@ export function PersonIcon() {
 // The fields, the button and the letter's box are drawn too, a little
 // straighter than the bubble (A on /:lang/panel-options, made gentler).
 const WOBBLE = 0.5
+// On phones, shakier.
+const PHONE = () => window.matchMedia('(max-width: 749.98px)').matches
+const wobble = () => (PHONE() ? 1.8 : WOBBLE)
 
 function Field(props) {
   return (
     <span className="account-panel-field">
       <input {...props} />
-      <DrawnFrame seed={props.id === 'account-code' ? 3 : 1} wobble={WOBBLE} />
+      <DrawnFrame seed={props.id === 'account-code' ? 3 : 1} wobble={wobble()} />
     </span>
   )
 }
@@ -208,7 +214,7 @@ function Select({ children, ...props }) {
     <span className="account-panel-field account-panel-select">
       <select {...props}>{children}</select>
       <span className="account-panel-chevron"><Arrow /></span>
-      <DrawnFrame seed={4} wobble={WOBBLE} />
+      <DrawnFrame seed={4} wobble={wobble()} />
     </span>
   )
 }
@@ -232,7 +238,7 @@ function Tick() {
 function Button({ children, ...props }) {
   return (
     <button {...props} className="account-panel-button">
-      <DrawnFrame fill seed={2} wobble={WOBBLE} />
+      <DrawnFrame fill seed={2} wobble={wobble()} />
       <span>{children}</span>
     </button>
   )
@@ -355,7 +361,10 @@ export default function AccountPanel({ open, onClose, lang, anchor }) {
   }, [open, onClose, anchor])
 
   if (!shown || !ready) return null
-  return (
+  // On phones it is drawn on the page itself rather than in the header, so
+  // that it comes over the menu it is opened from.
+  const phone = window.matchMedia('(max-width: 749.98px)').matches
+  const panel = (
     <div
       ref={ref}
       className={`account-panel${open ? '' : ' account-panel--closing'}`}
@@ -367,7 +376,10 @@ export default function AccountPanel({ open, onClose, lang, anchor }) {
       {/* On phones, where it rises from the screen's foot: a way to close
           it. */}
       <button type="button" className="account-panel-close" onClick={onClose} aria-label={lang === 'fr' ? 'Fermer' : 'Close'}>
-        ×
+        <svg className="account-panel-close-drawn" width="18" height="18" viewBox="2 2 16 16" fill="none" aria-hidden="true">
+          <path d="M4.5 4.5 C8.2 8.3 11.9 11.8 15.5 15.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <path d="M15.5 4.5 C11.8 8.1 8.3 11.9 4.5 15.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+        </svg>
       </button>
       {!member ? (
         <SignIn w={w} lang={lang} onForgot={setChoosing} />
@@ -382,6 +394,7 @@ export default function AccountPanel({ open, onClose, lang, anchor }) {
       )}
     </div>
   )
+  return phone ? createPortal(panel, document.body) : panel
 }
 
 // Three ways in, each on the address first. Signing in: the address and
@@ -390,6 +403,8 @@ export default function AccountPanel({ open, onClose, lang, anchor }) {
 // the password. A forgotten password: the address, then the code, then a
 // new password (NewPassword, which the panel shows next).
 function SignIn({ w, lang, onForgot }) {
+  // On phones the fields say what they are, with no labels over them.
+  const phone = PHONE()
   const { sendCode, verifyCode, signInWithPassword } = useAccount()
   const [mode, setMode] = useState('signin') // 'signin' | 'create' | 'forgot'
   const [email, setEmail] = useState('')
@@ -403,9 +418,11 @@ function SignIn({ w, lang, onForgot }) {
   const codeRef = useRef(null)
 
   // The address's field has the focus when the panel opens, the code's once
-  // the code is sent.
+  // the code is sent. On phones the address waits for a tap: its focus
+  // brought the keyboard up with the sheet, which pushed the page away.
   useEffect(() => {
-    ;(sentTo ? codeRef : emailRef).current?.focus()
+    if (sentTo) codeRef.current?.focus()
+    else if (!window.matchMedia('(max-width: 749.98px)').matches) emailRef.current?.focus()
   }, [sentTo])
 
   const switchTo = (next) => {
@@ -488,7 +505,7 @@ function SignIn({ w, lang, onForgot }) {
               setEmail(e.target.value)
               if (error) setError(null)
             }}
-            placeholder={w.emailPlaceholder}
+            placeholder={phone ? w.email : w.emailPlaceholder}
             autoComplete="email"
             autoCapitalize="none"
             autoCorrect="off"
@@ -508,12 +525,22 @@ function SignIn({ w, lang, onForgot }) {
                   if (error) setError(null)
                 }}
                 autoComplete="current-password"
+                placeholder={phone ? w.password : w.signInPasswordPlaceholder}
                 disabled={busy}
               />
             </>
           )}
           <Button type="submit" disabled={busy}>{mode === 'signin' ? w.signInButton : w.getCode}</Button>
           {error && <p className="account-error">{error}</p>}
+          {phone && mode === 'signin' ? (
+            // On phones the two links on one line.
+            <p className="account-panel-small">
+              <button type="button" className="account-textlink" onClick={() => switchTo('forgot')}>{w.forgot}</button>
+              <span className="account-panel-dot" aria-hidden="true">·</span>
+              <button type="button" className="account-textlink" onClick={() => switchTo('create')}>{w.create}</button>
+            </p>
+          ) : (
+            <>
           {mode === 'signin' && (
             <p className="account-panel-small">
               <button type="button" className="account-textlink" onClick={() => switchTo('forgot')}>{w.forgot}</button>
@@ -534,6 +561,8 @@ function SignIn({ w, lang, onForgot }) {
                 {mode === 'create' ? w.signIn : w.create}
               </button>
             </p>
+          )}
+            </>
           )}
           {/* What an account is for, said at the foot under a rule rather
               than above the fields (after C on /:lang/account-why-options). */}

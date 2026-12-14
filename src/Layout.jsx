@@ -324,10 +324,8 @@ export default function Layout() {
         t={t}
         account={ACCOUNTS_OPEN}
         accountLabel={lang === 'fr' ? 'Compte' : 'Account'}
-        onAccount={() => {
-          setMenuOpen(false)
-          setAccountOpen(true)
-        }}
+        // The account opens over the menu, which stays open under it.
+        onAccount={() => setAccountOpen(true)}
       />
       {ACCOUNTS_OPEN && !DROPDOWN && <AccountDrawer open={accountOpen} onClose={closeAccount} lang={lang} />}
 
