@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom'
 import { ArticleHeading, ArticleText } from './ArticlePage'
-import { ACCOUNTS_OPEN } from './sections'
+import { ACCOUNTS_OPEN, AVATARS_OPEN } from './sections'
 
 // The privacy policy, which the App Store listing links to
 // (/fr/privacy, /en/privacy). Set like About, but its text is written here
@@ -11,25 +11,35 @@ import { ACCOUNTS_OPEN } from './sections'
 // once ACCOUNTS_OPEN is true (src/sections.js): until then the page says
 // what is true today.
 const UPDATED = ACCOUNTS_OPEN
-  ? { fr: '6 décembre 2026', en: 'December 6, 2026' }
+  ? { fr: '14 décembre 2026', en: 'December 14, 2026' }
   : { fr: '10 novembre 2026', en: 'November 10, 2026' }
 
 // What the website's accounts keep (src/account.jsx, supabase/), in place
-// of "What could change" once they are open.
+// of "What could change" once they are open. The portraits drawn from a
+// selfie are said only while AVATARS_OPEN: until then nobody sends a photo,
+// and nothing but comments shows a neighbour to others.
 const ACCOUNTS = {
   fr: [
-    ['Les comptes.', ' Sur le site, vous pouvez devenir voisin. Nous gardons alors votre adresse e-mail, votre mot de passe (chiffré : nous ne le voyons jamais), votre prénom, votre nom, votre pays, si vous voulez recevoir la lettre et dans quelle langue. Ces données sont conservées chez Supabase, qui héberge nos comptes. Les codes de connexion vous sont envoyés par Brevo, qui voit donc votre adresse. Votre session est gardée dans votre navigateur, pas dans un cookie.'],
-    ['Ce que les autres voient.', ' Votre prénom, votre pays, votre portrait et ce que vous y faites paraissent parmi les voisins ; vos commentaires paraissent sous les articles avec votre prénom et leur date. Votre nom et votre adresse e-mail ne sont jamais montrés.'],
-    ['Votre portrait.', ' Si vous en demandez un, la photo que vous choisissez est gardée à part, visible de vous seul, et envoyée à OpenAI, qui la dessine. OpenAI déclare ne pas se servir des images reçues par son API pour entraîner ses modèles. Le dessin ne paraît que si vous le gardez ; ceux que vous ne gardez pas ne sont montrés nulle part.'],
+    ['Les comptes.', ' Sur le site, vous pouvez devenir voisin. Nous gardons alors votre adresse e-mail, votre mot de passe si vous en choisissez un (chiffré : nous ne le voyons jamais), votre prénom, votre nom, votre pays, si vous voulez recevoir la lettre et dans quelle langue, et vos commentaires. Ces données sont conservées chez Supabase, qui héberge nos comptes. Les codes de connexion vous sont envoyés par Brevo, qui voit donc votre adresse. Votre session est gardée dans votre navigateur, pas dans un cookie.'],
+    AVATARS_OPEN
+      ? ['Ce que les autres voient.', ' Votre prénom, votre pays, votre portrait et ce que vous y faites paraissent parmi les voisins ; vos commentaires paraissent sous les articles avec votre prénom et leur date. Votre nom et votre adresse e-mail ne sont jamais montrés.']
+      : ['Ce que les autres voient.', ' Vos commentaires paraissent sous les articles avec votre prénom et leur date. Votre nom, votre pays et votre adresse e-mail ne sont jamais montrés.'],
+    ...(AVATARS_OPEN
+      ? [['Votre portrait.', ' Si vous en demandez un, la photo que vous choisissez est gardée à part, visible de vous seul, et envoyée à OpenAI, qui la dessine. OpenAI déclare ne pas se servir des images reçues par son API pour entraîner ses modèles. Le dessin ne paraît que si vous le gardez ; ceux que vous ne gardez pas ne sont montrés nulle part.']]
+      : []),
     ['La lettre.', ' Nous vous l’envoyons seulement si vous l’avez demandée, et vous pouvez l’arrêter à tout moment depuis votre compte.'],
-    ['Supprimer votre compte.', ' Écrivez-nous : nous effaçons votre compte, votre profil, vos commentaires, votre photo et votre portrait.'],
+    ['Supprimer votre compte.', ' Depuis votre compte, « Supprimer mon compte » efface aussitôt votre compte, votre profil et vos commentaires. Vous pouvez aussi nous écrire.'],
   ],
   en: [
-    ['Accounts.', ' On the website, you can become a neighbor. We then keep your e-mail address, your password (encrypted: we never see it), your first and last names, your country, whether you want the newsletter and in which language. These are kept at Supabase, which hosts our accounts. Sign-in codes are sent to you by Brevo, which therefore sees your address. Your session is kept in your browser, not in a cookie.'],
-    ['What others see.', ' Your first name, your country, your portrait and what you are doing in it appear among the neighbors; your comments appear under the articles with your first name and their date. Your last name and e-mail address are never shown.'],
-    ['Your portrait.', ' If you ask for one, the photo you choose is kept apart, visible to you alone, and sent to OpenAI, which draws it. OpenAI states that it does not use images sent through its API to train its models. The drawing appears only if you keep it; the ones you don’t keep are shown nowhere.'],
+    ['Accounts.', ' On the website, you can become a neighbor. We then keep your e-mail address, your password if you choose one (encrypted: we never see it), your first and last names, your country, whether you want the newsletter and in which language, and your comments. These are kept at Supabase, which hosts our accounts. Sign-in codes are sent to you by Brevo, which therefore sees your address. Your session is kept in your browser, not in a cookie.'],
+    AVATARS_OPEN
+      ? ['What others see.', ' Your first name, your country, your portrait and what you are doing in it appear among the neighbors; your comments appear under the articles with your first name and their date. Your last name and e-mail address are never shown.']
+      : ['What others see.', ' Your comments appear under the articles with your first name and their date. Your last name, your country and your e-mail address are never shown.'],
+    ...(AVATARS_OPEN
+      ? [['Your portrait.', ' If you ask for one, the photo you choose is kept apart, visible to you alone, and sent to OpenAI, which draws it. OpenAI states that it does not use images sent through its API to train its models. The drawing appears only if you keep it; the ones you don’t keep are shown nowhere.']]
+      : []),
     ['The newsletter.', ' We send it only if you asked for it, and you can stop it at any time from your account.'],
-    ['Deleting your account.', ' Write to us: we erase your account, your profile, your comments, your photo and your portrait.'],
+    ['Deleting your account.', ' From your account, “Delete my account” erases your account, your profile and your comments at once. You can also write to us.'],
   ],
 }
 

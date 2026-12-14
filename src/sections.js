@@ -27,15 +27,15 @@ export const ABOUT_OPEN = false
 // of the nav and the sitemap, and its URLs go to the homepage.
 // ACCOUNTS_OPEN: readers' accounts (account.jsx, AccountDrawer.jsx): the
 // account link left of the language and the panel it opens. Off, there is
-// no link and Supabase isn't asked for a session. Before it goes out,
-// PrivacyPage.jsx must say what accounts keep.
+// no link and Supabase isn't asked for a session. On since 2026-12-14;
+// PrivacyPage.jsx says what accounts keep.
 // GAMES_OPEN: Games (GamesPage.jsx), on /:lang/games. Off, it is
 // left out of the nav, the footer's Games goes nowhere, and its URL goes to
 // the homepage.
 export const THEME_OPEN = false
 export const GAMES_OPEN = false
 export const FIVE_OPEN = false
-export const ACCOUNTS_OPEN = false
+export const ACCOUNTS_OPEN = true
 // AVATARS_OPEN: neighbours' portraits drawn from a selfie (the portrait
 // step after the profile, the card's portrait in the account panel; the
 // draw-avatar function). Off, accounts go without them: the panel shows the
