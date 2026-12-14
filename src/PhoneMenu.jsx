@@ -11,7 +11,7 @@ import './PhoneMenu.css'
 // and Games, then the account and the language. The Rubriques switch stays
 // over the lists, for going from one to the next.
 // The menu's symbol: a table of contents, three dots and their lines,
-// drawn at the language's size (its bubbles, 15.7 × 14.5, their line
+// drawn a little larger than the language's bubbles (20 × 18.5, their line
 // 1.5px); a drawn cross while the menu is open. (Chosen on 2026-12-14 from
 // pairs of symbols tried in the header: a window and a house, a newspaper
 // and a door, three dots and a face, and this with a mailbox or a key; the
@@ -27,7 +27,7 @@ function Stroke({ d }) {
 // The standing line between the menu and the account, barely bowed.
 export function HeaderSeparator() {
   return (
-    <svg className="phone-header-sep" width="4" height="18" viewBox="0 0 4 18" fill="none" aria-hidden="true">
+    <svg className="phone-header-sep" width="4" height="22" viewBox="0 0 4 18" fill="none" aria-hidden="true">
       <path d="M2 1 C1.8 6 2.25 12 2 17" stroke="currentColor" strokeWidth="1.3" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
     </svg>
   )
@@ -37,11 +37,11 @@ export function PhoneMenuButton({ open, onToggle, t }) {
   return (
     <button type="button" className="phone-menu-button" onClick={onToggle} aria-expanded={open} aria-label={open ? t.close ?? 'Fermer' : 'Menu'}>
       {open ? (
-        <svg width={14.5} height={14.5} viewBox="2 2 16 16" fill="none" aria-hidden="true">
+        <svg width={18.5} height={18.5} viewBox="2 2 16 16" fill="none" aria-hidden="true">
           {CROSS.map((d) => <Stroke key={d} d={d} />)}
         </svg>
       ) : (
-        <svg width={15.7} height={14.5} viewBox="0 0 20 18.5" fill="none" aria-hidden="true">
+        <svg width={20} height={18.5} viewBox="0 0 20 18.5" fill="none" aria-hidden="true">
           {CONTENTS.map((d) => <Stroke key={d} d={d} />)}
           {CONTENTS_DOTS.map(([x, y]) => <circle key={y} cx={x} cy={y} r="1.15" fill="currentColor" />)}
         </svg>

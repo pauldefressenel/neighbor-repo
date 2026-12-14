@@ -9,7 +9,7 @@
     position: fixed;
     z-index: 101;
     left: 18px;
-    top: 18px;
+    top: 16px;
     padding: 8px 10px;
     border: 0;
     background: none;
@@ -22,11 +22,16 @@
      language's bubbles: one touch opens it (through the menu alone, it
      took two). Beside the language, it ran into the wordmark. 10px round
      it to touch. */
+  .header .account-link .account-person {
+    width: 12.6px;
+    height: 15.5px;
+  }
+
   .header .account-link {
     position: fixed;
     z-index: 101;
-    left: 54px;
-    top: 17px;
+    left: 59px;
+    top: 16px;
     padding: 10px;
     font-size: 0;
     gap: 0;
@@ -170,8 +175,8 @@
     display: block;
     position: fixed;
     z-index: 101;
-    left: 52px;
-    top: 25px;
+    left: 57px;
+    top: 23px;
     color: var(--ink);
   }
 }
