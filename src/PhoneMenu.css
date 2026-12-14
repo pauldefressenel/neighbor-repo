@@ -30,7 +30,7 @@
   .header .account-link {
     position: fixed;
     z-index: 101;
-    left: 59px;
+    left: 67px;
     top: 16px;
     padding: 10px;
     font-size: 0;
@@ -175,7 +175,7 @@
     display: block;
     position: fixed;
     z-index: 101;
-    left: 57px;
+    left: 61px;
     top: 23px;
     color: var(--ink);
   }
