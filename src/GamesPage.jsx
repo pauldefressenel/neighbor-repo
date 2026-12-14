@@ -242,8 +242,8 @@ function Doodles({ set, ink, offset = 0, phone = [] }) {
 const MENU_DOODLES = [
   ['sun', 13, 12, 60, 0, YELLOW],
   ['snail', 87, 30, 38, 0, YELLOW],
-  ['lamp', 11, 55, 70, 0, RED],
-  ['leaf', 88, 80, 34, 15, RED],
+  ['lamp', 15, 55, 70, 0, RED],
+  ['leaf', 81, 80, 34, 15, RED],
 ]
 
 export function MenuDoodles() {
