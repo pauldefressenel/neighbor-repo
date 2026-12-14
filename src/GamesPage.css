@@ -1031,7 +1031,7 @@
     width: auto;
   }
 
-  .ge-doodle {
+  .ge-split .ge-doodle {
     left: var(--pl) !important;
     top: var(--pt) !important;
     scale: var(--ps);

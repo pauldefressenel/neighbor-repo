@@ -328,8 +328,6 @@ export default function Layout() {
           setMenuOpen(false)
           setAccountOpen(true)
         }}
-        onLanguage={switchLanguage}
-        otherLanguage={other.language}
       />
       {ACCOUNTS_OPEN && !DROPDOWN && <AccountDrawer open={accountOpen} onClose={closeAccount} lang={lang} />}
 

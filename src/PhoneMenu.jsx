@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
-import Rule from './Rule'
 import { GAMES_OPEN } from './sections'
+import { MenuDoodles } from './GamesPage'
 import './PhoneMenu.css'
 
 // Phones' menu (B of three, 2026-12-14: a menu alone, and the Rubriques
@@ -46,7 +46,16 @@ export function PhoneMenuButton({ open, onToggle, t }) {
 const CLOSE_MS = 190
 const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export default function PhoneMenu({ open, onClose, lang, t, account, onAccount, accountLabel, onLanguage, otherLanguage }) {
+// The menu's layout: all in the nav's capitals, centred and spaced, the
+// rubriques, then Manifesto and Games, then the account and the language,
+// each group parted by an asterism (C of seven tried on 2026-12-14: centred
+// with subtitles as the app, a numbered index, tiles, a title page, two
+// columns, a compact list).
+// The account opens the menu, in the links' capitals, above the rubriques
+// (A of three for it, 2026-12-14, with the drawn bust or « Devenir voisin »
+// in red italic; the language, at the foot at first, is at the header's
+// right alone).
+export default function PhoneMenu({ open, onClose, lang, t, account, onAccount, accountLabel }) {
   const { pathname } = useLocation()
   // It stays on the page while it goes (`shown`).
   const [shown, setShown] = useState(open)
@@ -72,7 +81,7 @@ export default function PhoneMenu({ open, onClose, lang, t, account, onAccount, 
     }
   }, [open])
   if (!shown) return null
-  const main = [{ label: t.latest, to: `/${lang}`, end: true }, ...t.sections.map((s) => ({ label: s.label, to: `/${lang}/${s.value}` }))]
+  const main = [{ label: t.latest, to: `/${lang}`, end: true }, ...t.sections.map((x) => ({ label: x.label, to: `/${lang}/${x.value}` }))]
   const more = [
     { label: t.manifesto, to: `/${lang}/manifesto` },
     ...(GAMES_OPEN ? [{ label: t.games, to: `/${lang}/games` }] : []),
@@ -82,24 +91,28 @@ export default function PhoneMenu({ open, onClose, lang, t, account, onAccount, 
       {label}
     </NavLink>
   )
+  const asterism = (
+    <span className="phone-menu-asterism" aria-hidden="true">
+      <span>*</span>
+      <span>*&nbsp;*</span>
+    </span>
+  )
   return (
     <nav className={`phone-menu${open ? '' : ' phone-menu--closing'}`}>
+      <MenuDoodles />
+      {account && (
+        <>
+          <div className="phone-menu-group">
+            <button type="button" className="phone-menu-link phone-menu-account" onClick={onAccount}>
+              {accountLabel}
+            </button>
+          </div>
+          {asterism}
+        </>
+      )}
       <div className="phone-menu-group">{main.map(link)}</div>
-      <Rule className="phone-menu-rule" />
-      <div className="phone-menu-group phone-menu-group--small">{more.map(link)}</div>
-      <Rule className="phone-menu-rule" />
-      <div className="phone-menu-foot">
-        {account ? (
-          <button type="button" onClick={onAccount}>
-            {accountLabel}
-          </button>
-        ) : (
-          <span />
-        )}
-        <button type="button" onClick={onLanguage}>
-          {otherLanguage}
-        </button>
-      </div>
+      {asterism}
+      <div className="phone-menu-group">{more.map(link)}</div>
     </nav>
   )
 }
