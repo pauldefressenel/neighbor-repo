@@ -30,6 +30,7 @@ import GamePage from './GamePage'
 import Footer from './Footer'
 import Rule from './Rule'
 import RubriqueSwitch from './RubriqueSwitch'
+import PhoneMenu, { PhoneMenuButton, HeaderSeparator } from './PhoneMenu'
 import ThemeToggle from './ThemeToggle'
 import languageIcon from './languageIcons'
 import Arrow from './Arrow'
@@ -68,6 +69,7 @@ function navSections(t) {
 // The wide header's links, split either side of the wordmark: the three
 // rubriques to the left, A La Une and the rest to the right, before the
 // language (wideLinks).
+
 function HeaderLinks({ items, lang, className }) {
   return (
     <nav className={className}>
@@ -187,6 +189,9 @@ export default function Layout() {
 
   const other = i18n[t.switchTo]
   const [accountOpen, setAccountOpen] = useState(false)
+  // Phones: the menu (PhoneMenu.jsx).
+  const [menuOpen, setMenuOpen] = useState(false)
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
   const closeAccount = useCallback(() => setAccountOpen(false), [])
   // "Sign in to comment" under an article opens the panel (commentsData.js).
   useEffect(() => {
@@ -300,6 +305,9 @@ export default function Layout() {
         {/* Phones: the app's Rubriques switch, over the three lists. Keyed by
             the language, so switching it plays the switch's entrance again. */}
         {listPage && <RubriqueSwitch key={lang} lang={lang} t={t} />}
+        {/* Phones: the menu's drawn contents, at the header's left. */}
+        <PhoneMenuButton open={menuOpen} onToggle={() => setMenuOpen((o) => !o)} t={t} />
+        {ACCOUNTS_OPEN && <HeaderSeparator />}
         {/* A hangs from the header's foot, so it is inside it. */}
         {ACCOUNTS_OPEN && DROPDOWN && (
           <AccountPanel
@@ -310,6 +318,20 @@ export default function Layout() {
           />
         )}
       </header>
+      <PhoneMenu
+        open={menuOpen}
+        onClose={closeMenu}
+        lang={lang}
+        t={t}
+        account={ACCOUNTS_OPEN}
+        accountLabel={lang === 'fr' ? 'Compte' : 'Account'}
+        onAccount={() => {
+          setMenuOpen(false)
+          setAccountOpen(true)
+        }}
+        onLanguage={switchLanguage}
+        otherLanguage={other.language}
+      />
       {ACCOUNTS_OPEN && !DROPDOWN && <AccountDrawer open={accountOpen} onClose={closeAccount} lang={lang} />}
 
       {/* The playlist, on the Games page and the games' own: outside the

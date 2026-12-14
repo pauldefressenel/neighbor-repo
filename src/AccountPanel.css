@@ -242,11 +242,82 @@
   overflow: visible;
 }
 
-/* Phones have no room for it beside the wordmark yet (as in
-   AccountDrawer.css, repeated here since this file comes after it). */
+/* Phones: a sheet rising from the screen's foot,
+   the page dimmed above it, its handle at the top and a cross to close it
+   (B of three, 2026-12-14: the whole screen, and the wide page's bubble
+   hanging from the header, were turned down). */
+.account-panel-close {
+  display: none;
+}
+
 @media (max-width: 749.98px) {
-  .account-link {
+  .account-panel {
+    position: fixed;
+    z-index: 70;
+    top: auto !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 40px 28px calc(30px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.25);
+    animation: acct-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Closing, it goes back down. */
+  .account-panel--closing {
+    animation: acct-down 0.22s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  .account-panel::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 40px;
+    height: 4px;
+    margin-left: -20px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+
+  .account-panel .account-panel-form {
+    width: auto;
+  }
+
+  .account-panel > .drawn-frame {
     display: none;
+  }
+
+  .account-panel-close {
+    display: block;
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--text-font);
+    font-size: 30px;
+    line-height: 1;
+    color: var(--ink);
+    cursor: pointer;
+  }
+}
+
+@keyframes acct-up {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes acct-down {
+  to {
+    translate: 0 100%;
   }
 }
 

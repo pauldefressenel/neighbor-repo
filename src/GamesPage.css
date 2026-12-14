@@ -828,9 +828,8 @@
   animation: go-rise var(--appear-card-duration) var(--appear-card-easing) 0.5s backwards;
 }
 
-.ge-half--plain:nth-child(2) .ge-half-inner {
-  animation-delay: 0.6s;
-}
+/* The two games come up together (the second followed the first, 0.1s
+   later, at first). */
 
 @media (prefers-reduced-motion: reduce) {
   .go-title-row .page-title,
@@ -999,3 +998,103 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* The line across between the games, on phones only. */
+.ge-split-hline {
+  display: none;
+}
+
+/* Phones: the games one above the other, each in its own room with its
+   doodles, a drawn line across between them, the doodles smaller. */
+@media (max-width: 699px) {
+  .go > .ge-split {
+    grid-template-columns: 1fr;
+    margin: 100px -20px 0;
+    overflow-x: clip;
+  }
+
+  .go > .ge-split .ge-half {
+    min-height: 330px;
+    padding: 30px 30px;
+  }
+
+  .go > .ge-split .ge-split-line {
+    display: none;
+  }
+
+  .ge-split-hline {
+    display: block;
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 0;
+    width: auto;
+  }
+
+  .ge-doodle {
+    left: var(--pl) !important;
+    top: var(--pt) !important;
+    scale: var(--ps);
+  }
+
+  .ge-half--plain .ge-half-inner {
+    top: 0;
+  }
+
+  .ge-half--plain .ge-doodles {
+    inset: 0;
+  }
+
+  /* No « Connectez-vous pour jouer » on phones: one signs in only when
+     adding one's line, on the game's own page. */
+  .go-signin-side {
+    display: none;
+  }
+
+  .go-pl-next {
+    display: none;
+  }
+
+  .go > .ge-split {
+    margin-top: 40px;
+  }
+
+  /* The music, as music apps have it: a round button held at the screen's
+     bottom right, its symbol alone; playing, it opens into a pill with the
+     track. On the Games page and the games' own. */
+  .games-pl-anchor .go-pl-side {
+    position: fixed;
+    top: auto;
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+    transform: none;
+    justify-content: center;
+    height: 52px;
+    padding: 0 18px 0 12px;
+    border-radius: 999px;
+    background: var(--paper);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
+  }
+
+  .games-pl-anchor .go-pl-side:not(.go-pl--on) {
+    gap: 0;
+    width: 52px;
+    padding: 0;
+  }
+
+  .games-pl-anchor .go-pl-side > span:not(.go-note-icon) {
+    font-size: 0;
+  }
+
+  .games-pl-anchor .go-pl-side .go-pl-play,
+  .games-pl-anchor .go-pl-side .go-pl-rule {
+    display: none;
+  }
+
+  .games-pl-anchor .go-pl--on .go-pl-track {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+

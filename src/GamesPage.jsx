@@ -157,6 +157,27 @@ const DOODLES = [
   ],
 ]
 
+// On phones, where each game has the screen's width and less height: the
+// same doodles, as [left %, top %, scale], kept clear of the words.
+const PHONE_PLACES = [
+  [
+    [80, 70, 0.45],
+    [60, 12, 0.65],
+    [40, 88, 0.65],
+    [16, 84, 0.65],
+    [88, 16, 0.65],
+    [14, 14, 0.65],
+  ],
+  [
+    [84, 16, 0.6],
+    [78, 84, 0.65],
+    [14, 16, 0.65],
+    [12, 82, 0.65],
+    [46, 90, 0.65],
+    [52, 10, 0.65],
+  ],
+]
+
 // Each doodle "boils", as frame-by-frame hand drawing does: three versions
 // of its line, each point nudged a little (seeded, so they stay put), shown
 // in turn a few times a second. They pop in one after another as the page
@@ -181,14 +202,14 @@ function partsOf(shape) {
 
 // `ink` draws every doodle in ink alone, without the colours. Both sides'
 // doodles come up together, one by one on each side at the same pace.
-function Doodles({ set, ink, offset = 0 }) {
+function Doodles({ set, ink, offset = 0, phone = [] }) {
   return (
     <span className="ge-doodles" aria-hidden="true">
       {set.map(([shape, left, top, size, turn, fill], i) => (
         <span
           key={i}
           className="ge-doodle"
-          style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, '--turn': `${turn}deg`, '--pop': `${i * 0.08}s`, '--tx': 50 - left, '--ty': 45 - top }}
+          style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, '--turn': `${turn}deg`, '--pop': `${i * 0.08}s`, '--tx': 50 - left, '--ty': 45 - top, '--pl': `${phone[i]?.[0] ?? left}%`, '--pt': `${phone[i]?.[1] ?? top}%`, '--ps': phone[i]?.[2] ?? 0.65 }}
         >
           {Array.from({ length: FRAMES }, (_, f) => (
             <svg key={f} className="ge-frame" style={{ '--f': f }} viewBox="0 0 40 40" fill="none">
@@ -235,7 +256,7 @@ function OptionE({ teaser, big, people, doodles, playLabel, sets = DOODLES }) {
     <div className="ge-split ge-plain">
       {GAMES.map((g, i) => (
         <Half key={g.name} to={g.path && `/${lang}/games/${g.path}`}>
-          {doodles && <Doodles set={sets[i]} ink={doodles === 'ink'} offset={i * sets[0].length} />}
+          {doodles && <Doodles set={sets[i]} ink={doodles === 'ink'} offset={i * sets[0].length} phone={PHONE_PLACES[i]} />}
           {/* Set on the left, the block itself in the middle of its half. */}
           <div className="ge-half-inner ge-half-inner--numbered">
             {/* The game's number, large, left of its name. */}
@@ -250,6 +271,9 @@ function OptionE({ teaser, big, people, doodles, playLabel, sets = DOODLES }) {
             <div className="ge-half-play"><Play label={playLabel} /></div>
           </div>
           {i === 0 && <Rule vertical className="ge-split-line" />}
+          {/* On phones, where the games stand one above the other: a line
+              across between them. */}
+          {i === 0 && <Rule className="ge-split-hline" />}
         </Half>
       ))}
     </div>

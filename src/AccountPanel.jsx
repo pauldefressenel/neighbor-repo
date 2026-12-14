@@ -364,6 +364,11 @@ export default function AccountPanel({ open, onClose, lang, anchor }) {
       aria-label={member ? w.hello(member.firstName ?? '') : w.signIn}
     >
       {place && <DrawnFrame tail={place.tail} tailSize={TAIL_SIZE} />}
+      {/* On phones, where it rises from the screen's foot: a way to close
+          it. */}
+      <button type="button" className="account-panel-close" onClick={onClose} aria-label={lang === 'fr' ? 'Fermer' : 'Close'}>
+        ×
+      </button>
       {!member ? (
         <SignIn w={w} lang={lang} onForgot={setChoosing} />
       ) : choosing ? (
