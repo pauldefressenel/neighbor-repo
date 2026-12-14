@@ -30,7 +30,7 @@ import GamePage from './GamePage'
 import Footer from './Footer'
 import Rule from './Rule'
 import RubriqueSwitch from './RubriqueSwitch'
-import PhoneMenu, { PhoneMenuButton, HeaderSeparator } from './PhoneMenu'
+import PhoneMenu, { PhoneMenuButton } from './PhoneMenu'
 import ThemeToggle from './ThemeToggle'
 import languageIcon from './languageIcons'
 import Arrow from './Arrow'
@@ -305,9 +305,8 @@ export default function Layout() {
         {/* Phones: the app's Rubriques switch, over the three lists. Keyed by
             the language, so switching it plays the switch's entrance again. */}
         {listPage && <RubriqueSwitch key={lang} lang={lang} t={t} />}
-        {/* Phones: the menu's drawn contents, at the header's left. */}
+        {/* Phones: the menu's drawn symbol, at the header's left. */}
         <PhoneMenuButton open={menuOpen} onToggle={() => setMenuOpen((o) => !o)} t={t} />
-        {ACCOUNTS_OPEN && <HeaderSeparator />}
         {/* A hangs from the header's foot, so it is inside it. */}
         {ACCOUNTS_OPEN && DROPDOWN && (
           <AccountPanel

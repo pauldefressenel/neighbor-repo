@@ -17,28 +17,12 @@
     cursor: pointer;
   }
 
-  /* The account in the header too, its bust alone, right of the menu's
-     symbol past a standing line (HeaderSeparator), level with the
-     language's bubbles: one touch opens it (through the menu alone, it
-     took two). Beside the language, it ran into the wordmark. 10px round
-     it to touch. */
-  .header .account-link .account-person {
-    width: 12.6px;
-    height: 15.5px;
-  }
-
+  /* The account is in the menu alone (2026-12-14: beside the menu, at
+     the header's left, it made three symbols there with the language). */
   .header .account-link {
-    position: fixed;
-    z-index: 101;
-    left: 67px;
-    top: 16px;
-    padding: 10px;
-    font-size: 0;
-    gap: 0;
+    display: none;
   }
 
-  /* Over the header's Rubriques switch, under the line, the header's own
-     row staying in view above it. */
   .phone-menu {
     position: fixed;
     z-index: 101;
@@ -161,22 +145,5 @@
 @media (min-width: 750px) {
   .phone-menu {
     display: none;
-  }
-}
-
-/* The menu's symbol, a standing line, then the account's bust, at the
-   header's left, level with the language's bubbles. */
-.phone-header-sep {
-  display: none;
-}
-
-@media (max-width: 749.98px) {
-  .phone-header-sep {
-    display: block;
-    position: fixed;
-    z-index: 101;
-    left: 61px;
-    top: 23px;
-    color: var(--ink);
   }
 }
