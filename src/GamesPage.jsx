@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { TRACKS, getState, next, pause, play, subscribe } from './playlist'
 import { Link, useParams } from 'react-router-dom'
 import { openAccount } from './commentsData'
+import { useAccount } from './account'
 import './PageTitle.css'
 import Rule from './Rule'
 import DrawnNumeral from './DrawnNumeral'
@@ -9,20 +8,45 @@ import Arrow from './Arrow'
 import './GamesPage.css'
 
 // The Games page, /:lang/games (while GAMES_OPEN, sections.js): « Jeux »,
-// « Connectez-vous pour jouer » left of it and the playlist right of it,
-// each over a drawn line, then the two weekly games written by the
-// neighbours together, the Cadavre en vers on the left and the Cadavre en
+// « Connectez-vous pour jouer » left of it over a drawn line, then the two weekly games written by the
+// neighbours together, the Cadavre Exquis en Vers on the left and the Cadavre Exquis en
 // prose on the right, either side of a standing drawn line, with doodles
-// round them. In French only for now; nothing opens yet. (Chosen of
+// round them. In French and English (WORDS); each language has its own
+// games (GamePage.jsx). (Chosen of
 // several set-ups: two drawn cards, the page split in two with the names
 // large, folded sheets, numbered like the Manifesto; this is E, in plain
 // columns.)
 
 
+// The words the page says, per language.
+const WORDS = {
+  fr: {
+    title: 'Jeux',
+    play: 'Jouer',
+    names: ['Cadavre Exquis en Vers', 'Cadavre Exquis en Prose'],
+    rules: [
+      'Le cadavre exquis est un jeu d’écriture à plusieurs. Ajoutez un vers au poème de la semaine.',
+      'Le cadavre exquis est un jeu d’écriture à plusieurs. Ajoutez une phrase à la nouvelle de la semaine.',
+    ],
+    signIn: ['Connectez-vous', 'pour jouer'],
+  },
+  en: {
+    title: 'Games',
+    play: 'Play',
+    names: ['Exquisite Corpse in Verse', 'Exquisite Corpse in Prose'],
+    rules: [
+      'The exquisite corpse is a game of collective writing. Add a line to the week’s poem.',
+      'The exquisite corpse is a game of collective writing. Add a sentence to the week’s story.',
+    ],
+    signIn: ['Sign in', 'to play'],
+  },
+}
+const wordsOf = (lang) => WORDS[lang] ?? WORDS.fr
+
 const GAMES = [
   {
     n: 'I',
-    name: 'Cadavre en Vers',
+    name: 'Cadavre Exquis en Vers',
     // Each has its own page (GamePage.jsx).
     path: 'vers',
     short: 'en vers',
@@ -35,7 +59,7 @@ const GAMES = [
   },
   {
     n: 'II',
-    name: 'Cadavre en Prose',
+    name: 'Cadavre Exquis en Prose',
     path: 'prose',
     short: 'en prose',
     rule: 'Une phrase chacun, à la suite des autres.',
@@ -132,49 +156,38 @@ const YELLOW = '#F3D36B'
 // A lighter red, for the pawn alone.
 const LIGHT_RED = '#F2958B'
 
-// [shape, left %, top %, size px, turn °, fill]: one large drawing a side,
-// the others small round it, one colour a side, red for the verse, yellow
-// for the prose (the birds in ink). Chosen 2026-12-11 of six sets of
+// [shape, left %, top %, size px, turn °, fill, desktop scale]: one colour a
+// side, red for the verse, yellow for the prose. The desktop scale, if any,
+// shrinks a doodle on wide screens alone. Chosen 2026-12-11 of six sets of
 // drawings, six placings and five pairs of colours; a theme a game (night /
 // day, water / earth, dream / house) was turned down. (Before them, a cloud,
 // a moon, sparkles, stars, hearts and a speech bubble in three colours.)
+// Two a side since 2026-12-17, the phone's at every width: the eye and the
+// lips by the verse, the dice and the lightning by the prose (six a side
+// came first, with a street lamp and a sun, birds, a sparkle, a leaf, a
+// snail, a fish and a flower).
 const DOODLES = [
   [
-    ['lamp', 12, 62, 150, 0, RED],
-    ['birds', 62, 14, 88, 0, null],
-    ['sparkle', 42, 90, 30, 0, RED],
-    ['eye', 74, 82, 70, -6, RED],
-    ['lips', 88, 36, 44, 8, RED],
-    ['leaf', 14, 18, 48, -20, RED],
+    ['eye', 29, 21, 70, -6, RED],
+    ['lips', 76, 70, 44, 8, RED],
   ],
   [
-    ['sun', 86, 22, 110, 0, YELLOW],
-    ['snail', 70, 72, 64, 0, YELLOW],
-    ['dice', 18, 18, 48, 10, YELLOW],
-    ['lightning', 12, 70, 66, -8, YELLOW],
-    ['fish', 44, 90, 54, 6, YELLOW],
-    ['flower', 60, 10, 38, 0, YELLOW],
+    ['dice', 70, 23, 48, 10, YELLOW],
+    ['lightning', 24, 66, 66, -8, YELLOW, 0.8],
   ],
 ]
 
 // On phones, where each game has the screen's width and less height: the
-// same doodles, as [left %, top %, scale], kept clear of the words.
+// same doodles placed anew, as [left %, top %, scale], kept clear of the
+// words; null leaves a doodle to wider screens.
 const PHONE_PLACES = [
   [
-    [80, 70, 0.45],
-    [60, 12, 0.65],
-    [40, 88, 0.65],
-    [16, 84, 0.65],
-    [88, 16, 0.65],
-    [14, 14, 0.65],
+    [70, 21, 0.65],
+    [14, 79.5, 0.8],
   ],
   [
-    [84, 16, 0.6],
-    [78, 84, 0.65],
-    [14, 16, 0.65],
-    [12, 82, 0.65],
-    [46, 90, 0.65],
-    [52, 10, 0.65],
+    [21, 23, 0.65],
+    [82, 77.5, 0.65],
   ],
 ]
 
@@ -205,11 +218,11 @@ function partsOf(shape) {
 function Doodles({ set, ink, offset = 0, phone = [] }) {
   return (
     <span className="ge-doodles" aria-hidden="true">
-      {set.map(([shape, left, top, size, turn, fill], i) => (
+      {set.map(([shape, left, top, size, turn, fill, wide = 1], i) => (
         <span
           key={i}
-          className="ge-doodle"
-          style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, '--turn': `${turn}deg`, '--pop': `${i * 0.08}s`, '--tx': 50 - left, '--ty': 45 - top, '--pl': `${phone[i]?.[0] ?? left}%`, '--pt': `${phone[i]?.[1] ?? top}%`, '--ps': phone[i]?.[2] ?? 0.65 }}
+          className={phone[i] === null ? 'ge-doodle ge-doodle--wide' : 'ge-doodle'}
+          style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, '--turn': `${turn}deg`, '--pop': `${i * 0.08}s`, '--tx': 50 - left, '--ty': 45 - top, '--pl': `${phone[i]?.[0] ?? left}%`, '--pt': `${phone[i]?.[1] ?? top}%`, '--ps': phone[i]?.[2] ?? 0.65, '--ws': wide }}
         >
           {Array.from({ length: FRAMES }, (_, f) => (
             <svg key={f} className="ge-frame" style={{ '--f': f }} viewBox="0 0 40 40" fill="none">
@@ -278,6 +291,7 @@ function Half({ to, children }) {
 // NeighborFont, `people` says how many neighbours wrote this week.
 function OptionE({ teaser, big, people, doodles, playLabel, sets = DOODLES }) {
   const { lang } = useParams()
+  const t = wordsOf(lang)
   return (
     <div className="ge-split ge-plain">
       {GAMES.map((g, i) => (
@@ -288,13 +302,22 @@ function OptionE({ teaser, big, people, doodles, playLabel, sets = DOODLES }) {
             {/* The game's number, large, left of its name. */}
             <DrawnNumeral n={g.n} className="ge-num-drawn" apart />
             <div className="ge-half-words">
-            <h3 className={big ? 'ge-name ge-name--big' : 'ge-name'}>{g.name}</h3>
+            {/* The names take two lines: « Cadavre / Exquis en Vers », « Exquisite / Corpse in Verse ». */}
+            <h3 className={big ? 'ge-name ge-name--big' : 'ge-name'}>
+              {t.names[i].split(/(?<=^Exquisite|^Cadavre) /).map((part, k) => (
+                <span key={k}>
+                  {k > 0 && <br className="ge-name-br" />}
+                  {k > 0 && <span className="ge-name-space"> </span>}
+                  {part}
+                </span>
+              ))}
+            </h3>
             {teaser && <p className="ge-teaser ge-teaser--plain">{g.teaser}</p>}
-            <p className="ge-rule">{g.rule}</p>
+            <p className="ge-rule">{t.rules[i]}</p>
             {people && <p className="ge-people">{g.people}</p>}
             </div>
             {/* "Jouer" under the words, outside what the number is centred on. */}
-            <div className="ge-half-play"><Play label={playLabel} /></div>
+            <div className="ge-half-play"><Play label={playLabel ?? t.play} /></div>
           </div>
           {i === 0 && <Rule vertical className="ge-split-line" />}
           {/* On phones, where the games stand one above the other: a line
@@ -306,37 +329,12 @@ function OptionE({ teaser, big, people, doodles, playLabel, sets = DOODLES }) {
   )
 }
 
-// The playlist's symbol: D, the headphones, chosen of six (the others stay
-// here for now):
-// each a list of [path, fill] in a 40×40 box, drawn in ink, the fills flat
-// colours, as the doodles. It boils while the playlist plays.
+// The symbols tried for « Connectez-vous pour jouer », each a list of
+// [path, fill] in a 40×40 box, drawn in ink, the fills flat colours, as the
+// doodles. (The playlist's, headphones and five others, went with it on
+// 2026-12-17.)
 const ICONS = {
-  // A: two notes joined by a beam (the first one), in red.
-  A: [[SHAPES.note, null]],
-  // B: a single quaver, its head filled red.
-  B: [
-    ['M20 29 C21 33.5 14 36 11.5 33 C9.5 30 15 26 19 28 Z', RED],
-    ['M20 30 L20 5 C23 9 30 11 30.5 18 C30.7 21 29 23 27.5 24', null],
-  ],
-  // C: a record, blue, its label red.
-  C: [
-    ['M20 3.5 C30 3.5 36.5 10.5 36.5 20 C36.5 30 29.5 36.5 20 36.5 C10 36.5 3.5 29.5 3.5 20 C3.5 10.5 10.5 3.5 20 3.5 Z', BLUE],
-    ['M20 14 C23.5 14 26 16.5 26 20 C26 23.5 23.5 26 20 26 C16.5 26 14 23.5 14 20 C14 16.5 16.5 14 20 14 Z', RED],
-    ['M9 15 C10.5 11.5 13 9.5 16.5 8.5 M31 25 C29.5 28.5 27 30.5 23.5 31.5', null],
-  ],
-  // D: headphones, their cups yellow, as the prose side (blue, green, then red, first).
-  D: [
-    ['M7 25 C6 14 12 6 20 6 C28 6 34 14 33 25', null],
-    ['M5 23 C5 21 7 20 9.5 20.5 L11.5 21 L11 33 L9 33.5 C6.5 34 5 32 5 30 Z', YELLOW],
-    ['M35 23 C35 21 33 20 30.5 20.5 L28.5 21 L29 33 L31 33.5 C33.5 34 35 32 35 30 Z', YELLOW],
-  ],
-  // E: a small speaker sending out waves, the speaker red.
-  E: [
-    ['M5 16 L11 16 L19 9 L19 31 L11 24 L5 24 Z', RED],
-    ['M24.5 14.5 C27.5 17.5 27.5 22.5 24.5 25.5 M29 10.5 C34.5 15.5 34.5 24.5 29 29.5', null],
-  ],
-  // For « Connectez-vous pour jouer » (the left-hand options): a key, its
-  // bow blue;
+  // a key, its bow blue;
   key: [
     ['M8.5 20 C8.5 15.5 11.5 12.5 15.5 12.5 C19.5 12.5 22.5 15.5 22.5 20 C22.5 24.5 19.5 27.5 15.5 27.5 C11.5 27.5 8.5 24.5 8.5 20 Z', BLUE],
     ['M22.5 20 L36 20 M31.5 20 L31.5 25.5 M35.5 20 L35.5 24', null],
@@ -376,17 +374,11 @@ const ICONS = {
     ['M17.5 17 L22.5 17 C22.5 23 25 27.5 27.5 30.5 L12.5 30.5 C15 27.5 17.5 23 17.5 17 Z', LIGHT_RED],
     ['M9.5 30.5 L30.5 30.5 L31 35.5 L9 35.5 Z', LIGHT_RED],
   ],
-  // F: a treble clef, in ink, with a red dot.
-  F: [
-    ['M21.5 37 C17.5 38 15.5 34 18.5 32.5 C21.5 31 23.5 35 21 36.5 M20 33 L22.5 4 C26.5 6.5 26.5 12.5 22 16.5 C14.5 22.5 11 27 13.5 31 C16.5 35.5 27 34.5 27.5 27.5 C28 21.5 19.5 20 17.5 25.5', null],
-    ['M21 35.6 C21.8 35.6 22.3 35.1 22.3 34.4 C22.3 33.7 21.8 33.2 21 33.2 C20.2 33.2 19.7 33.7 19.7 34.4 C19.7 35.1 20.2 35.6 21 35.6 Z', RED],
-  ],
 }
 
-function Note({ on, size = 22, icon = 'D', ink }) {
+function Note({ on, size = 22, icon = 'pawn', ink }) {
   const parts = ICONS[icon]
-  // A alone is drawn in red ink, the others in ink with their colours.
-  const stroke = ink ?? (icon === 'A' ? 'var(--red)' : 'var(--ink)')
+  const stroke = ink ?? 'var(--ink)'
   return (
     <span className={`go-note-icon${on ? ' go-note-icon--on' : ''}`} style={{ width: size, height: size }} aria-hidden="true">
       {Array.from({ length: FRAMES }, (_, f) => (
@@ -400,9 +392,6 @@ function Note({ on, size = 22, icon = 'D', ink }) {
   )
 }
 
-// The playlist (not wired to any music yet: a click switches it on and
-// off), in three forms: a text link with its note ('link'), the note alone
-// ('icon'), or the note with a short word ('short').
 // The play triangle, drawn, in the words' colour.
 const PlayMark = () => (
   <svg className="go-pl-play" viewBox="0 0 12 14" fill="none" aria-hidden="true">
@@ -410,87 +399,30 @@ const PlayMark = () => (
   </svg>
 )
 
-// The playlist, as chosen: the headphones, then its words on two lines
-// closed by a play triangle (B of four; a drawn frame, a black pill and
-// the headphones in a circle were turned down). Not wired to any music
-// yet: a click switches it on and off.
-// `page`: the page it stands over (Layout.jsx passes the address); when it
-// changes, the headphones give a little hop, the page changing under them.
-// It plays the paper's playlist (playlist.js): one player for the whole
-// visit, so the music goes on from the Games page to a game's own and back.
-// While it plays, the track in course shows under it, with a way to the next.
-export function Playlist({ className = '', icon = 'D', page }) {
-  const { playing: on, index } = useSyncExternalStore(subscribe, getState)
-  const track = TRACKS[index]
-  const [hop, setHop] = useState(0)
-  const first = useRef(page)
-  useEffect(() => {
-    if (page === first.current) return
-    first.current = null
-    setHop((n) => n + 1)
-  }, [page])
-  return (
-    <>
-      <button type="button" className={`go-pl${on ? ' go-pl--on' : ''}${hop ? ` go-pl--hop${hop % 2}` : ''} ${className}`} onClick={() => (on ? pause() : play())} aria-pressed={on}>
-        <Note on={on} icon={icon} size={32} />
-        <span>
-          {on ? (
-            <>
-              Couper la playlist
-              <PlayMark />
-              {/* The track in course, on the second line, where « de The
-                  Neighbor » stands while it is off. */}
-              <span className="go-pl-track" aria-live="polite">
-                {track ? (
-                  <>
-                    {track.title}
-                    {track.artist && <> — {track.artist}</>}
-                  </>
-                ) : (
-                  'Pas encore de morceaux'
-                )}
-              </span>
-            </>
-          ) : (
-            <>
-              Écouter la playlist<br />de The Neighbor
-              <PlayMark />
-            </>
-          )}
-        </span>
-        {/* A drawn line under it. */}
-        <Rule className="go-pl-rule" />
-      </button>
-      {on && TRACKS.length > 1 && (
-        <button type="button" className="go-pl-next" onClick={next}>
-          Suivant
-        </button>
-      )}
-    </>
-  )
-}
-
-
-// The playlist and the word on accounts, as chosen (C of four): the
-// title's asterisk sends to a footnote ("réservé aux voisins"), the
-// playlist a small link at the top left. (A, a faint line at the foot, B,
-// the note alone in the corner and "Se connecter pour jouer", and D, one
-// small line under the title, were turned down.)
-
-// « Connectez-vous pour jouer », left of the title, set as the playlist is
-// at its right: an icon, two lines, the play triangle. It opens the account
+// « Connectez-vous pour jouer », left of the title: an icon, two lines, the
+// play triangle (the paper's playlist stood the same way at its right until
+// 2026-12-17). It opens the account
 // panel. (It stood at the foot, « Réservé aux voisins — se connecter ».)
 // Its icon is a pawn (the neighbour, head and shoulders, came first; a key,
 // a door, a window, a nib and a letter were tried and stay in ICONS).
 
-function SignInSide({ icon }) {
+// Signed in, it stays in its place unseen, the title still centred.
+function SignInSide({ icon, t }) {
+  const { member } = useAccount()
   return (
-    <button type="button" className="go-pl go-pl-side go-signin-side" onClick={openAccount}>
+    <button
+      type="button"
+      className="go-pl go-pl-side go-signin-side"
+      onClick={openAccount}
+      style={member ? { visibility: 'hidden' } : undefined}
+      aria-hidden={member ? true : undefined}
+      tabIndex={member ? -1 : undefined}
+    >
       <Note icon={icon} size={32} />
       <span>
-        Connectez-vous
+        {t.signIn[0]}
         <br />
-        pour jouer
+        {t.signIn[1]}
         <PlayMark />
       </span>
       <Rule className="go-pl-rule" />
@@ -499,15 +431,15 @@ function SignInSide({ icon }) {
 }
 
 export default function GamesPage() {
+  const { lang } = useParams()
+  const t = wordsOf(lang)
   return (
     <main className="main go">
-      {/* The title; « Connectez-vous pour jouer » at its left, the playlist
-          at its right, both level with it. */}
+      {/* The title; « Connectez-vous pour jouer » at its left, level with
+          it. */}
       <div className="go-title-row">
-        <SignInSide icon="pawn" />
-        <h2 className="page-title">Jeux</h2>
-        {/* The playlist stands here, level with the title, but is drawn by
-            Layout.jsx, so that it stays put on the games' own pages. */}
+        <SignInSide icon="pawn" t={t} />
+        <h2 className="page-title">{t.title}</h2>
       </div>
       <OptionE doodles="colour" />
     </main>

@@ -136,19 +136,24 @@
 }
 
 .ge-name {
-  margin: 0 0 10px;
+  margin: 0 0 14px;
   white-space: nowrap;
   font-family: 'EB Garamond', serif;
   font-weight: 400;
   font-size: 36px;
-  line-height: 1.1;
+  line-height: 1;
+}
+
+.ge-name-br {
+  display: none;
 }
 
 .ge-rule {
   margin: 0 0 10px;
   font-family: var(--text-font);
   font-size: 18px;
-  line-height: 1.4;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 .ge-center {
@@ -160,7 +165,7 @@
   align-items: center;
   gap: 10px;
   font-family: 'Averia Libre', sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -415,7 +420,7 @@
 .ge-doodle {
   position: absolute;
   transform: translate(-50%, -50%) rotate(var(--turn));
-  animation: ge-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--pop) + 0.75s) both;
+  animation: ge-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--pop) + 0.4s) both;
 }
 
 @keyframes ge-pop {
@@ -599,8 +604,9 @@
   font-style: normal;
 }
 
-/* The playlist at the right end of the title's row, its middle level with
-   the title's. */
+/* The title's row; « Connectez-vous pour jouer » at its left, its middle
+   level with the title's (the playlist stood at its right until
+   2026-12-17). */
 .go-title-row {
   position: relative;
   margin-top: -10px;
@@ -645,7 +651,7 @@
   color: color-mix(in srgb, var(--ink) 35%, transparent);
 }
 
-/* The playlist's words, set beside the headphones. */
+/* Its words, set beside its symbol. */
 .go-pl-side > span {
   position: relative;
 }
@@ -691,8 +697,9 @@
 .ge-half-words {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   max-width: 320px;
+  text-align: center;
 }
 
 .ge-num {
@@ -715,6 +722,8 @@
 
 .ge-half-play {
   grid-column: 2;
+  display: flex;
+  justify-content: center;
 }
 
 /* The drawn numerals, their frames stacked and boiling. */
@@ -730,7 +739,7 @@
 
 
 
-/* « Connectez-vous pour jouer », the playlist's mirror at the title's left. */
+/* « Connectez-vous pour jouer », at the title's left. */
 .go-pl-side.go-signin-side {
   left: auto;
   right: min(50% + 330px, 100% - 200px);
@@ -771,12 +780,13 @@
   transform: translateX(5px) scaleX(-1) scale(0.8);
 }
 
-/* And its name turns red. */
-.ge-half-inner .ge-name {
+/* And « Jouer » turns red, arrow and all; the name stays in ink. (The
+   name turned red first.) */
+.ge-half-inner .ge-play {
   transition: color 0.2s ease;
 }
 
-.ge-half-inner:hover .ge-name {
+.ge-half-inner:hover .ge-play {
   color: var(--red);
 }
 
@@ -802,16 +812,16 @@
 }
 
 .go-title-row .page-title {
-  animation: go-rise var(--appear-title-duration) var(--appear-title-easing) 0.2s backwards;
+  animation: go-rise var(--appear-title-duration) var(--appear-title-easing) 0.1s backwards;
 }
 
 .go-pl-side {
   --go-rise: 6px;
-  animation: go-rise 0.6s var(--ease-spring) 0.35s backwards;
+  animation: go-rise 0.6s var(--ease-spring) 0.2s backwards;
 }
 
 .go > .ge-split .ge-split-line {
-  animation: go-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.4s backwards;
+  animation: go-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s backwards;
 }
 
 @keyframes go-draw {
@@ -825,103 +835,40 @@
 
 .ge-half--plain .ge-half-inner {
   --go-rise: 14px;
-  animation: go-rise var(--appear-card-duration) var(--appear-card-easing) 0.5s backwards;
+  animation: go-rise var(--appear-card-duration) var(--appear-card-easing) 0.25s backwards;
 }
 
 /* The two games come up together (the second followed the first, 0.1s
    later, at first). */
 
+/* Phones: the line across between the games draws itself from the left as
+   they come up, and their doodles pop in with them, all at once. */
+@keyframes go-draw-across {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (max-width: 699px) {
+  .go > .ge-split .ge-split-hline {
+    animation: go-draw-across 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s backwards;
+  }
+
+  .go > .ge-split .ge-doodle {
+    animation-delay: 0.25s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .go-title-row .page-title,
   .go-pl-side,
   .go > .ge-split .ge-split-line,
+  .go > .ge-split .ge-split-hline,
   .ge-half--plain .ge-half-inner {
     animation: none;
-  }
-}
-
-/* The playlist's place, drawn by Layout.jsx over the Games page and the
-   games' own: a line of no height where the page starts under the header
-   (it is a `.main` for its --main-top, which follows the header, and gives
-   that room back so the page itself does not move), the playlist level
-   with the Games page's title (its middle 49px down) and placed as
-   « Connectez-vous pour jouer » is on the other side. */
-.main.games-pl-anchor {
-  position: relative;
-  z-index: 5;
-  height: 0;
-  min-height: 0;
-  padding: 0;
-  margin-bottom: calc(-1 * var(--main-top));
-}
-
-.games-pl-anchor .go-pl-side {
-  top: 49px;
-}
-
-/* As the page changes under it, the headphones hop and tilt a little
-   (two names for the same hop, so that each change starts it again). */
-.go-pl--hop0 .go-note-icon {
-  animation: go-hop0 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.go-pl--hop1 .go-note-icon {
-  animation: go-hop1 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-@keyframes go-hop0 {
-  40% {
-    translate: 0 -5px;
-    rotate: -12deg;
-  }
-}
-
-@keyframes go-hop1 {
-  40% {
-    translate: 0 -5px;
-    rotate: -12deg;
-  }
-}
-
-/* Its words follow, a beat later and a little less. */
-.go-pl--hop0 > span:not(.go-note-icon) {
-  animation: go-words0 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.07s;
-}
-
-.go-pl--hop1 > span:not(.go-note-icon) {
-  animation: go-words1 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.07s;
-}
-
-@keyframes go-words0 {
-  40% {
-    translate: 0 -3px;
-  }
-}
-
-@keyframes go-words1 {
-  40% {
-    translate: 0 -3px;
-  }
-}
-
-/* And its line, last and least. */
-.go-pl--hop0 .go-pl-rule {
-  animation: go-line0 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s;
-}
-
-.go-pl--hop1 .go-pl-rule {
-  animation: go-line1 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s;
-}
-
-@keyframes go-line0 {
-  40% {
-    translate: 0 -2px;
-  }
-}
-
-@keyframes go-line1 {
-  40% {
-    translate: 0 -2px;
   }
 }
 
@@ -938,65 +885,6 @@
     translate: none;
     rotate: none;
   }
-
-  .go-pl--hop0 .go-pl-rule,
-  .go-pl--hop1 .go-pl-rule,
-  .go-pl--hop0 .go-note-icon,
-  .go-pl--hop1 .go-note-icon,
-  .go-pl--hop0 > span,
-  .go-pl--hop1 > span {
-    animation: none;
-  }
-}
-
-/* While the playlist plays: the track in course on the button's second
-   line, under « Couper la playlist », and the way to the next under its
-   line. */
-.go-pl-track {
-  display: block;
-  margin-top: 1px;
-  font-family: var(--text-font);
-  font-size: 13px;
-  letter-spacing: 0;
-  text-transform: none;
-  white-space: nowrap;
-}
-
-.go-pl-next {
-  position: absolute;
-  top: 92px;
-  left: calc(min(50% + 330px, 100% - 200px) + 42px);
-  padding: 0;
-  border: 0;
-  background: none;
-  font-family: 'Averia Libre', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: inherit;
-  cursor: pointer;
-}
-
-.go-pl-next::after {
-  content: ' ›';
-}
-
-@media (hover: hover) {
-  .go-pl-next:hover {
-    color: var(--red);
-  }
-}
-
-/* The playlist's YouTube player (playlist.js): out of sight but not
-   hidden away, which YouTube's player would not play in. */
-.yt-player {
-  position: fixed;
-  left: -400px;
-  top: 0;
-  width: 200px;
-  height: 200px;
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* The line across between the games, on phones only. */
@@ -1015,7 +903,7 @@
 
   .go > .ge-split .ge-half {
     min-height: 330px;
-    padding: 30px 30px;
+    padding: 30px 16px;
   }
 
   .go > .ge-split .ge-split-line {
@@ -1034,7 +922,51 @@
   .ge-split .ge-doodle {
     left: var(--pl) !important;
     top: var(--pt) !important;
+    /* At their places' sizes (PHONE_PLACES). */
     scale: var(--ps);
+  }
+
+  .ge-split .ge-doodle--wide {
+    display: none;
+  }
+
+  /* The name on two lines, the sentence under it on three. */
+  .ge-name-space {
+    display: none;
+  }
+
+  .ge-name-br {
+    display: inline;
+  }
+
+  .ge-half-words {
+    max-width: none;
+  }
+
+  .ge-rule {
+    max-width: 280px;
+  }
+
+  /* The game's number over its name rather than beside it, smaller. */
+  .ge-half-inner--numbered {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .ge-num-drawn {
+    grid-row: auto;
+    zoom: 0.45;
+    /* Zoomed too: 30px here is about 13.5px on screen. */
+    margin-bottom: 30px;
+  }
+
+  /* Its line thicker, against the zoom that thins it: about 2.3px. */
+  .ge-num-drawn path {
+    stroke-width: 5;
+  }
+
+  .ge-half-play {
+    grid-column: 1;
   }
 
   .ge-half--plain .ge-half-inner {
@@ -1051,50 +983,66 @@
     display: none;
   }
 
-  .go-pl-next {
-    display: none;
-  }
-
   .go > .ge-split {
-    margin-top: 40px;
-  }
-
-  /* The music, as music apps have it: a round button held at the screen's
-     bottom right, its symbol alone; playing, it opens into a pill with the
-     track. On the Games page and the games' own. */
-  .games-pl-anchor .go-pl-side {
-    position: fixed;
-    top: auto;
-    left: auto;
-    right: 16px;
-    bottom: 16px;
-    transform: none;
-    justify-content: center;
-    height: 52px;
-    padding: 0 18px 0 12px;
-    border-radius: 999px;
-    background: var(--paper);
-    box-shadow: 0 2px 10px rgb(0 0 0 / 0.18);
-  }
-
-  .games-pl-anchor .go-pl-side:not(.go-pl--on) {
-    gap: 0;
-    width: 52px;
-    padding: 0;
-  }
-
-  .games-pl-anchor .go-pl-side > span:not(.go-note-icon) {
-    font-size: 0;
-  }
-
-  .games-pl-anchor .go-pl-side .go-pl-play,
-  .games-pl-anchor .go-pl-side .go-pl-rule {
-    display: none;
-  }
-
-  .games-pl-anchor .go-pl--on .go-pl-track {
-    margin: 0;
-    font-size: 14px;
+    margin-top: -5px;
   }
 }
 
+/* Wide screens too: the name on two lines, the first word alone
+   (« Exquisite / Corpse in Verse »), as on phones, and the sentence
+   under it set tight, as on the games' own pages. */
+@media (min-width: 700px) {
+  .ge-name-space {
+    display: none;
+  }
+
+  .ge-name-br {
+    display: inline;
+  }
+
+  .ge-name {
+    margin-bottom: 16px;
+  }
+
+  /* The sentence on two lines, a little larger. */
+  .ge-half-inner--numbered,
+  .ge-half-words {
+    max-width: 400px;
+  }
+
+  .ge-rule {
+    font-size: 19px;
+    line-height: 1.12;
+  }
+
+  /* I and II over the name, as on phones, rather than beside it. */
+  .ge-half-inner--numbered {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .ge-num-drawn {
+    grid-row: auto;
+    zoom: 0.45;
+    margin-bottom: 30px;
+  }
+
+  .ge-num-drawn path {
+    stroke-width: 5;
+  }
+
+  .ge-half-play {
+    grid-column: 1;
+  }
+
+  /* The doodles' line as fine as on phones, where they are shrunk to 65%:
+     about 1.7px rather than 2.6. */
+  .ge-split .ge-frame path {
+    stroke-width: calc(1.7 / var(--ws, 1));
+  }
+
+  /* A doodle's own desktop scale (DOODLES), its line kept as fine. */
+  .ge-split .ge-doodle {
+    scale: var(--ws, 1);
+  }
+}

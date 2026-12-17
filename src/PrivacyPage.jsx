@@ -20,26 +20,26 @@ const UPDATED = ACCOUNTS_OPEN
 // and nothing but comments shows a neighbour to others.
 const ACCOUNTS = {
   fr: [
-    ['Les comptes.', ' Sur le site, vous pouvez devenir voisin. Nous gardons alors votre adresse e-mail, votre mot de passe si vous en choisissez un (chiffré : nous ne le voyons jamais), votre prénom, votre nom, votre pays, si vous voulez recevoir la lettre et dans quelle langue, les deux motifs choisis pour votre compte et leur place, et vos commentaires. Ces données sont conservées chez Supabase, qui héberge nos comptes. Les codes de connexion vous sont envoyés par Brevo, qui voit donc votre adresse. Votre session est gardée dans votre navigateur, pas dans un cookie.'],
+    ['Les comptes.', ' Sur le site, vous pouvez devenir voisin. Nous gardons alors votre adresse e-mail, votre mot de passe si vous en choisissez un (chiffré : nous ne le voyons jamais), votre prénom, votre nom, votre pays, si vous voulez recevoir la lettre et dans quelle langue, les deux motifs choisis pour votre compte et leur place, vos commentaires, et les vers et les phrases que vous ajoutez aux jeux. Ces données sont conservées chez Supabase, qui héberge nos comptes. Les codes de connexion vous sont envoyés par Brevo, qui voit donc votre adresse. Votre session est gardée dans votre navigateur, pas dans un cookie.'],
     AVATARS_OPEN
-      ? ['Ce que les autres voient.', ' Votre prénom, votre pays, votre portrait et ce que vous y faites paraissent parmi les voisins ; vos commentaires paraissent sous les articles avec votre prénom et leur date. Votre nom et votre adresse e-mail ne sont jamais montrés.']
-      : ['Ce que les autres voient.', ' Vos commentaires paraissent sous les articles avec votre prénom et leur date. Votre nom, votre pays et votre adresse e-mail ne sont jamais montrés.'],
+      ? ['Ce que les autres voient.', ' Votre prénom, votre pays, votre portrait et ce que vous y faites paraissent parmi les voisins ; vos commentaires paraissent sous les articles avec votre prénom et leur date, et vos vers et vos phrases dans les jeux avec votre prénom. Votre nom et votre adresse e-mail ne sont jamais montrés.']
+      : ['Ce que les autres voient.', ' Vos commentaires paraissent sous les articles avec votre prénom et leur date, et vos vers et vos phrases dans les jeux avec votre prénom. Votre nom, votre pays et votre adresse e-mail ne sont jamais montrés.'],
     ...(AVATARS_OPEN
       ? [['Votre portrait.', ' Si vous en demandez un, la photo que vous choisissez est gardée à part, visible de vous seul, et envoyée à OpenAI, qui la dessine. OpenAI déclare ne pas se servir des images reçues par son API pour entraîner ses modèles. Le dessin ne paraît que si vous le gardez ; ceux que vous ne gardez pas ne sont montrés nulle part.']]
       : []),
     ['La lettre.', ' Nous vous l’envoyons seulement si vous l’avez demandée, et vous pouvez l’arrêter à tout moment depuis votre compte.'],
-    ['Supprimer votre compte.', ' Depuis votre compte, « Supprimer mon compte » efface aussitôt votre compte, votre profil et vos commentaires. Vous pouvez aussi nous écrire.'],
+    ['Supprimer votre compte.', ' Depuis votre compte, « Supprimer mon compte » efface aussitôt votre compte, votre profil, vos commentaires et ce que vous avez écrit dans les jeux. Vous pouvez aussi nous écrire.'],
   ],
   en: [
-    ['Accounts.', ' On the website, you can become a neighbor. We then keep your e-mail address, your password if you choose one (encrypted: we never see it), your first and last names, your country, whether you want the newsletter and in which language, the two motifs chosen for your account and where they lie, and your comments. These are kept at Supabase, which hosts our accounts. Sign-in codes are sent to you by Brevo, which therefore sees your address. Your session is kept in your browser, not in a cookie.'],
+    ['Accounts.', ' On the website, you can become a neighbor. We then keep your e-mail address, your password if you choose one (encrypted: we never see it), your first and last names, your country, whether you want the newsletter and in which language, the two motifs chosen for your account and where they lie, your comments, and the lines and sentences you add to the games. These are kept at Supabase, which hosts our accounts. Sign-in codes are sent to you by Brevo, which therefore sees your address. Your session is kept in your browser, not in a cookie.'],
     AVATARS_OPEN
-      ? ['What others see.', ' Your first name, your country, your portrait and what you are doing in it appear among the neighbors; your comments appear under the articles with your first name and their date. Your last name and e-mail address are never shown.']
-      : ['What others see.', ' Your comments appear under the articles with your first name and their date. Your last name, your country and your e-mail address are never shown.'],
+      ? ['What others see.', ' Your first name, your country, your portrait and what you are doing in it appear among the neighbors; your comments appear under the articles with your first name and their date, and your lines and sentences in the games with your first name. Your last name and e-mail address are never shown.']
+      : ['What others see.', ' Your comments appear under the articles with your first name and their date, and your lines and sentences in the games with your first name. Your last name, your country and your e-mail address are never shown.'],
     ...(AVATARS_OPEN
       ? [['Your portrait.', ' If you ask for one, the photo you choose is kept apart, visible to you alone, and sent to OpenAI, which draws it. OpenAI states that it does not use images sent through its API to train its models. The drawing appears only if you keep it; the ones you don’t keep are shown nowhere.']]
       : []),
     ['The newsletter.', ' We send it only if you asked for it, and you can stop it at any time from your account.'],
-    ['Deleting your account.', ' From your account, “Delete my account” erases your account, your profile and your comments at once. You can also write to us.'],
+    ['Deleting your account.', ' From your account, “Delete my account” erases your account, your profile, your comments and what you wrote in the games at once. You can also write to us.'],
   ],
 }
 

@@ -19,8 +19,7 @@ import NeighboursOptionsPage from './NeighboursOptionsPage' // TEMPORARY: the ne
 import NeighbourhoodOptionsPage from './NeighbourhoodOptionsPage' // TEMPORARY: the Voisinage page's set-ups
 import NeighbourhoodIdeasPage from './NeighbourhoodIdeasPage' // TEMPORARY: what the Voisinage could hold
 import VillageOptionsPage from './VillageOptionsPage' // TEMPORARY: the neighbours in a village
-import GamesPage, { Playlist } from './GamesPage'
-import { pause as pausePlaylist } from './playlist'
+import GamesPage from './GamesPage'
 import GamePage from './GamePage'
 import Footer from './Footer'
 import Rule from './Rule'
@@ -196,12 +195,6 @@ export default function Layout() {
   }, [])
   const accountLink = useRef(null)
   const { pathname } = useLocation()
-  // The Games page and the games' own, where the playlist is; leaving them
-  // stops it.
-  const gamesPage = GAMES_OPEN && /^\/(fr|en)\/games(\/|$)/.test(pathname)
-  useEffect(() => {
-    if (!gamesPage) pausePlaylist()
-  }, [gamesPage])
   // Latest and the three rubriques: the pages under the phone's Rubriques
   // switch.
   const listPage = [`/${lang}`, `/${lang}/essays-critiques`, `/${lang}/prose-poetry`, `/${lang}/portraits`, `/${lang}/five`].includes(pathname.replace(/\/$/, ''))
@@ -324,15 +317,6 @@ export default function Layout() {
       />
       {ACCOUNTS_OPEN && !DROPDOWN && <AccountDrawer open={accountOpen} onClose={closeAccount} lang={lang} />}
 
-      {/* The playlist, on the Games page and the games' own: outside the
-          pages, so that it stays in its place, and on, from one to the
-          other, rather than going and coming back with each. Level with
-          the Games page's title (GamesPage.css). */}
-      {gamesPage && (
-        <div className="main games-pl-anchor">
-          <Playlist className="go-pl-side" page={pathname} />
-        </div>
-      )}
 
       <Routes>
         <Route index element={<LatestPage key={useLocation().pathname} />} />

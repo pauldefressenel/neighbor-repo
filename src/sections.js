@@ -33,7 +33,7 @@ export const ABOUT_OPEN = false
 // left out of the nav, the footer's Games goes nowhere, and its URL goes to
 // the homepage.
 export const THEME_OPEN = false
-export const GAMES_OPEN = false
+export const GAMES_OPEN = true
 export const FIVE_OPEN = false
 export const ACCOUNTS_OPEN = true
 // AVATARS_OPEN: neighbours' portraits drawn from a selfie (the portrait

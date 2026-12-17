@@ -10,16 +10,11 @@
 }
 
 .pg-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  color: inherit;
-  text-decoration: none;
-  font-family: 'Averia Libre', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  display: inline-block;
+  margin: 0 0 0 -12px;
+  padding: 10px 12px;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .pg-back:hover {
@@ -27,18 +22,19 @@
 }
 
 .pg-back svg {
-  transform: scale(0.7);
+  display: block;
 }
 
 .pg-heading {
   display: flex;
-  align-items: center;
-  gap: 20px;
-  margin: 30px 0 26px;
+  justify-content: center;
+  text-align: center;
+  margin: 8px 0 30px;
 }
 
+/* The name and the sentence under it, centred. */
 .pg-name {
-  margin: 0 0 6px;
+  margin: 0 auto 16px;
   font-family: 'EB Garamond', serif;
   font-weight: 400;
   font-size: 40px;
@@ -49,11 +45,17 @@
   margin: 0;
   font-family: var(--text-font);
   font-size: 20px;
+  line-height: 1;
+  text-wrap: balance;
 }
 
-.pg-line {
-  width: 100%;
-  margin-bottom: 40px;
+/* The week's poem or story's title, over its text. */
+.pg-title {
+  margin: 0 0 18px;
+  font-family: var(--text-font);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 /* The text, each sentence under a highlighter, ragged at both ends and
@@ -70,15 +72,68 @@
   position: relative;
 }
 
-/* The verse game: a verse a line, with room between them for the name
-   that comes up over one. */
+/* The verse game, set as a poem: a verse a line, close together, a verse
+   too long for the line going on below, indented; and a stanza every four
+   verses, whoever wrote them. */
 .pg-verse {
   hyphens: manual;
+  line-height: 1.5;
 }
 
 .pg-verse .pg-line-of {
   display: block;
-  margin-bottom: 0.45em;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  /* A verse that goes on below is cut in two halves of a length. */
+  text-wrap: balance;
+}
+
+.pg-verse .pg-ask {
+  text-wrap: balance;
+}
+
+.pg-verse .pg-line-of:nth-child(4n) {
+  margin-bottom: 1.1em;
+}
+
+/* On phones a verse takes two lines, so a stanza is eight: more room
+   between them. */
+@media (max-width: 749.98px) {
+  .pg-verse .pg-line-of:nth-child(4n) {
+    margin-bottom: 1.8em;
+  }
+
+  /* The game's name in two lines, the first word alone: « Cadavre /
+     Exquis en Prose » (GamePage.jsx). */
+  .pg-name {
+    line-height: 0.95;
+  }
+
+  .pg-name-rest {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+/* Desktop: the sentence closer to the name. */
+@media (min-width: 750px) {
+  .pg-name {
+    margin-bottom: 8px;
+  }
+}
+
+/* Under the heading, one of the page title's asterisks (Averia Serif
+   Libre), centred. (A drawn line came first, then the Manifesto's
+   asterism.) */
+.pg-asterism {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 0 34px;
+  font-family: 'Averia Serif Libre', serif;
+  font-size: 22px;
+  line-height: 12px;
+  color: var(--ink);
 }
 
 /* The highlighter itself, inside the sentence, so that it can fade while
@@ -128,6 +183,9 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
+  /* Not the verse's hanging indent, which pushed its first word out of
+     the band. */
+  text-indent: 0;
   opacity: 0;
   transform: translateY(4px) rotate(-2deg);
   pointer-events: none;
@@ -146,20 +204,84 @@
 
 .pg-you-field {
   outline: none;
+  caret-color: var(--ink);
 }
 
-.pg-you-field:empty::before {
-  content: attr(data-placeholder);
+/* Empty, it still has room for the caret; once typed in, it runs on
+   inline, its highlight following the lines. */
+.pg-you-field:empty {
+  display: inline-block;
+  min-width: 2px;
+  /* Not the verse's hanging indent, which put the caret out to the left. */
+  text-indent: 0;
+}
+
+/* What to write, in grey after the caret until one types. */
+.pg-you-hint {
   color: color-mix(in srgb, var(--ink) 45%, transparent);
+  pointer-events: none;
 }
 
 /* Adding one's own. */
 .pg-add {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
   margin-top: 44px;
+}
+
+/* Once today's line is in: a word, and a way to take it back. */
+.pg-done {
+  margin: 0;
+  font-family: var(--text-font);
+  font-size: 16px;
+}
+
+.pg-remove,
+.pg-weeks button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: color-mix(in srgb, var(--ink) 55%, transparent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pg-remove:hover,
+.pg-weeks button:hover {
+  color: var(--red);
+}
+
+.pg-error {
+  flex-basis: 100%;
+  margin: -8px 0 0;
+  font-family: var(--text-font);
+  font-size: 15px;
+  color: var(--red);
+}
+
+/* The weeks before (and after, from a past one). */
+.pg-weeks {
+  flex-basis: 100%;
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pg-weeks button {
+  text-decoration: none;
+}
+
+.pg-weeks .pg-later {
+  margin-left: auto;
 }
 
 .pg-send {
@@ -182,15 +304,6 @@
   color: var(--red);
 }
 
-.pg-meta {
-  margin: 0;
-  font-family: 'Averia Libre', sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 50%, transparent);
-}
-
 .pg-send-arrow {
   display: flex;
   transform: scaleX(-1) scale(0.8);
@@ -205,6 +318,7 @@
   color: color-mix(in srgb, var(--ink) 55%, transparent);
   cursor: pointer;
   text-align: left;
+  outline-offset: 3px;
 }
 
 .pg-ask:hover {
@@ -213,6 +327,17 @@
 
 .pg-send:disabled {
   visibility: hidden;
+}
+
+/* Nothing written yet: the button waits, unseen, its room kept. */
+.pg-send {
+  transition: opacity 0.25s ease, translate 0.25s ease;
+}
+
+.pg-send--waiting {
+  opacity: 0;
+  translate: 0 4px;
+  pointer-events: none;
 }
 
 /* The page building up as it opens: the way back, the heading, the line
@@ -225,15 +350,6 @@
   }
 }
 
-@keyframes pg-draw {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
 .pg-back {
   animation: pg-rise 0.6s var(--ease-spring) 0.15s backwards;
 }
@@ -242,13 +358,18 @@
   animation: pg-rise var(--appear-title-duration) var(--appear-title-easing) 0.25s backwards;
 }
 
-.pg-line {
-  animation: pg-draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.35s backwards;
+.pg-asterism {
+  animation: pg-rise 0.6s var(--ease-spring) 0.4s backwards;
+}
+
+/* The week's title rises after the asterisk, then the text under it. */
+.pg-title {
+  animation: pg-rise 0.7s var(--ease-spring) 0.55s backwards;
 }
 
 .pg-line-of,
 .pg-add {
-  animation: pg-rise 0.7s var(--ease-spring) calc(0.55s + var(--i, 0) * 0.12s) backwards;
+  animation: pg-rise 0.7s var(--ease-spring) calc(0.7s + var(--i, 0) * 0.12s) backwards;
 }
 
 /* A sentence runs on from the last, so it fades in where it stands. */
@@ -265,9 +386,55 @@
 @media (prefers-reduced-motion: reduce) {
   .pg-back,
   .pg-heading,
-  .pg-line,
+  .pg-asterism,
+  .pg-title,
   .pg-line-of,
   .pg-add {
     animation: none;
   }
+}
+
+/* The game's drawing after its name, the size of a capital and a half,
+   rising with the heading. Its anchor takes no width, the drawing
+   hanging out of it, so the name is centred on its words alone. */
+.pg-doodle {
+  position: relative;
+  display: inline-block;
+  width: 0;
+  height: 36px;
+  vertical-align: 0.15em;
+}
+
+.pg-doodle .ge-doodles {
+  inset: 0 auto 0 0.2em;
+  width: 36px;
+}
+
+/* Right of the name: after its first word on phones, where that word stands
+   alone, after the whole name wider (GamePage.jsx). */
+.pg-doodle--phone {
+  display: none;
+}
+
+/* Left of the word, hanging the other way. */
+.pg-doodle--left .ge-doodles {
+  inset: 0 0.5em 0 auto;
+}
+
+@media (max-width: 749.98px) {
+  .pg-doodle--phone {
+    display: inline-block;
+  }
+
+  .pg-doodle--wide {
+    display: none;
+  }
+}
+
+.pg-doodle .ge-doodle {
+  /* No pop of its own: it rises with the name it stands by. */
+  animation: none;
+  /* Drawn at 55px and shrunk to 36, as the phone's Games page shrinks its
+     own (PHONE_PLACES), so the line is as fine as theirs. */
+  scale: 0.65;
 }
