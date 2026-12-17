@@ -370,9 +370,17 @@ export default function AccountPanel({ open, onClose, lang, anchor }) {
   useEffect(() => {
     if (!open) return
     const onKey = (e) => e.key === 'Escape' && onClose()
+    // The tap that closes it does only that: the click it would end in,
+    // on a link or a button under it, is swallowed.
     const onDown = (e) => {
       if (ref.current?.contains(e.target) || anchor?.current?.contains(e.target)) return
       onClose()
+      const swallow = (ev) => {
+        ev.preventDefault()
+        ev.stopPropagation()
+      }
+      document.addEventListener('click', swallow, true)
+      document.addEventListener('pointerup', () => setTimeout(() => document.removeEventListener('click', swallow, true), 0), { capture: true, once: true })
     }
     document.addEventListener('keydown', onKey)
     document.addEventListener('pointerdown', onDown)

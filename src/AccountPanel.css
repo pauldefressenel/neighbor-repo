@@ -619,9 +619,19 @@
 }
 
 @media (max-width: 749.98px) {
+  /* The page whitens slowly as the sheet rises, and clears as it goes. */
   .account-panel {
     border-radius: 0;
     box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--paper) 75%, transparent);
+    animation:
+      acct-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both,
+      acct-veil-in 0.45s ease-out both;
+  }
+
+  .account-panel--closing {
+    animation:
+      acct-down 0.22s cubic-bezier(0.4, 0, 1, 1) both,
+      acct-veil-out 0.22s ease-out both;
   }
 
   .account-panel::before {
@@ -720,5 +730,17 @@
 
   .account-panel-invite {
     font-size: 15px;
+  }
+}
+
+@keyframes acct-veil-in {
+  from {
+    box-shadow: 0 0 0 100vmax transparent;
+  }
+}
+
+@keyframes acct-veil-out {
+  to {
+    box-shadow: 0 0 0 100vmax transparent;
   }
 }
