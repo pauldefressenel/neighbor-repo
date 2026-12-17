@@ -593,3 +593,30 @@
 .ah-motifs .ge-frame path {
   stroke-width: 1.8;
 }
+
+/* ── Phones ──────────────────────────────────────────────────────────────── */
+
+/* In the sheet risen from the screen's foot (A on
+   /:lang/signed-in-phone-options): the panel's width, no motifs (the menu
+   under it has its own drawings), and the chevrons always there, with no
+   pointer to bring them in. */
+@media (max-width: 749.98px) {
+  .account-panel .account-panel-form.ah-home,
+  .account-panel .account-panel-form.ah-profile {
+    width: auto;
+  }
+
+  .ah-motifs {
+    display: none;
+  }
+
+  .ah-arrow {
+    opacity: 1;
+    transform: translate(4px, -50%) rotate(180deg) scale(0.55);
+  }
+
+  .ah-pointto,
+  .ah-pointhead {
+    display: none;
+  }
+}

@@ -1,0 +1,254 @@
+/* TEMPORARY: /:lang/signed-in-phone-options. */
+
+.sip-page {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 60px 40px;
+  padding: 150px 20px 120px;
+}
+
+.sip-letter {
+  margin: 0 0 20px;
+  font-family: 'NeighborFont', serif;
+  font-size: 40px;
+  line-height: 1;
+  color: var(--red);
+}
+
+/* A phone's screen. */
+.sip-phone {
+  position: relative;
+  width: 375px;
+  height: 760px;
+  overflow: hidden;
+  background: var(--paper);
+  outline: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+.sip-under {
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.sip-head {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--ink);
+}
+
+.sip-mark {
+  font-family: 'NeighborFont', serif;
+  font-size: 24px;
+}
+
+.sip-menu {
+  margin: 60px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-family: 'Averia Libre', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sip-menu li {
+  margin: 0 0 26px;
+}
+
+/* The sheet, risen from the foot, its top edge a drawn line. */
+.sip-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 90%;
+  overflow-y: auto;
+  padding: 40px 28px 30px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sip-sheet::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background-color: var(--ink);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.sip-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.sip-sheet .account-panel-form.ah-home,
+.sip-sheet .account-panel-form.ah-profile {
+  width: auto;
+}
+
+/* No pointer on a phone: the chevrons stay. */
+.sip-sheet .ah-arrow {
+  opacity: 1;
+  transform: translate(4px, -50%) rotate(180deg) scale(0.55);
+}
+
+/* No arrow to the motifs either, which needs a pointer. */
+.sip-sheet .ah-pointto {
+  display: none;
+}
+
+/* B, D: the name's asterisk, the lines a size up. */
+.sip-mark .ah-name::after,
+.sip-stack .ah-name::after {
+  content: '*';
+  display: block;
+  margin-top: 8px;
+  font-family: 'Averia Serif Libre', serif;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.sip-mark .ah-top .ah-name::after,
+.sip-stack .ah-top .ah-name::after {
+  content: none;
+}
+
+.sip-mark .ah-item .section-link,
+.sip-stack .ah-item .section-link,
+.sip-full .ah-item .section-link {
+  font-size: 16px;
+}
+
+.sip-mark .ah-sub,
+.sip-stack .ah-sub,
+.sip-full .ah-sub {
+  font-size: 16px;
+}
+
+/* C: the whole screen under the header. */
+.sip-full.sip-sheet {
+  top: 60px;
+  max-height: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sip-full .ah-name {
+  font-size: 38px;
+}
+
+.sip-full .ah-first {
+  margin-top: 28px;
+}
+
+.sip-full .ah-next {
+  margin-top: 30px;
+}
+
+.sip-full .ah-next ~ .ah-item {
+  margin: 22px 0;
+}
+
+.sip-full .ah-foot {
+  margin-top: 34px;
+}
+
+/* D: « Mon profil » comes up as a sheet over the first. */
+.sip-stack .ah-coming:has(.ah-profile) {
+  animation: sip-sheet-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.sip-stack .ah-coming .ah-profile > *,
+.sip-stack .ah-coming .ah-profile .ah-list > * {
+  animation: none;
+}
+
+@keyframes sip-sheet-up {
+  from {
+    translate: 0 100%;
+  }
+}
+
+/* E: on the left, each line over a drawn rule, its chevron at the right. */
+.sip-rows .ah-home {
+  align-items: stretch;
+}
+
+.sip-rows .ah-home > .ah-name {
+  text-align: left;
+}
+
+.sip-rows .ah-first {
+  margin-top: 18px;
+}
+
+.sip-rows .ah-next {
+  margin-top: 0;
+}
+
+.sip-rows .ah-item,
+.sip-rows .ah-next ~ .ah-item {
+  position: relative;
+  align-items: flex-start;
+  margin: 0;
+  padding: 14px 0 16px;
+  text-align: left;
+}
+
+.sip-rows .ah-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background-color: color-mix(in srgb, var(--ink) 45%, transparent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.sip-rows .ah-item .section-link {
+  font-size: 15px;
+}
+
+.sip-rows .ah-sub {
+  font-size: 15px;
+}
+
+.sip-rows .ah-go {
+  position: static;
+}
+
+.sip-rows .ah-arrow {
+  left: auto;
+  right: 0;
+  transform: translate(0, -50%) rotate(180deg) scale(0.65);
+}
+
+.sip-rows .ah-foot {
+  align-items: flex-start;
+}
+
+/* No motifs on phones: the menu under the sheet has its own drawings. */
+.sip-sheet .ah-motifs {
+  display: none;
+}

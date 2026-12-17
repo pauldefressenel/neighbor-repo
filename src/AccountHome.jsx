@@ -9,7 +9,7 @@ import { client } from './sanity/client'
 import { supabase } from './supabase'
 import './AccountHome.css'
 
-// The account panel signed in, on wide screens (chosen as A on the
+// The account panel signed in (chosen as A on the
 // comparison page /:lang/signed-in-options, 2026-12-17). Two views in one
 // bubble:
 // - Home: the first name, then « Mon profil », the games, reading and
@@ -27,7 +27,7 @@ import './AccountHome.css'
 //   pointer and draws an arrow to them).
 // From one to the other, the view going fades at once and the new one's
 // lines rise one after the other while the bubble's height eases.
-// Phones keep AccountPanel.jsx's Menu until their own version is settled.
+// Phones show it in their sheet, without the motifs (AccountHome.css).
 
 // The next of the five after `shape`, skipping `other`.
 const nextMotif = (shape, other) => {
@@ -229,7 +229,7 @@ function Home({ w, lang, onProfile, onClose }) {
       </div>
       <div className="ah-next" />
       <Line sub={w.exquisite} go={GAMES_OPEN ? `/${lang}/games` : null} onClose={onClose}>{w.games}</Line>
-      <Line sub={count == null ? '\u00a0' : w.comments(count)} go={latest ?? `/${lang}`} onClose={onClose}>{w.readComment}</Line>
+      <Line sub={w.comments(count ?? 0)} go={latest ?? `/${lang}`} onClose={onClose}>{w.readComment}</Line>
       <div className="ah-item">
         <span className="section-link">{w.letterShort}</span>
         <p className="ah-sub">

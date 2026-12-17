@@ -21,6 +21,7 @@ import CountOptionsPage from './CountOptionsPage' // TEMPORARY: where an article
 import NewsletterOptionsPage from './NewsletterOptionsPage' // TEMPORARY: the newsletter box ticked
 import ProfileOptionsPage from './ProfileOptionsPage' // TEMPORARY: a signed-in neighbour's account
 import SignedInOptionsPage from './SignedInOptionsPage' // TEMPORARY: the panel signed in, wide screens
+import SignedInPhoneOptionsPage from './SignedInPhoneOptionsPage' // TEMPORARY: the panel signed in, phones
 import NeighboursOptionsPage from './NeighboursOptionsPage' // TEMPORARY: the neighbours together
 import NeighbourhoodOptionsPage from './NeighbourhoodOptionsPage' // TEMPORARY: the Voisinage page's set-ups
 import NeighbourhoodIdeasPage from './NeighbourhoodIdeasPage' // TEMPORARY: what the Voisinage could hold
@@ -360,6 +361,7 @@ export default function Layout() {
         <Route path="newsletter-options" element={<NewsletterOptionsPage />} />
         <Route path="profile-options" element={<ProfileOptionsPage />} />
         <Route path="signed-in-options" element={<SignedInOptionsPage />} />
+        <Route path="signed-in-phone-options" element={<SignedInPhoneOptionsPage />} />
         <Route path="neighbours-options" element={<NeighboursOptionsPage />} />
         <Route path="neighborhood-options" element={<NeighbourhoodOptionsPage />} />
         <Route path="neighborhood-ideas" element={<NeighbourhoodIdeasPage />} />
