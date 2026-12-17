@@ -13,15 +13,8 @@ import NeighboursPage from './NeighboursPage'
 import FivePage from './FivePage'
 import FivePainterPage from './FivePainterPage'
 import NavOptionsPage from './NavOptionsPage' // TEMPORARY: the nav comparison
-import AccountOptionsPage from './AccountOptionsPage' // TEMPORARY: the account comparison
-import AccountIconsPage from './AccountIconsPage' // TEMPORARY: the account icon proposals
-import PanelOptionsPage from './PanelOptionsPage' // TEMPORARY: the account panel's outline and height
 import CommentOptionsPage from './CommentOptionsPage' // TEMPORARY: designs for the comments
 import CountOptionsPage from './CountOptionsPage' // TEMPORARY: where an article shows its comment count
-import NewsletterOptionsPage from './NewsletterOptionsPage' // TEMPORARY: the newsletter box ticked
-import ProfileOptionsPage from './ProfileOptionsPage' // TEMPORARY: a signed-in neighbour's account
-import SignedInOptionsPage from './SignedInOptionsPage' // TEMPORARY: the panel signed in, wide screens
-import SignedInPhoneOptionsPage from './SignedInPhoneOptionsPage' // TEMPORARY: the panel signed in, phones
 import NeighboursOptionsPage from './NeighboursOptionsPage' // TEMPORARY: the neighbours together
 import NeighbourhoodOptionsPage from './NeighbourhoodOptionsPage' // TEMPORARY: the Voisinage page's set-ups
 import NeighbourhoodIdeasPage from './NeighbourhoodIdeasPage' // TEMPORARY: what the Voisinage could hold
@@ -348,20 +341,10 @@ export default function Layout() {
         <Route path="privacy" element={<PrivacyPage />} />
         {/* TEMPORARY: the comparison of desktop navigations. */}
         <Route path="nav-options" element={<NavOptionsPage />} />
-        {/* TEMPORARY: the comparison of account designs. */}
-        <Route path="account-options" element={<AccountOptionsPage />} />
-        {/* TEMPORARY: the account icon proposals. */}
-        <Route path="account-icons" element={<AccountIconsPage />} />
-        {/* TEMPORARY: the account panel's outline and height. */}
-        <Route path="panel-options" element={<PanelOptionsPage />} />
         {/* TEMPORARY: designs for the comments. */}
         <Route path="comment-options" element={<CommentOptionsPage />} />
         {/* TEMPORARY: where an article shows its comment count. */}
         <Route path="count-options" element={<CountOptionsPage />} />
-        <Route path="newsletter-options" element={<NewsletterOptionsPage />} />
-        <Route path="profile-options" element={<ProfileOptionsPage />} />
-        <Route path="signed-in-options" element={<SignedInOptionsPage />} />
-        <Route path="signed-in-phone-options" element={<SignedInPhoneOptionsPage />} />
         <Route path="neighbours-options" element={<NeighboursOptionsPage />} />
         <Route path="neighborhood-options" element={<NeighbourhoodOptionsPage />} />
         <Route path="neighborhood-ideas" element={<NeighbourhoodIdeasPage />} />

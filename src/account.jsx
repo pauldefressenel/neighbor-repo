@@ -15,9 +15,7 @@ const SITE = 'https://www.theneighborr.com'
 // gives their first name and answers the newsletter question. Then they may
 // make their portrait from a selfie (drawAvatar, keepAvatar). Provided in App.jsx, above the language, so switching language keeps
 // it. Shown in AccountDrawer.jsx.
-// Exported for the comparison page's stand-in neighbour (TEMPORARY).
-// eslint-disable-next-line react-refresh/only-export-components
-export const AccountContext = createContext(null)
+const AccountContext = createContext(null)
 
 // What the panel shows of the neighbour's own profile.
 const PROFILE = 'first_name, last_name, location, activity, avatar_path, newsletter, created_at'
