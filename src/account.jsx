@@ -15,7 +15,9 @@ const SITE = 'https://www.theneighborr.com'
 // gives their first name and answers the newsletter question. Then they may
 // make their portrait from a selfie (drawAvatar, keepAvatar). Provided in App.jsx, above the language, so switching language keeps
 // it. Shown in AccountDrawer.jsx.
-const AccountContext = createContext(null)
+// Exported for the comparison page's stand-in neighbour (TEMPORARY).
+// eslint-disable-next-line react-refresh/only-export-components
+export const AccountContext = createContext(null)
 
 // What the panel shows of the neighbour's own profile.
 const PROFILE = 'first_name, last_name, location, activity, avatar_path, newsletter, created_at'
@@ -24,8 +26,30 @@ const PROFILE = 'first_name, last_name, location, activity, avatar_path, newslet
 // works at about 1024px anyway).
 const SELFIE_SIZE = 1280
 
+// The motifs: two of the phone menu's doodles that lie in a neighbour's
+// account panel (AccountHome.jsx), which they pick among five and may move
+// about. Kept in the user's metadata (`motifs`: the two shapes and where
+// each lies, in % of the panel), as a matter of looks alone.
+// eslint-disable-next-line react-refresh/only-export-components
+export const MOTIFS = ['sun', 'snail', 'lamp', 'leaf', 'flower']
+const MOTIFS_START = { shapes: ['sun', 'leaf'], spots: [[17, 30], [84, 30]] }
+const spotOk = (s) => Array.isArray(s) && s.length === 2 && s.every((v) => typeof v === 'number' && v >= 0 && v <= 100)
+const readMotifs = (m) =>
+  m &&
+  Array.isArray(m.shapes) &&
+  m.shapes.length === 2 &&
+  m.shapes.every((s) => MOTIFS.includes(s)) &&
+  m.shapes[0] !== m.shapes[1] &&
+  Array.isArray(m.spots) &&
+  m.spots.length === 2 &&
+  m.spots.every(spotOk)
+    ? m
+    : MOTIFS_START
+
 export function AccountProvider({ children }) {
   const [user, setUser] = useState(null)
+  // The motifs as just changed, shown at once while Supabase keeps them.
+  const [motifs, setMotifsNow] = useState({ id: null, value: null })
   // Whether the saved session has been read yet, so the header doesn't say
   // "Sign in" for an instant to someone signed in.
   const [ready, setReady] = useState(!ACCOUNTS_OPEN)
@@ -86,6 +110,7 @@ export function AccountProvider({ children }) {
             // their first name yet.
             needsProfile: profile === null,
             hasPassword: Boolean(user.user_metadata?.has_password),
+            motifs: motifs.id === user.id && motifs.value ? motifs.value : readMotifs(user.user_metadata?.motifs),
           }
         : null,
       // Each returns null when it worked, else the message to show. The
@@ -208,6 +233,11 @@ export function AccountProvider({ children }) {
         setProfile((p) => ({ ...p, newsletter }))
         await supabase.from('profiles').update({ newsletter }).eq('id', user.id)
       },
+      setMotifs: (value) => {
+        if (!user) return
+        setMotifsNow({ id: user.id, value })
+        supabase.auth.updateUser({ data: { motifs: value } })
+      },
       setLetterLang: (letterLang) => supabase.auth.updateUser({ data: { letter_lang: letterLang } }),
       signOut: () => supabase.auth.signOut(),
       // Deletes the account and everything that hangs off it (the profile
@@ -221,7 +251,7 @@ export function AccountProvider({ children }) {
         return null
       },
     }),
-    [ready, user, profile],
+    [ready, user, profile, motifs],
   )
 
   return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>

@@ -5,6 +5,7 @@ import accountIcon from './accountIcons'
 import DrawnFrame from './DrawnFrame'
 import Arrow from './Arrow'
 import Rule from './Rule'
+import AccountHome from './AccountHome'
 import { countries } from './countries'
 import { avatarUrl } from './supabase'
 import { AVATARS_OPEN } from './sections'
@@ -92,6 +93,17 @@ const COPY = {
     noPhoto: 'Choisissez d’abord une photo.',
     remove: 'Supprimer mon compte',
     confirmRemove: 'Supprimer votre compte ? Votre profil et vos commentaires seront effacés, et vous ne recevrez plus la lettre. Cela ne peut pas être annulé.',
+    // Signed in, on wide screens (AccountHome.jsx).
+    editLower: 'modifier',
+    games: 'Les jeux',
+    exquisite: 'cadavre exquis',
+    readComment: 'Lire et commenter',
+    comments: (n) => `${n} commentaire${n > 1 ? 's' : ''}`,
+    letterShort: 'La newsletter',
+    or: 'ou',
+    emailLabel: 'E-mail',
+    motifs: 'Motifs',
+    clickOn: 'Cliquer dessus',
   },
   en: {
     signIn: 'Sign in',
@@ -165,6 +177,16 @@ const COPY = {
     noPhoto: 'Choose a photo first.',
     remove: 'Delete my account',
     confirmRemove: 'Delete your account? Your profile and comments will be erased, and you will no longer get the newsletter. This cannot be undone.',
+    editLower: 'edit',
+    games: 'The games',
+    exquisite: 'exquisite corpse',
+    readComment: 'Read and comment',
+    comments: (n) => `${n} comment${n === 1 ? '' : 's'}`,
+    letterShort: 'The newsletter',
+    or: 'or',
+    emailLabel: 'E-mail',
+    motifs: 'Motifs',
+    clickOn: 'Click on them',
   },
 }
 
@@ -389,8 +411,10 @@ export default function AccountPanel({ open, onClose, lang, anchor }) {
         <Profile w={w} lang={lang} onSaved={() => AVATARS_OPEN && setPortrait(true)} />
       ) : AVATARS_OPEN && portrait ? (
         <Portrait w={w} lang={lang} onDone={() => setPortrait(false)} />
-      ) : (
+      ) : phone ? (
         <Menu w={w} lang={lang} onPortrait={() => setPortrait(true)} />
+      ) : (
+        <AccountHome w={w} lang={lang} onClose={onClose} />
       )}
     </div>
   )

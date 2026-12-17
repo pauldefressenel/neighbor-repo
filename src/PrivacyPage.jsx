@@ -20,7 +20,7 @@ const UPDATED = ACCOUNTS_OPEN
 // and nothing but comments shows a neighbour to others.
 const ACCOUNTS = {
   fr: [
-    ['Les comptes.', ' Sur le site, vous pouvez devenir voisin. Nous gardons alors votre adresse e-mail, votre mot de passe si vous en choisissez un (chiffré : nous ne le voyons jamais), votre prénom, votre nom, votre pays, si vous voulez recevoir la lettre et dans quelle langue, et vos commentaires. Ces données sont conservées chez Supabase, qui héberge nos comptes. Les codes de connexion vous sont envoyés par Brevo, qui voit donc votre adresse. Votre session est gardée dans votre navigateur, pas dans un cookie.'],
+    ['Les comptes.', ' Sur le site, vous pouvez devenir voisin. Nous gardons alors votre adresse e-mail, votre mot de passe si vous en choisissez un (chiffré : nous ne le voyons jamais), votre prénom, votre nom, votre pays, si vous voulez recevoir la lettre et dans quelle langue, les deux motifs choisis pour votre compte et leur place, et vos commentaires. Ces données sont conservées chez Supabase, qui héberge nos comptes. Les codes de connexion vous sont envoyés par Brevo, qui voit donc votre adresse. Votre session est gardée dans votre navigateur, pas dans un cookie.'],
     AVATARS_OPEN
       ? ['Ce que les autres voient.', ' Votre prénom, votre pays, votre portrait et ce que vous y faites paraissent parmi les voisins ; vos commentaires paraissent sous les articles avec votre prénom et leur date. Votre nom et votre adresse e-mail ne sont jamais montrés.']
       : ['Ce que les autres voient.', ' Vos commentaires paraissent sous les articles avec votre prénom et leur date. Votre nom, votre pays et votre adresse e-mail ne sont jamais montrés.'],
@@ -31,7 +31,7 @@ const ACCOUNTS = {
     ['Supprimer votre compte.', ' Depuis votre compte, « Supprimer mon compte » efface aussitôt votre compte, votre profil et vos commentaires. Vous pouvez aussi nous écrire.'],
   ],
   en: [
-    ['Accounts.', ' On the website, you can become a neighbor. We then keep your e-mail address, your password if you choose one (encrypted: we never see it), your first and last names, your country, whether you want the newsletter and in which language, and your comments. These are kept at Supabase, which hosts our accounts. Sign-in codes are sent to you by Brevo, which therefore sees your address. Your session is kept in your browser, not in a cookie.'],
+    ['Accounts.', ' On the website, you can become a neighbor. We then keep your e-mail address, your password if you choose one (encrypted: we never see it), your first and last names, your country, whether you want the newsletter and in which language, the two motifs chosen for your account and where they lie, and your comments. These are kept at Supabase, which hosts our accounts. Sign-in codes are sent to you by Brevo, which therefore sees your address. Your session is kept in your browser, not in a cookie.'],
     AVATARS_OPEN
       ? ['What others see.', ' Your first name, your country, your portrait and what you are doing in it appear among the neighbors; your comments appear under the articles with your first name and their date. Your last name and e-mail address are never shown.']
       : ['What others see.', ' Your comments appear under the articles with your first name and their date. Your last name, your country and your e-mail address are never shown.'],

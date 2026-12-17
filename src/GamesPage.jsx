@@ -250,6 +250,15 @@ export function MenuDoodles() {
   return <Doodles set={MENU_DOODLES} offset={40} />
 }
 
+// Some of the menu's doodles, placed anew, as [shape, left %, top %, size
+// px, turn °]; each keeps the menu's colour: the account panel's motifs
+// (AccountHome.jsx).
+export function SomeMenuDoodles({ places }) {
+  const all = [...MENU_DOODLES, ...DOODLES.flat()]
+  const set = places.map(([shape, ...rest]) => [shape, ...rest, all.find((d) => d[0] === shape)?.[5]])
+  return <Doodles set={set} offset={60} />
+}
+
 // A game's half: a link to its page once it has one.
 function Half({ to, children }) {
   return to ? (
