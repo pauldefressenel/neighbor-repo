@@ -745,6 +745,14 @@
     color: var(--ink);
   }
 
+  /* A wrong address or password: right under the button, centred, the
+     links after it. */
+  .account-panel .account-error {
+    margin: -4px 0 14px;
+    text-align: center;
+    font-size: 15px;
+  }
+
   .account-panel-small {
     margin: 0 0 8px;
     font-size: 15px;
