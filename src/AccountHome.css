@@ -606,11 +606,6 @@
     width: auto;
   }
 
-  .ah-motifs,
-  .ah-motifs-row {
-    display: none;
-  }
-
   .ah-arrow {
     opacity: 1;
     transform: translate(4px, -50%) rotate(180deg) scale(0.55);
@@ -620,4 +615,11 @@
   .ah-pointhead {
     display: none;
   }
+}
+
+/* The motifs are hidden at every width since 2026-12-17 (on desktop too);
+   their code stays. */
+.ah-motifs,
+.ah-motifs-row {
+  display: none;
 }
