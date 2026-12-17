@@ -55,7 +55,6 @@ const WORDS = {
       remove: 'Retirer ma phrase',
     },
     profile: 'Terminez votre profil pour jouer',
-    signInShort: 'Se connecter',
     you: 'Vous',
     failed: 'Cela n’a pas marché. Réessayez dans un instant.',
     earlier: 'Semaine précédente',
@@ -84,7 +83,6 @@ const WORDS = {
       remove: 'Take back my sentence',
     },
     profile: 'Finish your profile to play',
-    signInShort: 'Sign in',
     you: 'You',
     failed: 'That didn’t work. Try again in a moment.',
     earlier: 'Previous week',
@@ -369,17 +367,18 @@ export default function GamePage({ game }) {
       </p>
       {lines && (
         <div className="pg-add" style={{ '--i': shown.length + 1 }}>
-          {!past && !mineToday && (
+          {!past && !mineToday && canWrite && (
             // Signed in, « Ajouter mon vers » shows only once something is
-            // written in the field.
+            // written in the field. Signed out, no button: the line at the
+            // end of the text already asks them to sign in.
             <button
               type="button"
-              className={canWrite && !typed ? 'pg-send pg-send--waiting' : 'pg-send'}
+              className={!typed ? 'pg-send pg-send--waiting' : 'pg-send'}
               onClick={send}
               disabled={!account.ready || busy}
-              tabIndex={canWrite && !typed ? -1 : undefined}
+              tabIndex={!typed ? -1 : undefined}
             >
-              {canWrite ? g.add : t.signInShort}
+              {g.add}
               <span className="pg-send-arrow">
                 <Arrow />
               </span>

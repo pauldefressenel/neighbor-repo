@@ -74,26 +74,6 @@
   margin: 0 auto 10px;
 }
 
-.go-letter {
-  font-family: 'NeighborFont', serif;
-  font-size: 40px;
-  color: var(--red);
-}
-
-.go-note {
-  font-family: 'Averia Libre', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.go-intro {
-  margin: 0 auto;
-  text-align: center;
-  font-family: var(--text-font);
-  font-size: 19px;
-}
-
 /* What the four share. */
 .ge-two {
   display: grid;
@@ -466,221 +446,13 @@
   }
 }
 
-/* The note: still while off, boiling while the playlist plays. */
-.go-note-icon {
-  position: relative;
-  display: inline-block;
-  flex: none;
-}
-
-.go-note-icon:not(.go-note-icon--on) .ge-frame {
-  animation: none;
-}
-
-.go-note-icon:not(.go-note-icon--on) .ge-frame:first-child {
-  opacity: 1;
-}
-
-/* The playlist as a small link: its note, then its words. */
-.go-pl {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0;
-  border: none;
-  background: none;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-}
-
 /* Playing, its words stay in ink (they turned red). */
 
-/* Under the pointer only their words turn red, not the symbol or the
-   line under them. */
-.go-pl > span:not(.go-note-icon) {
-  transition: color 0.2s ease;
-}
-
-@media (hover: hover) {
-  .go-pl:hover > span:not(.go-note-icon) {
-    color: var(--red);
-  }
-
-  /* And the symbol alone rises as in the hop when the page changes, but
-     stops at the top while the pointer stays, and comes down when it
-     leaves (the words and the line rose after it, at first). */
-  .go-pl:hover .go-note-icon {
-    translate: 0 -5px;
-    rotate: -12deg;
-  }
-}
-
-.go-pl .go-note-icon,
-.go-pl > span:not(.go-note-icon),
-.go-pl .go-pl-rule {
-  transition: translate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
-}
-
-/* The small type they share: the nav's capitals, faint. */
-.go-small {
-  font-family: 'Averia Libre', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink) 65%, transparent);
-}
-
-.go-signin-link {
-  padding: 0;
-  border: none;
-  background: none;
-  font: inherit;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .go-signin-link:hover {
-    color: var(--red);
-  }
-}
-
-/* In the small lines, the playlist's link is set like its neighbours. */
-.go-small .go-pl {
-  font-family: 'Averia Libre', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* A: one faint line at the foot, the playlist left, the accounts right. */
-.go-foot {
-  position: absolute;
-  left: 50px;
-  right: 50px;
-  bottom: 28px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* B: the note alone in the top right corner. */
-.go-pl-corner {
-  position: absolute;
-  top: 26px;
-  right: 50px;
-}
-
-/* C: the asterisk after the title, a footnote at the foot, the playlist
-   a small link at the top left. */
-.go-star {
-  font-family: 'Averia Serif Libre', serif;
-  color: var(--red);
-}
-
-.page-title .go-star {
-  font-size: 0.45em;
-  vertical-align: super;
-  margin-left: 2px;
-}
-
-.go-footnote {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 28px;
-  margin: 0;
-  text-align: center;
-  font-family: var(--text-font);
-  font-size: 14px;
-  font-style: italic;
-  color: color-mix(in srgb, var(--ink) 75%, transparent);
-}
-
-.go-footnote .go-star {
-  font-style: normal;
-}
-
-/* The title's row; « Connectez-vous pour jouer » at its left, its middle
-   level with the title's (the playlist stood at its right until
-   2026-12-17). */
+/* The title's row. (« Connectez-vous pour jouer » stood at its left, and
+   the playlist at its right, until 2026-12-17.) */
 .go-title-row {
   position: relative;
   margin-top: -10px;
-}
-
-.go-pl-side {
-  align-items: center;
-  gap: 10px;
-  text-align: left;
-  line-height: 1.2;
-  position: absolute;
-  top: 50%;
-  /* Close to the title: 330px from the page's middle. */
-  left: min(50% + 330px, 100% - 200px);
-  transform: translateY(-50%);
-  font-family: 'Averia Libre', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-/* A drawn line under each, 8px past it either side, 18px under it (D of
-   seven: its width, under the words alone, a short dash, over it, an
-   underline, under the symbol were turned down). */
-.go-pl-rule {
-  position: absolute;
-  left: -8px;
-  bottom: -18px;
-  width: calc(100% + 16px);
-}
-
-/* D: both in one small line under the title. */
-.go-under {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin: 12px 0 0;
-}
-
-.go-sep {
-  color: color-mix(in srgb, var(--ink) 35%, transparent);
-}
-
-/* Its words, set beside its symbol. */
-.go-pl-side > span {
-  position: relative;
-}
-
-.go-pl-play {
-  display: inline-block;
-  width: 8px;
-  height: 9px;
-  margin-left: 6px;
-  vertical-align: 0;
-  overflow: visible;
-}
-
-
-/* The word on accounts: in small capitals (B), or under the title (C). */
-.go-footnote--caps {
-  font-family: 'Averia Libre', sans-serif;
-  font-style: normal;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.go-footnote--caps .go-signin-link {
-  font-family: inherit;
-  font-size: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  text-decoration: none;
 }
 
 /* I and II, large, left of each game's name. */
@@ -735,14 +507,6 @@
   flex: none;
   color: var(--ink);
   transition: color 0.2s ease;
-}
-
-
-
-/* « Connectez-vous pour jouer », at the title's left. */
-.go-pl-side.go-signin-side {
-  left: auto;
-  right: min(50% + 330px, 100% - 200px);
 }
 
 /* Under the pointer, a game's doodles draw in towards its words, and its
@@ -815,11 +579,6 @@
   animation: go-rise var(--appear-title-duration) var(--appear-title-easing) 0.1s backwards;
 }
 
-.go-pl-side {
-  --go-rise: 6px;
-  animation: go-rise 0.6s var(--ease-spring) 0.2s backwards;
-}
-
 .go > .ge-split .ge-split-line {
   animation: go-draw 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s backwards;
 }
@@ -864,26 +623,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .go-title-row .page-title,
-  .go-pl-side,
   .go > .ge-split .ge-split-line,
   .go > .ge-split .ge-split-hline,
   .ge-half--plain .ge-half-inner {
     animation: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .go-pl .go-note-icon,
-  .go-pl > span,
-  .go-pl .go-pl-rule {
-    transition: color 0.2s ease;
-  }
-
-  .go-pl:hover .go-note-icon,
-  .go-pl:hover > span,
-  .go-pl:hover .go-pl-rule {
-    translate: none;
-    rotate: none;
   }
 }
 
@@ -975,12 +718,6 @@
 
   .ge-half--plain .ge-doodles {
     inset: 0;
-  }
-
-  /* No « Connectez-vous pour jouer » on phones: one signs in only when
-     adding one's line, on the game's own page. */
-  .go-signin-side {
-    display: none;
   }
 
   .go > .ge-split {

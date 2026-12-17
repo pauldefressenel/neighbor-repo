@@ -1,6 +1,4 @@
 import { Link, useParams } from 'react-router-dom'
-import { openAccount } from './commentsData'
-import { useAccount } from './account'
 import './PageTitle.css'
 import Rule from './Rule'
 import DrawnNumeral from './DrawnNumeral'
@@ -28,7 +26,6 @@ const WORDS = {
       'Le cadavre exquis est un jeu d’écriture à plusieurs. Ajoutez un vers au poème de la semaine.',
       'Le cadavre exquis est un jeu d’écriture à plusieurs. Ajoutez une phrase à la nouvelle de la semaine.',
     ],
-    signIn: ['Connectez-vous', 'pour jouer'],
   },
   en: {
     title: 'Games',
@@ -38,7 +35,6 @@ const WORDS = {
       'The exquisite corpse is a game of collective writing. Add a line to the week’s poem.',
       'The exquisite corpse is a game of collective writing. Add a sentence to the week’s story.',
     ],
-    signIn: ['Sign in', 'to play'],
   },
 }
 const wordsOf = (lang) => WORDS[lang] ?? WORDS.fr
@@ -149,12 +145,8 @@ const MORE_SHAPES = {
   ],
 }
 
-const BLUE = '#A9CFF0'
-const GREEN = '#C3D66A'
 const RED = 'var(--red)'
 const YELLOW = '#F3D36B'
-// A lighter red, for the pawn alone.
-const LIGHT_RED = '#F2958B'
 
 // [shape, left %, top %, size px, turn °, fill, desktop scale]: one colour a
 // side, red for the verse, yellow for the prose. The desktop scale, if any,
@@ -329,116 +321,15 @@ function OptionE({ teaser, big, people, doodles, playLabel, sets = DOODLES }) {
   )
 }
 
-// The symbols tried for « Connectez-vous pour jouer », each a list of
-// [path, fill] in a 40×40 box, drawn in ink, the fills flat colours, as the
-// doodles. (The playlist's, headphones and five others, went with it on
-// 2026-12-17.)
-const ICONS = {
-  // a key, its bow blue;
-  key: [
-    ['M8.5 20 C8.5 15.5 11.5 12.5 15.5 12.5 C19.5 12.5 22.5 15.5 22.5 20 C22.5 24.5 19.5 27.5 15.5 27.5 C11.5 27.5 8.5 24.5 8.5 20 Z', BLUE],
-    ['M22.5 20 L36 20 M31.5 20 L31.5 25.5 M35.5 20 L35.5 24', null],
-  ],
-  // a door, red, ajar on its knob;
-  door: [
-    ['M10 36 L10 6.5 C10 5 11 4 12.5 4 L27.5 4 C29 4 30 5 30 6.5 L30 36 Z', RED],
-    ['M25 20.5 C25.9 20.5 26.4 21.1 26.4 21.8 C26.4 22.6 25.9 23.1 25 23.1 C24.2 23.1 23.7 22.6 23.7 21.8 C23.7 21.1 24.2 20.5 25 20.5 Z', 'var(--ink)'],
-    ['M5 36 L35 36', null],
-  ],
-  // a neighbour, head and shoulders, red, as the verse side;
-  person: [
-    ['M20 5 C24 5 26.5 8 26.5 12 C26.5 16 24 19 20 19 C16 19 13.5 16 13.5 12 C13.5 8 16 5 20 5 Z', RED],
-    ['M7 36 C7 28.5 12.5 23.5 20 23.5 C27.5 23.5 33 28.5 33 36 Z', RED],
-  ],
-  // a window, blue, its cross and sill;
-  window: [
-    ['M9 5 L31 5 L31 34 L9 34 Z', BLUE],
-    ['M20 5 L20 34 M9 19.5 L31 19.5 M5.5 34.5 L34.5 34.5', null],
-  ],
-  // a pen's nib, green;
-  nib: [
-    ['M20 4 L29.5 18 L24.5 35 L15.5 35 L10.5 18 Z', GREEN],
-    ['M20 21 L20 35 M20 17 C21.1 17 21.7 17.8 21.7 18.7 C21.7 19.6 21.1 20.4 20 20.4 C18.9 20.4 18.3 19.6 18.3 18.7 C18.3 17.8 18.9 17 20 17 Z', null],
-  ],
-  // a letter, blue, its flap drawn.
-  letter: [
-    ['M5 10 L35 10 L35 30.5 L5 30.5 Z', BLUE],
-    ['M5 10 L20 22 L35 10', null],
-  ],
-  // For « Connectez-vous pour jouer », as chosen (2026-12-11), in red as
-  // the verse side beside it: a pawn. (The neighbour above, a letterbox,
-  // the building's bell plate, a building, a keyhole and a ticket were
-  // turned down.)
-  pawn: [
-    ['M20 4.5 C23.2 4.5 25.3 6.8 25.3 9.8 C25.3 12.8 23.2 15 20 15 C16.8 15 14.7 12.8 14.7 9.8 C14.7 6.8 16.8 4.5 20 4.5 Z', LIGHT_RED],
-    ['M17.5 17 L22.5 17 C22.5 23 25 27.5 27.5 30.5 L12.5 30.5 C15 27.5 17.5 23 17.5 17 Z', LIGHT_RED],
-    ['M9.5 30.5 L30.5 30.5 L31 35.5 L9 35.5 Z', LIGHT_RED],
-  ],
-}
-
-function Note({ on, size = 22, icon = 'pawn', ink }) {
-  const parts = ICONS[icon]
-  const stroke = ink ?? 'var(--ink)'
-  return (
-    <span className={`go-note-icon${on ? ' go-note-icon--on' : ''}`} style={{ width: size, height: size }} aria-hidden="true">
-      {Array.from({ length: FRAMES }, (_, f) => (
-        <svg key={f} className="ge-frame" style={{ '--f': f }} viewBox="0 0 40 40" fill="none">
-          {parts.map(([d, fill], k) => (
-            <path key={k} d={f === 0 ? d : jitter(d, 40 + f * 13 + k * 5)} fill={fill ?? 'none'} stroke={stroke} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-          ))}
-        </svg>
-      ))}
-    </span>
-  )
-}
-
-// The play triangle, drawn, in the words' colour.
-const PlayMark = () => (
-  <svg className="go-pl-play" viewBox="0 0 12 14" fill="none" aria-hidden="true">
-    <path d="M1.5 1.5 C1.2 5 1.3 9 1.6 12.6 C5 10.8 8 9 10.8 7.1 C8 5.2 4.8 3.2 1.5 1.5 Z" fill="currentColor" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
-  </svg>
-)
-
-// « Connectez-vous pour jouer », left of the title: an icon, two lines, the
-// play triangle (the paper's playlist stood the same way at its right until
-// 2026-12-17). It opens the account
-// panel. (It stood at the foot, « Réservé aux voisins — se connecter ».)
-// Its icon is a pawn (the neighbour, head and shoulders, came first; a key,
-// a door, a window, a nib and a letter were tried and stay in ICONS).
-
-// Signed in, it stays in its place unseen, the title still centred.
-function SignInSide({ icon, t }) {
-  const { member } = useAccount()
-  return (
-    <button
-      type="button"
-      className="go-pl go-pl-side go-signin-side"
-      onClick={openAccount}
-      style={member ? { visibility: 'hidden' } : undefined}
-      aria-hidden={member ? true : undefined}
-      tabIndex={member ? -1 : undefined}
-    >
-      <Note icon={icon} size={32} />
-      <span>
-        {t.signIn[0]}
-        <br />
-        {t.signIn[1]}
-        <PlayMark />
-      </span>
-      <Rule className="go-pl-rule" />
-    </button>
-  )
-}
-
 export default function GamesPage() {
   const { lang } = useParams()
   const t = wordsOf(lang)
   return (
     <main className="main go">
-      {/* The title; « Connectez-vous pour jouer » at its left, level with
-          it. */}
+      {/* The title. (« Connectez-vous pour jouer », SignInSide, stood at its
+          left until 2026-12-17: the game pages ask for an account where one
+          adds a line.) */}
       <div className="go-title-row">
-        <SignInSide icon="pawn" t={t} />
         <h2 className="page-title">{t.title}</h2>
       </div>
       <OptionE doodles="colour" />
