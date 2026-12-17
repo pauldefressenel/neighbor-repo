@@ -25,15 +25,16 @@ const COPY = {
     signIn: 'Se connecter',
     newTitle: 'Créer un compte',
     email: 'Adresse e-mail',
-    emailPlaceholder: 'vous@exemple.fr',
-    signInPasswordPlaceholder: 'Votre mot de passe',
+    emailPlaceholder: 'victorhugo@gmail.com',
+    signInPasswordPlaceholder: 'Cosette1862',
     invalid: "Cette adresse n'est pas valide.",
     getCode: 'Recevoir un code',
     noAccount: 'Pas encore voisin ?',
-    invite: 'En tant que voisin, vous obtenez le privilège d’ajouter des commentaires aux textes, de jouer aux jeux The Neighbor et de recevoir la newsletter, si vous le voulez.',
+    invite: 'Un compte pour commenter les textes, jouer aux jeux The Neighbor et recevoir la newsletter.',
     create: 'Créer un compte',
     haveAccount: 'Déjà voisin ?',
     codeNote: 'Un code à six chiffres a été envoyé.',
+    codeSentTo: 'Un code à six chiffres a été envoyé à',
     resent: 'Un nouveau code vient de partir.',
     code: 'Code reçu par e-mail',
     codeLength: (n) => `Le code a ${n} chiffres.`,
@@ -51,6 +52,7 @@ const COPY = {
     missingCountry: 'Dites-nous où vous vivez.',
     letter: 'Recevoir la lettre du Neighbor',
     letterNote: 'Les nouveaux textes et les nouvelles du journal.',
+    letterPhone: 'Recevoir la newsletter',
     join: 'Créer mon compte',
     hello: (name) => `Bonjour, ${name}`,
     newsletter: 'La lettre du Neighbor',
@@ -109,15 +111,16 @@ const COPY = {
     signIn: 'Sign in',
     newTitle: 'Create an account',
     email: 'E-mail address',
-    emailPlaceholder: 'you@example.com',
-    signInPasswordPlaceholder: 'Your password',
+    emailPlaceholder: 'michaelscott@gmail.com',
+    signInPasswordPlaceholder: 'Scranton2005',
     invalid: "This address doesn't look right.",
     getCode: 'Get a code',
     noAccount: 'Not a neighbor yet?',
-    invite: 'As a neighbor, you can comment on the pieces, play The Neighbor games and get the newsletter, if you like.',
+    invite: 'An account to comment on the pieces, play The Neighbor’s games and get the newsletter.',
     create: 'Create an account',
     haveAccount: 'Already a neighbor?',
     codeNote: 'A six-digit code was sent.',
+    codeSentTo: 'A six-digit code was sent to',
     resent: 'A new code is on its way.',
     code: 'Code sent by e-mail',
     codeLength: (n) => `The code has ${n} digits.`,
@@ -135,6 +138,7 @@ const COPY = {
     missingCountry: 'Tell us where you live.',
     letter: 'Get The Neighbor’s newsletter',
     letterNote: 'New pieces and news from the paper.',
+    letterPhone: 'Get the newsletter',
     join: 'Create my account',
     hello: (name) => `Hello, ${name}`,
     newsletter: 'Receive the newsletter',
@@ -257,10 +261,26 @@ function Tick() {
   )
 }
 
+// On phones the letter's box is drawn by hand too: a crooked square, and a
+// tick leaving it at the top right.
+function HandBox({ on }) {
+  return (
+    <svg className="account-handbox" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M2.4 3.1 C6 2.6 11.4 2.2 15.6 2.8 C15.9 7 16.1 11.2 15.4 15.3 C11.2 15.8 6.6 15.9 2.7 15.4 C2.2 11.3 2.1 7.2 2.4 3.1 Z" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+      {on && <path d="M4.6 9.4 C5.8 10.4 6.8 11.6 7.6 13 C9.4 9.4 11.8 6 15.8 2.4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />}
+    </svg>
+  )
+}
+
+// The button a little straighter than the fields.
+const BUTTON_WOBBLE = 0.3
+
 function Button({ children, ...props }) {
   return (
     <button {...props} className="account-panel-button">
-      <DrawnFrame fill seed={2} wobble={wobble()} />
+      {/* Drawn as on wide screens, phones included: pink, its edge in ink. */}
+      <DrawnFrame fill seed={2} wobble={BUTTON_WOBBLE} />
+      <DrawnFrame seed={2} wobble={BUTTON_WOBBLE} className="account-panel-button-edge" />
       <span>{children}</span>
     </button>
   )
@@ -284,9 +304,9 @@ const atLeast = (promise) => Promise.all([promise, pause()]).then(([value]) => v
 
 // The password and its repetition side by side, like the names, on the
 // profile step, a forgotten password and the signed-in panel.
-function PasswordPair({ w, id, password, again, onPassword, onAgain, busy, label, autoFocus }) {
+function PasswordPair({ w, id, password, again, onPassword, onAgain, busy, label, autoFocus, stacked }) {
   return (
-    <div className="account-panel-names">
+    <div className={`account-panel-names${stacked ? ' account-panel-names--stacked' : ''}`}>
       <div>
         <label className="account-field-label" htmlFor={id}>{label ?? w.password}</label>
         <Field
@@ -511,7 +531,7 @@ function SignIn({ w, lang, onForgot }) {
 
   return (
     <form
-      className="account-form account-panel-form"
+      className={`account-form account-panel-form${mode === 'create' ? ' account-panel-form--straight' : ''}`}
       onSubmit={(e) => {
         e.preventDefault()
         if (sentTo) check(code)
@@ -535,7 +555,7 @@ function SignIn({ w, lang, onForgot }) {
               setEmail(e.target.value)
               if (error) setError(null)
             }}
-            placeholder={phone ? w.email : w.emailPlaceholder}
+            placeholder={w.emailPlaceholder}
             autoComplete="email"
             autoCapitalize="none"
             autoCorrect="off"
@@ -555,22 +575,13 @@ function SignIn({ w, lang, onForgot }) {
                   if (error) setError(null)
                 }}
                 autoComplete="current-password"
-                placeholder={phone ? w.password : w.signInPasswordPlaceholder}
+                placeholder={w.signInPasswordPlaceholder}
                 disabled={busy}
               />
             </>
           )}
           <Button type="submit" disabled={busy}>{mode === 'signin' ? w.signInButton : w.getCode}</Button>
           {error && <p className="account-error">{error}</p>}
-          {phone && mode === 'signin' ? (
-            // On phones the two links on one line.
-            <p className="account-panel-small">
-              <button type="button" className="account-textlink" onClick={() => switchTo('forgot')}>{w.forgot}</button>
-              <span className="account-panel-dot" aria-hidden="true">·</span>
-              <button type="button" className="account-textlink" onClick={() => switchTo('create')}>{w.create}</button>
-            </p>
-          ) : (
-            <>
           {mode === 'signin' && (
             <p className="account-panel-small">
               <button type="button" className="account-textlink" onClick={() => switchTo('forgot')}>{w.forgot}</button>
@@ -592,8 +603,6 @@ function SignIn({ w, lang, onForgot }) {
               </button>
             </p>
           )}
-            </>
-          )}
           {/* What an account is for, said at the foot under a rule rather
               than above the fields (after C on /:lang/account-why-options). */}
           {mode !== 'forgot' && (
@@ -605,7 +614,7 @@ function SignIn({ w, lang, onForgot }) {
         </>
       ) : (
         <>
-          <p className="account-note account-note--above">{note ?? w.codeNote}</p>
+          <p className="account-note account-note--above">{note ?? (phone ? w.codeSentTo : w.codeNote)}</p>
           <p className="account-note account-sent-to">{sentTo}</p>
           <label className="account-field-label" htmlFor="account-code">{w.code}</label>
           <Field
@@ -622,6 +631,7 @@ function SignIn({ w, lang, onForgot }) {
           {error && <p className="account-error">{error}</p>}
           <p className="account-panel-small account-pair">
             <button type="button" className="account-textlink" onClick={() => send(true)} disabled={busy}>{w.resend}</button>
+            {phone && <span className="account-panel-dot" aria-hidden="true">·</span>}
             <button
               type="button"
               className="account-textlink"
@@ -642,6 +652,8 @@ function SignIn({ w, lang, onForgot }) {
 // A new address, right after its code: the first and last names, the
 // country, the password (twice) and the letter, its box left empty.
 function Profile({ w, lang, onSaved }) {
+  // On phones the password once, and the letter's box drawn by hand.
+  const phone = PHONE()
   const { saveProfile, setPassword } = useAccount()
   const [firstName, setFirstName] = useState('')
   const [password, setPasswordText] = useState('')
@@ -657,7 +669,7 @@ function Profile({ w, lang, onSaved }) {
     if (!firstName.trim()) return setError(w.missingName)
     if (!lastName.trim()) return setError(w.missingLastName)
     if (!country) return setError(w.missingCountry)
-    const wrong = newPasswordError(w, password, again)
+    const wrong = newPasswordError(w, password, phone ? password : again)
     if (wrong) return setError(wrong)
     setError(null)
     setBusy(true)
@@ -676,7 +688,7 @@ function Profile({ w, lang, onSaved }) {
   }
 
   return (
-    <form className="account-form account-panel-form" onSubmit={submit} noValidate>
+    <form className="account-form account-panel-form account-panel-form--straight" onSubmit={submit} noValidate>
       <p className="account-panel-title">{w.newTitle}</p>
       <div className="account-panel-names">
         <div>
@@ -730,6 +742,24 @@ function Profile({ w, lang, onSaved }) {
           <option key={c.value} value={c.value}>{c.label}</option>
         ))}
       </Select>
+      {phone ? (
+        <>
+          <label className="account-field-label" htmlFor="account-new-password">{w.password}</label>
+          <Field
+            id="account-new-password"
+            className="account-input"
+            type="password"
+            value={password}
+            onChange={(e) => {
+              setPasswordText(e.target.value)
+              if (error) setError(null)
+            }}
+            placeholder={w.passwordPlaceholder}
+            autoComplete="new-password"
+            disabled={busy}
+          />
+        </>
+      ) : (
       <PasswordPair
         w={w}
         id="account-new-password"
@@ -746,16 +776,24 @@ function Profile({ w, lang, onSaved }) {
         }}
         busy={busy}
       />
-      <button type="button" className="account-check" role="checkbox" aria-checked={letter} onClick={() => setLetter(!letter)}>
-        <span className={`account-box${letter ? ' account-box--on' : ''}`}>
-          <DrawnFrame seed={3} wobble={WOBBLE} />
-          {letter && <Tick />}
-        </span>
-        <span>
-          <span className="account-check-title">{w.letter}</span>
-          <span className="account-check-note">{w.letterNote}</span>
-        </span>
-      </button>
+      )}
+      {phone ? (
+        <button type="button" className="account-check account-check--phone" role="checkbox" aria-checked={letter} onClick={() => setLetter(!letter)}>
+          <HandBox on={letter} />
+          <span className="account-check-title">{w.letterPhone}</span>
+        </button>
+      ) : (
+        <button type="button" className="account-check" role="checkbox" aria-checked={letter} onClick={() => setLetter(!letter)}>
+          <span className={`account-box${letter ? ' account-box--on' : ''}`}>
+            <DrawnFrame seed={3} wobble={WOBBLE} />
+            {letter && <Tick />}
+          </span>
+          <span>
+            <span className="account-check-title">{w.letter}</span>
+            <span className="account-check-note">{w.letterNote}</span>
+          </span>
+        </button>
+      )}
       <Button type="submit" disabled={busy}>{w.join}</Button>
       {error && <p className="account-error">{error}</p>}
     </form>
@@ -789,6 +827,7 @@ function NewPassword({ w, lang, onDone }) {
         w={w}
         id="account-reset-password"
         label={w.newPassword}
+        stacked={PHONE()}
         password={password}
         again={again}
         onPassword={(v) => {

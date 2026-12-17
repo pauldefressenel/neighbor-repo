@@ -132,12 +132,21 @@
   padding: 0;
   border: none;
   background: none;
-  color: var(--paper);
+  color: var(--ink);
   font-family: 'Averia Libre', sans-serif;
   font-size: 14px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+/* The pale pink of the phones' button, in its drawn frame. */
+.account-panel-button > .drawn-frame {
+  color: #F8D7DD;
+}
+
+.account-panel-button > .account-panel-button-edge {
+  color: var(--ink);
 }
 
 .account-panel-button > span {
@@ -579,10 +588,10 @@
 .account-panel-invite {
   margin-top: 20px;
   font-family: var(--text-font);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.25;
   text-align: center;
-  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  color: color-mix(in srgb, var(--ink) 90%, transparent);
 }
 
 /* The hand-drawn line over it, lighter than the words. */
@@ -590,12 +599,13 @@
   display: block;
   width: 100%;
   height: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   color: color-mix(in srgb, var(--ink) 35%, transparent);
 }
 
 .account-panel-invite p {
   margin: 0;
+  text-wrap: balance;
 }
 
 /* The asterisk before it, in the page titles' asterisk face. */
@@ -604,15 +614,15 @@
   font-family: 'Averia Serif Libre', serif;
 }
 
-/* On phones (2026-12-14, chosen of four sheets, three layouts and four
-   ways of saying less): the sheet has square corners and a drawn line for
-   its top edge, over the page (or the menu it is opened from) whitened
-   rather than greyed; a drawn cross; the title in the paper's face with
-   the page titles' asterisk under it; no labels over the address and the
-   password, whose fields say what they are in grey, each a drawn line to
-   write on rather than a box; the button its words in capitals over a
-   drawn line; the fields drawn shakier (AccountPanel.jsx); the two links
-   on one line. */
+/* On phones (E on /:lang/sign-in-phone-options, 2026-12-17): the sheet
+   has square corners and a drawn line for its top edge, over the page (or
+   the menu it is opened from) whitened rather than greyed; a drawn cross;
+   the title on the left in the paper's face; each field's name in small
+   black capitals over it, the field a drawn line to write on (nearly
+   straight while creating an account); the button pale pink, the sheet's
+   width; the links centred under it in black, one a line; what an account
+   gives at the foot, centred, under a grey drawn line. The letter's box is
+   drawn by hand (HandBox), the password asked once on the profile step. */
 .account-panel-close-drawn {
   display: block;
   margin: auto;
@@ -621,6 +631,7 @@
 @media (max-width: 749.98px) {
   /* The page whitens slowly as the sheet rises, and clears as it goes. */
   .account-panel {
+    --acct-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
     border-radius: 0;
     box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--paper) 75%, transparent);
     animation:
@@ -651,35 +662,28 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   }
 
+  .account-panel-form--straight {
+    --acct-line: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4.2 C 90 3.9 250 4.1 390 3.9' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E");
+  }
+
   .account-panel-title {
     font-family: 'NeighborFont', serif;
     font-size: 32px;
+    text-align: left;
     margin-bottom: 22px;
   }
 
-  .account-panel-title::after {
-    content: '*';
-    display: block;
-    margin-top: 8px;
-    font-family: 'Averia Serif Libre', serif;
-    font-size: 22px;
-    line-height: 1;
-  }
-
   .account-field-label {
-    font-family: var(--text-font);
-    font-size: 17px;
-    letter-spacing: 0;
-    text-transform: none;
-    margin-bottom: 4px;
+    margin-bottom: 10px;
+    font-family: 'Averia Libre', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
   }
 
-  label[for='account-email'],
-  label[for='account-password'] {
-    display: none;
-  }
-
-  .account-panel-field > .drawn-frame {
+  .account-panel-field > .drawn-frame,
+  .account-panel-chevron {
     display: none;
   }
 
@@ -691,37 +695,74 @@
     bottom: -4px;
     height: 8px;
     background-color: var(--ink);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    -webkit-mask: var(--acct-line) center / 100% 100% no-repeat;
+    mask: var(--acct-line) center / 100% 100% no-repeat;
   }
 
   .account-panel-field .account-input {
-    padding: 0 2px;
+    height: auto;
+    padding: 0 2px 8px;
+    font-size: 17px;
+  }
+
+  .account-panel-field .account-input--code {
+    font-size: 24px;
+    letter-spacing: 0.5em;
   }
 
   .account-panel-field {
-    margin-bottom: 26px;
+    margin-bottom: 22px;
   }
 
-  .account-panel-button > .drawn-frame {
-    display: none;
+  .account-panel-names {
+    gap: 20px;
+  }
+
+  .account-panel-names--stacked {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 
   .account-panel-button {
-    color: var(--ink);
-    font-size: 16px;
+    height: 46px;
+    margin: 6px 0 14px;
+    font-size: 15px;
   }
 
-  .account-panel-button::after {
-    content: '';
-    position: absolute;
-    left: 30%;
-    right: 30%;
-    bottom: 4px;
-    height: 8px;
-    background-color: var(--ink);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 8' preserveAspectRatio='none'%3E%3Cpath d='M 0 4 C 0 4 30.104 2.358 140 4 C 249.896 5.642 390 4 390 4' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  .account-panel .account-note {
+    margin: -8px 0 22px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .account-panel .account-note--above {
+    margin: -8px 0 0;
+  }
+
+  .account-panel .account-sent-to {
+    margin-bottom: 22px;
+    font-style: italic;
+    color: var(--ink);
+  }
+
+  .account-panel-small {
+    margin: 0 0 8px;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .account-panel-small + .account-panel-small {
+    margin-top: 0;
+  }
+
+  .account-panel .account-panel-small .account-textlink {
+    color: var(--ink);
+    text-decoration-color: var(--ink);
+  }
+
+  .account-panel-small.account-pair {
+    justify-content: center;
+    text-align: center;
   }
 
   .account-panel-dot {
@@ -729,8 +770,25 @@
   }
 
   .account-panel-invite {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .account-check--phone {
+    align-items: center;
+    gap: 10px;
+    margin: -4px 0 18px;
+  }
+
+  .account-check--phone .account-check-title {
     font-size: 15px;
   }
+}
+
+.account-handbox {
+  flex: none;
+  overflow: visible;
 }
 
 @keyframes acct-veil-in {
