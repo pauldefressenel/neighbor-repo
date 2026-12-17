@@ -37,7 +37,6 @@ export const i18n = {
     darkMode: 'Dark mode',
     // A sentence under a rubrique's title, keyed by its slug (SectionPage.jsx).
     intros: {
-      portraits: 'Artists, friends and figures who stay with us, each with their story and a little drawn figure.',
       five: 'Five works to step into an artist\u2019s world, each one looked at closely and slowly, one at a time.',
       neighborhood: 'The Neighbor\u2019s readers, each drawn from their own photo, doing what they love.',
     },
@@ -69,7 +68,6 @@ export const i18n = {
     back: 'Retour',
     darkMode: 'Mode sombre',
     intros: {
-      portraits: 'Des artistes, des amis et des figures qui nous accompagnent, chacun avec son histoire et son petit personnage dessiné.',
       five: 'Cinq œuvres pour entrer dans le monde d\u2019un artiste, regardées de près, une par une.',
       neighborhood: 'Les lecteurs du Neighbor, chacun dessiné d\u2019après sa photo, en train de faire ce qu\u2019il aime.',
     },

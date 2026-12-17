@@ -190,6 +190,11 @@
     animation-delay: 0.15s;
   }
 
+  /* Their line finer than the doodles' own (2.3px, not 2.6). */
+  .phone-menu .ge-frame path {
+    stroke-width: 2.3;
+  }
+
   .phone-menu > :not(.ge-doodles) {
     position: relative;
     z-index: 1;

@@ -80,8 +80,8 @@ export default function PhoneMenu({ open, onClose, lang, t, account, onAccount, 
   if (!shown) return null
   const main = [{ label: t.latest, to: `/${lang}`, end: true }, ...t.sections.map((x) => ({ label: x.label, to: `/${lang}/${x.value}` }))]
   const more = [
-    { label: t.manifesto, to: `/${lang}/manifesto` },
     ...(GAMES_OPEN ? [{ label: t.games, to: `/${lang}/games` }] : []),
+    { label: t.manifesto, to: `/${lang}/manifesto` },
   ]
   // Each name, and each asterism, comes in after the one above, quickly
   // (--i, its rank, counted as they are drawn).
