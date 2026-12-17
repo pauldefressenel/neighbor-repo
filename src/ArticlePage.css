@@ -321,6 +321,13 @@
 
 /* The Manifesto's title is not shown, only to screen readers, and it has
    no date: the text opens the page. */
+/* An article's heading, on the left (the text's left edge). */
+.manifesto-heading .article-page-heading,
+.manifesto-heading .article-page-title,
+.manifesto-heading .article-page-date {
+  text-align: left;
+}
+
 .manifesto-title {
   position: absolute;
   width: 1px;

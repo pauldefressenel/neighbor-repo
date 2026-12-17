@@ -2,7 +2,7 @@
 // rather than in Sanity, so it is the website's own (the app's A Propos
 // reads the Studio's Manifeste document instead). Numbered sections, one
 // string per paragraph; each section's number opens it as a drop cap. The
-// title is for screen readers only; no title or date is shown. On wide screens the sections
+// title is shown on the left with `byline` in red over it and `date` under it. On wide screens the sections
 // stand in two columns; `column: 2` starts the second. `intro` says where the text comes from, under
 // it (above it was tried): `before`, the work's title (`work`, in italics), then `after`.
 // `quoted` puts each section between guillemets, as the quotation it is
@@ -13,6 +13,8 @@
 export default {
   fr: {
     title: 'Manifeste',
+    byline: 'Éditorial',
+    date: '2026-12-01',
     quoted: true,
     intro: {
       before: 'D’après «\u00a0Le Roman\u00a0», préface de ',
@@ -58,6 +60,8 @@ export default {
   // last line closer to Maupassant's.
   en: {
     title: 'Manifesto',
+    byline: 'Editorial',
+    date: '2026-12-01',
     quoted: true,
     quotes: ['“', '”'],
     intro: {

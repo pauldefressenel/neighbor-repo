@@ -1,8 +1,10 @@
 import { useParams } from 'react-router-dom'
 import manifesto from './manifesto'
 import DrawnNumeral from './DrawnNumeral'
+import { ArticleHeading } from './ArticlePage'
+import { shortDate } from '../shared/dates.js'
 
-// The Manifesto: its text, with no title or date shown, from manifesto.js, in
+// The Manifesto: its title, then its text, with no date, from manifesto.js, in
 // two columns on wide screens (the sections before the one marked
 // `column: 2`, then the rest), one elsewhere. Each numbered section opens
 // on its number as the drop cap ("I.", set like an article's first
@@ -11,7 +13,7 @@ import DrawnNumeral from './DrawnNumeral'
 // (Layout.jsx).
 export default function ManifestoPage() {
   const { lang } = useParams()
-  const { title, intro, quoted, quotes = ['«\u00a0', '\u00a0»'], sections } = manifesto[lang] ?? manifesto.en
+  const { title, byline, date, intro, quoted, quotes = ['«\u00a0', '\u00a0»'], sections } = manifesto[lang] ?? manifesto.en
   // Each section between quotation marks: « after its number, » at its end
   // (each held to its word by a no-break space), or the language's own.
   const quote = (text, i, last) =>
@@ -57,10 +59,13 @@ export default function ManifestoPage() {
 
   return (
     <main className="article-page article-page--manifesto" lang={lang}>
-      {/* Neither title nor date shown: the text opens the page. The title
-          stays for screen readers. (An article's title and date came
-          first.) */}
-      <h1 className="manifesto-title">{title}</h1>
+      {/* An article's heading set on the left: « ÉDITORIAL » in
+          red, the title, the date. (Until 2026-12-17 the text opened the
+          page, the title kept for screen readers alone; the title centred
+          as the Games page's was tried that day.) */}
+      <div className="manifesto-heading">
+        <ArticleHeading category={byline} title={title} date={shortDate(date, lang)} />
+      </div>
       <div className="article-page-text">
         <div className={columns.length > 1 ? 'manifesto-columns' : undefined}>
           {columns.map((column, c) => (
