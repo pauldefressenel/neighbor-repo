@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { GAMES_OPEN } from './sections'
 import { MenuDoodles } from './GamesPage'
@@ -53,6 +53,7 @@ const REDUCED = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 // right alone).
 export default function PhoneMenu({ open, onClose, lang, t, account, onAccount, accountLabel }) {
   const { pathname } = useLocation()
+  const sheetOpen = useRef(false)
   // It stays on the page while it goes (`shown`).
   const [shown, setShown] = useState(open)
   if (open && !shown) setShown(true)
@@ -97,7 +98,18 @@ export default function PhoneMenu({ open, onClose, lang, t, account, onAccount, 
     </span>
   )
   return (
-    <nav className={`phone-menu${open ? '' : ' phone-menu--closing'}`} style={{ '--n': (account ? 2 : 0) + main.length + 1 + more.length }}>
+    <nav
+      className={`phone-menu${open ? '' : ' phone-menu--closing'}`}
+      style={{ '--n': (account ? 2 : 0) + main.length + 1 + more.length }}
+      // A tap anywhere but on a name closes it, unless the tap only closes
+      // the account's sheet over it.
+      onPointerDown={() => {
+        sheetOpen.current = Boolean(document.querySelector('.account-panel'))
+      }}
+      onClick={(e) => {
+        if (!sheetOpen.current && !e.target.closest('a, button')) onClose()
+      }}
+    >
       <MenuDoodles />
       {account && (
         <>
