@@ -115,10 +115,15 @@
   }
 }
 
-/* Desktop: the sentence closer to the name. */
+/* Desktop: the sentence closer to the name, and on one line, even the
+   longest (the French prose's). */
 @media (min-width: 750px) {
   .pg-name {
     margin-bottom: 8px;
+  }
+
+  .pg-rule {
+    white-space: nowrap;
   }
 }
 

@@ -169,7 +169,7 @@ const LIGHT_RED = '#F2958B'
 const DOODLES = [
   [
     ['eye', 29, 21, 70, -6, RED],
-    ['lips', 76, 70, 44, 8, RED],
+    ['lips', 76, 70, 54, 8, RED, 0.815],
   ],
   [
     ['dice', 70, 23, 48, 10, YELLOW],
@@ -183,7 +183,7 @@ const DOODLES = [
 const PHONE_PLACES = [
   [
     [70, 21, 0.65],
-    [14, 79.5, 0.8],
+    [14, 79.5, 0.65],
   ],
   [
     [21, 23, 0.65],

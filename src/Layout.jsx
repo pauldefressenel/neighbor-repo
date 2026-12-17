@@ -41,6 +41,9 @@ import { useAccount } from './account'
 // switch does. (A La Une stood left of the wordmark at first.)
 const HEADER_NAV = 'band'
 const BAND = HEADER_NAV === 'band'
+// Since 2026-12-17, Games and the Manifesto are in the band too, after the
+// rubriques, rather than left of the wordmark.
+const EXTRAS_IN_BAND = true
 
 // A La Une / Latest, first in the nav: the home page.
 const latest = (t) => ({ label: t.latest, value: '', home: true })
@@ -83,6 +86,7 @@ function HeaderLinks({ items, lang, className }) {
 
 const wideLinks = (t) => {
   const rest = navSections(t).filter((item) => !t.sections.includes(item))
+  if (BAND && EXTRAS_IN_BAND) return { left: [], right: [] }
   return BAND ? { left: rest.filter((item) => !item.home), right: [] } : { left: t.sections, right: rest }
 }
 
@@ -262,7 +266,10 @@ export default function Layout() {
             another under the nav, edge to edge. */}
         <Rule className="header-rule-mid" />
         {BAND ? (
-          <RubriqueBand items={[latest(t), ...t.sections]} lang={lang} />
+          <RubriqueBand
+            items={EXTRAS_IN_BAND ? [latest(t), ...t.sections, ...['games', 'manifesto'].flatMap((v) => navSections(t).filter((item) => item.value === v))] : [latest(t), ...t.sections]}
+            lang={lang}
+          />
         ) : (
         <nav className="sections-nav">
           {navSections(t).map(({ label, value, home }) =>
