@@ -415,7 +415,7 @@ function Profile({ w, lang, onBack }) {
             </button>
           </dd>
         </div>
-        <div>
+        <div className="ah-motifs-row">
           <dt>{w.motifs}</dt>
           <dd className="ah-picker">
             <span className="ah-two">

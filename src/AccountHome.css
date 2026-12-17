@@ -606,7 +606,8 @@
     width: auto;
   }
 
-  .ah-motifs {
+  .ah-motifs,
+  .ah-motifs-row {
     display: none;
   }
 
